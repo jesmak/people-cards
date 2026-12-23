@@ -268,6 +268,34 @@ describe("the time shown", () => {
         expect([text(card, ".time"), one(card, ".where")]).toEqual(["Whole day", null]);
     });
 
+    it("lists where everyone was, and from four people on only those who weren't at home", async () => {
+        const ids = [ANNA, MATTI, "person.liisa", "person.eero"];
+        const recorded = Object.fromEntries(ids.map((id) => [id, [row(at(10, 9), "home")]]));
+        home = house({ ...recorded, [ANNA]: [row(at(10, 9), "home"), ...workday(12)] });
+        const places = async (count: number, x: number) => {
+            const card = await mount({ people: ids.slice(0, count) });
+            await draw(card, "mouse", x);
+            return [...card.renderRoot.querySelectorAll(".where b")].map((place) => place.textContent);
+        };
+        expect(await places(3, 100)).toEqual(["Työ", "Home", "Home"]);
+        expect(await places(4, 100)).toEqual(["Työ"]);
+        expect(await places(4, 10)).toEqual([]);
+    });
+
+    it("is given to the map only as it changes", async () => {
+        const card = await mount();
+        const given = [drawn.fresh.length, drawn.times.length];
+        one(card, ".strip").getBoundingClientRect = () => ({ left: 0, width: 240 }) as DOMRect;
+        for (const clientX of [50, 100]) {
+            one(card, ".strip").dispatchEvent(new PointerEvent("pointermove", { pointerType: "mouse", clientX, bubbles: true }));
+            await settle(card);
+        }
+        expect(text(card, ".look-tip")).toContain("Työ");
+        expect([drawn.fresh.length, drawn.times.length]).toEqual(given);
+        await press(card, "Home");
+        expect([drawn.fresh.length, drawn.times.length]).toEqual([given[0], given[1] + 1]);
+    });
+
     it("is played from a little before the first departure to the end of the day", async () => {
         const card = await mount();
         button(card, "Play the day").click();
@@ -315,7 +343,9 @@ describe("playing", () => {
         const card = await mount();
         button(card, "Play the day").click();
         page.scrolled!(false);
+        const frames = vi.spyOn(globalThis, "requestAnimationFrame");
         expect(await pace()).toBe(0);
+        expect(frames).not.toHaveBeenCalled();
         page.scrolled!(true);
         expect(await pace()).toBeGreaterThan(5);
     });
@@ -387,6 +417,19 @@ describe("the map", () => {
         await settle(card);
         expect(drawn.fresh.filter(Boolean)).toHaveLength(2);
         expect(drawn.fresh[drawn.fresh.length - 1]).toBe(false);
+    });
+
+    it("is given the day again after the card has been moved on the page, also while nothing new can be read", async () => {
+        const card = await mount();
+        const given = [drawn.fresh.length, drawn.times.length];
+        home.down = true;
+        const elsewhere = document.createElement("div");
+        document.body.append(elsewhere);
+        elsewhere.append(card);
+        await settle(card);
+        expect([drawn.starts, drawn.ends]).toEqual([2, 1]);
+        expect([drawn.fresh.length, drawn.times.length]).toEqual([given[0] + 1, given[1] + 1]);
+        expect(drawn.fresh[drawn.fresh.length - 1]).toBe(true);
     });
 
     it("isn't started with nobody to show, and is as soon as there is somebody", async () => {

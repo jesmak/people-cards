@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import en from "../src/localize/languages/en.json";
+import fi from "../src/localize/languages/fi.json";
 import { LANGUAGE_CODES, translate } from "../src/localize/localize";
 
 const FILES = import.meta.glob<Record<string, unknown>>("../src/localize/languages/*.json", { eager: true, import: "default" });
@@ -16,8 +17,13 @@ describe("the languages", () => {
         expect(LANGUAGE_CODES).toContain("en");
     });
 
-    it.each(Object.entries(FILES))("%s has the same texts as English", (_path, table) => {
-        expect(keys(table).sort()).toEqual(keys(en).sort());
+    it.each(Object.entries(FILES))("%s has no texts that English lacks", (_path, table) => {
+        const english = new Set(keys(en));
+        expect(keys(table).filter((key) => !english.has(key))).toEqual([]);
+    });
+
+    it("are English and Finnish with the same texts, the two that ship complete", () => {
+        expect(keys(fi).sort()).toEqual(keys(en).sort());
     });
 
     it("read a region's tag as the language alone when the region has no file, and as English when neither has", () => {

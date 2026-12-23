@@ -41,4 +41,10 @@ describe("the routes card's editor", () => {
             { type: "x", people: ["person.anna"] },
         ]);
     });
+
+    it("leaves out a list with nobody left on it", async () => {
+        const { form, saved } = await open({ type: "x", people: ["person.anna"] });
+        form.dispatchEvent(new CustomEvent("value-changed", { detail: { value: { type: "x", people: [], map_style: "muted" } } }));
+        expect(saved).toEqual([{ type: "x" }]);
+    });
 });

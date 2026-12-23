@@ -1,7 +1,7 @@
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
 import type { HomeAssistant } from "../src/hass";
-import { ensureToken, transformRequest } from "../src/map-tiles";
+import { ensureToken, loadStyle, transformRequest } from "../src/map-tiles";
 
 function hass(hassUrl?: string): HomeAssistant {
     return {
@@ -34,5 +34,23 @@ describe("a tile request", () => {
         expect(transformRequest("/api/map_tiles/tilejson.json?v=2")).toEqual({
             url: "http://ha.example:8123/api/map_tiles/tilejson.json?v=2&token=abc123",
         });
+    });
+});
+
+describe("a style", () => {
+    afterEach(() => {
+        vi.unstubAllGlobals();
+        vi.restoreAllMocks();
+    });
+
+    it("is drawn without the theme's colours when one of them can't be read", async () => {
+        vi.stubGlobal("fetch", async () => ({ ok: true, json: async () => ({}) }));
+        const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+        const plain = await loadStyle("muted", false, null);
+        expect(warn).not.toHaveBeenCalled();
+        expect(await loadStyle("muted", false, { land: "rgba(10,20,30,1)" })).not.toEqual(plain);
+        expect(warn).not.toHaveBeenCalled();
+        expect(await loadStyle("muted", false, { land: "no colour" })).toEqual(plain);
+        expect(warn).toHaveBeenCalledOnce();
     });
 });

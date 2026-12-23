@@ -50,6 +50,7 @@
         "no_history": "Päivän tiedot eivät ole juuri nyt saatavilla"
     },
     "map": {
+        "title": "Kartta",
         "loading": "Karttaa ladataan…"
     },
     "map_error": {

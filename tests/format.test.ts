@@ -63,6 +63,24 @@ describe("a day", () => {
     });
 });
 
+describe("a time", () => {
+    const evening = at(14, 18, 5);
+
+    it("is on 12 or 24 hours by the language, or as chosen", () => {
+        expect(plain(clock(evening, viewer("en-US")))).toBe("6:05 PM");
+        expect(clock(evening, fi)).toBe("18.05");
+        expect(clock(evening, viewer("en-US", { time_format: "24" }))).toBe("18:05");
+        expect(plain(clock(evening, viewer("en-GB", { time_format: "12" })))).toBe("6:05 pm");
+    });
+
+    it("is on the browser's hours when those are chosen, whatever the language has", () => {
+        const twelve = new Intl.DateTimeFormat(undefined, { hour: "numeric" }).resolvedOptions().hour12;
+        const system = viewer(twelve ? "en-GB" : "en-US", { time_format: "system" });
+        expect(plain(clock(evening, system))).toMatch(twelve ? /^6:05 pm$/ : /^18:05$/);
+        expect(plain(hourName(18, evening, system))).toBe(twelve ? "6 pm" : "18");
+    });
+});
+
 describe("the hours of the axis", () => {
     it("are numbers on 24 hours, and have their half of the day on 12", () => {
         expect(hourName(18, at(14, 18), fi)).toBe("18");

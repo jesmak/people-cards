@@ -25,7 +25,7 @@ export function zoneOf(hass: HomeAssistant | undefined): string | undefined {
 /** Kept between calls, as making one takes far longer than using it and playing formats a time on every frame. */
 const formats = new Map<string, Intl.DateTimeFormat>();
 
-function format(language: string, options: Intl.DateTimeFormatOptions): Intl.DateTimeFormat {
+function format(language: string | undefined, options: Intl.DateTimeFormatOptions): Intl.DateTimeFormat {
     const key = `${language}|${JSON.stringify(options)}`;
     let made = formats.get(key);
     if (!made) {
@@ -35,23 +35,23 @@ function format(language: string, options: Intl.DateTimeFormatOptions): Intl.Dat
     return made;
 }
 
-/** A time of day, on 12 or 24 hours when the viewer has chosen one in their profile. */
-export function clock(time: number, hass: HomeAssistant | undefined): string {
+/** Whether the viewer has times on 12 hours: what they chose in their profile, or what their language or the browser has. */
+function onTwelve(hass: HomeAssistant | undefined): boolean {
     const chosen = hass?.locale?.time_format;
-    const hour12 = chosen === "12" ? true : chosen === "24" ? false : undefined;
-    return format(languageOf(hass), {
-        hour: "numeric",
-        minute: "2-digit",
-        timeZone: zoneOf(hass),
-        ...(hour12 === undefined ? {} : { hour12 }),
-    }).format(time * 1000);
+    if (chosen === "12" || chosen === "24") return chosen === "12";
+    return format(chosen === "system" ? undefined : languageOf(hass), { hour: "numeric" }).resolvedOptions().hour12 === true;
+}
+
+/** A time of day. */
+export function clock(time: number, hass: HomeAssistant | undefined): string {
+    const hourCycle = onTwelve(hass) ? "h12" : "h23";
+    return format(languageOf(hass), { hour: "numeric", minute: "2-digit", timeZone: zoneOf(hass), hourCycle }).format(time * 1000);
 }
 
 /** An hour of the day for the axis: a plain number on 24 hours, and with its half of the day on 12. */
 export function hourName(hour: number, time: number, hass: HomeAssistant | undefined): string {
-    const chosen = hass?.locale?.time_format;
-    const twelve = chosen === "12" || (chosen !== "24" && format(languageOf(hass), { hour: "numeric" }).resolvedOptions().hour12 === true);
-    return twelve ? format(languageOf(hass), { hour: "numeric", hour12: true, timeZone: zoneOf(hass) }).format(time * 1000) : String(hour);
+    if (!onTwelve(hass)) return String(hour);
+    return format(languageOf(hass), { hour: "numeric", timeZone: zoneOf(hass), hourCycle: "h12" }).format(time * 1000);
 }
 
 /** How far a zone's clock is ahead of UTC at a time, in seconds. */

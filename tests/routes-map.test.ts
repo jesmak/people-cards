@@ -5,8 +5,12 @@ import type { LngLat } from "../src/track";
 /** A map of 300 by 200 px where a degree is 100 px, with its middle at 0, 0 until it is fitted to something. */
 const fake = vi.hoisted(() => ({
     fits: 0,
+    /** The styles asked for, and whether they can't be loaded. */
+    styles: 0,
+    down: false,
+    tokens: 0,
     pins: [] as { element: HTMLElement; offset: number[] }[],
-    listeners: {} as Record<string, (event: { originalEvent?: Event }) => void>,
+    listeners: {} as Record<string, (event: { originalEvent?: Event; error?: unknown }) => void>,
 }));
 vi.mock("maplibre-gl", () => ({
     setWorkerUrl: () => {},
@@ -27,6 +31,7 @@ vi.mock("maplibre-gl", () => ({
         addControl() {}
         resize() {}
         remove() {}
+        setStyle() {}
         getSource() {}
         addSource() {}
         addLayer() {}
@@ -66,10 +71,16 @@ vi.mock("maplibre-gl", () => ({
     },
 }));
 vi.mock("../src/map-tiles", () => ({
-    loadStyle: async () => ({}),
+    loadStyle: async () => {
+        fake.styles += 1;
+        if (fake.down) throw new Error("made up");
+        return {};
+    },
     MapError: Error,
     onTokenChange: () => () => {},
-    refreshToken: async () => {},
+    refreshToken: async () => {
+        fake.tokens += 1;
+    },
     transformRequest: () => undefined,
 }));
 
@@ -89,7 +100,8 @@ function offsets(...places: LngLat[]): number[][] {
 
 beforeEach(async () => {
     vi.useFakeTimers();
-    Object.assign(fake, { fits: 0, pins: [], listeners: {} });
+    Object.assign(fake, { fits: 0, styles: 0, down: false, tokens: 0, pins: [], listeners: {} });
+    vi.spyOn(console, "warn").mockImplementation(() => {});
     vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue({} as never);
     vi.spyOn(URL, "createObjectURL").mockReturnValue("blob:worker");
     const container = document.createElement("div");
@@ -118,7 +130,7 @@ describe("the pins", () => {
         ]);
     });
 
-    it("are one row when a third is near only one of the others", () => {
+    it("are one row when only the one in the middle is near the others", () => {
         // The first and the last are 60 px apart, and the one between them 30 px from both.
         expect(offsets([-0.3, 0], [0.3, 0], [0, 0])).toEqual([
             [-4, 0],
@@ -152,5 +164,31 @@ describe("the map", () => {
         expect(fake.fits).toBe(1);
         map.setPeople(people([0, 0]), true);
         expect(fake.fits).toBe(2);
+    });
+
+    it("asks for a style that couldn't be loaded again after a while, and not on every update", async () => {
+        const asked = async () => {
+            await map.setStyle("gray", true, null);
+            return fake.styles;
+        };
+        fake.down = true;
+        const first = await asked();
+        fake.down = false;
+        expect(await asked()).toBe(first);
+        vi.advanceTimersByTime(30_000);
+        expect(await asked()).toBe(first + 1);
+        vi.advanceTimersByTime(30_000);
+        expect(await asked()).toBe(first + 1);
+    });
+
+    it("logs its errors, and asks for a new token at most every half a minute when tiles are refused", () => {
+        const refuse = (status?: number) => fake.listeners.error({ error: { status } });
+        refuse(500);
+        expect([vi.mocked(console.warn).mock.calls.length, fake.tokens]).toEqual([1, 0]);
+        for (const status of [403, 404, undefined]) refuse(status);
+        expect([vi.mocked(console.warn).mock.calls.length, fake.tokens]).toEqual([2, 1]);
+        vi.advanceTimersByTime(30_000);
+        refuse(403);
+        expect([vi.mocked(console.warn).mock.calls.length, fake.tokens]).toEqual([3, 2]);
     });
 });

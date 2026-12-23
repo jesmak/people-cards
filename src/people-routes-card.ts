@@ -22,10 +22,10 @@ import { watchView, whenNearView } from "./visibility";
 import "./people-routes-card-editor";
 
 /** The map's height in a card as tall as it is by itself, and the least it is held to. */
-const MAP_PX = 194;
+const MAP_PX = 192;
 const MAP_LEAST_PX = 100;
 /** What is under the map, for two people, with the card's border, and what each person more or less changes it by. */
-const UNDER_PX = 118;
+const UNDER_PX = 120;
 const PERSON_PX = 24;
 /** The card's padding at its sides, and less in a card narrower than this. */
 const PAD_PX = { wide: 16, narrow: 12 };
@@ -34,6 +34,8 @@ const NARROW_PX = 400;
 const BESIDE_STRIPS_PX = 30;
 /** A zone's icon is drawn on its part of a strip when that is at least this wide. */
 const ICON_ROOM_PX = 16;
+/** From this many people on, the list of places on the map leaves out those at home, as it would cover the pins. */
+const MANY_PEOPLE = 4;
 
 /** How often the card looks at the clock, and at whether today has become another day. */
 const TICK_MS = 30_000;
@@ -59,6 +61,8 @@ interface DayView {
     until: number;
     today: boolean;
     people: { id: string; name: string; color: string; picture: string; stays: Stay[]; track: Track }[];
+    /** The icons of the zones somebody has been in, by name. */
+    icons: Map<string, string>;
 }
 
 /** The whole rows a card for this many people takes with a map of a height. */
@@ -93,6 +97,8 @@ export class PeopleRoutesCard extends LitElement {
     private mapStarting = false;
     /** The day the map was last given, to tell a new one from more of the same. */
     private mapped = 0;
+    /** What the map was last given. */
+    private drawn?: { view: DayView; time: number };
     private seen = false;
     private inView = true;
     private touched = 0;
@@ -156,7 +162,11 @@ export class PeopleRoutesCard extends LitElement {
             this.seen = true;
             this.requestUpdate();
         });
-        this.stopWatching = watchView(this, (inView) => (this.inView = inView));
+        this.stopWatching = watchView(this, (inView) => {
+            this.inView = inView;
+            cancelAnimationFrame(this.frame);
+            if (this.playing) this.play(performance.now());
+        });
         // A card moved on the page lost its map.
         this.mapError = "";
         if (this.hasUpdated && this.hass) this.start();
@@ -315,26 +325,23 @@ export class PeopleRoutesCard extends LitElement {
         const today = day.start === this.today();
         const until = Math.min(end, now);
         const colors = COLORS[this.dark() ? "dark" : "light"];
-        return {
-            start: day.start,
-            end,
-            until,
-            today,
-            people: options.people.flatMap((id, i) => {
-                if (!hass.states[id]) return [];
-                const fixes = day.fixes[id] ?? [];
-                return [
-                    {
-                        id,
-                        name: entityName(hass, id),
-                        color: colors[i],
-                        picture: pictureOf(hass, id),
-                        stays: clip(staysOf(fixes, Math.min(end + MARGIN_S, now)), day.start, until),
-                        track: trackOf(fixes, day.start, until),
-                    },
-                ];
-            }),
-        };
+        const people = options.people.flatMap((id, i) => {
+            if (!hass.states[id]) return [];
+            const fixes = day.fixes[id] ?? [];
+            return [
+                {
+                    id,
+                    name: entityName(hass, id),
+                    color: colors[i],
+                    picture: pictureOf(hass, id),
+                    stays: clip(staysOf(fixes, Math.min(end + MARGIN_S, now)), day.start, until),
+                    track: trackOf(fixes, day.start, until),
+                },
+            ];
+        });
+        const zones = new Set(people.flatMap(({ stays }) => stays.flatMap(({ kind, zone }) => (kind === "zone" ? [zone] : []))));
+        const icons = new Map([...zones].map((zone) => [zone, placeIcon({ kind: "zone", zone }, hass)]));
+        return { start: day.start, end, until, today, people, icons };
     }
 
     /* ---------------- the day played and dragged ---------------- */
@@ -368,12 +375,14 @@ export class PeopleRoutesCard extends LitElement {
         this.play(performance.now());
     }
 
+    /** Out of sight the day stands still, and goes on from there once the card is back. */
     private play(last: number): void {
+        if (!this.inView) return;
         this.frame = requestAnimationFrame((time) => {
             const view = this.view;
             if (!this.playing || !view || this.at === null) return;
-            // Out of sight the day stands still until it is back, and a frame that comes late doesn't skip part of it.
-            const passed = this.inView ? Math.min((time - last) / 1000, 0.1) : 0;
+            // A frame that comes late doesn't skip part of the day.
+            const passed = Math.min((time - last) / 1000, 0.1);
             const travels = (at: number) => view.people.some(({ stays }) => stayAt(stays, at)?.kind === "travel");
             this.at += passed * (travels(this.at) || travels(this.at + LEAD_S) ? SPEED.moving : SPEED.still);
             if (this.at >= view.until) this.showWhole();
@@ -508,10 +517,12 @@ export class PeopleRoutesCard extends LitElement {
         const { view, at } = this;
         if (!view || at === null) return nothing;
         const say = sayer(this.hass);
+        const listed = view.people
+            .map(({ stays, color }) => ({ stay: stayAt(stays, at), color }))
+            .filter(({ stay }) => view.people.length < MANY_PEOPLE || stay?.kind !== "home");
+        if (!listed.length) return nothing;
         return html`<div class="plate where">
-            ${view.people.map(
-                ({ stays, color }) => html`<span style="--who: ${color}"><i></i><b>${placeText(stayAt(stays, at), say)}</b></span>`,
-            )}
+            ${listed.map(({ stay, color }) => html`<span style="--who: ${color}"><i></i><b>${placeText(stay, say)}</b></span>`)}
         </div>`;
     }
 
@@ -624,7 +635,7 @@ export class PeopleRoutesCard extends LitElement {
         const strip = this.width - BESIDE_STRIPS_PX - 2 * (this.narrow() ? PAD_PX.narrow : PAD_PX.wide);
         const icon = stay.kind === "zone" && (width / 100) * strip >= ICON_ROOM_PX;
         return html`<i class=${stay.kind} style="left: ${left}%; width: ${width}%"
-            >${icon ? html`<ha-icon .icon=${placeIcon(stay, this.hass!)}></ha-icon>` : nothing}</i
+            >${icon ? html`<ha-icon .icon=${this.view!.icons.get(stay.zone)}></ha-icon>` : nothing}</i
         >`;
     }
 
@@ -659,6 +670,7 @@ export class PeopleRoutesCard extends LitElement {
             this.dark(),
             this.themeColors(),
             {
+                "Map.Title": say("map.title"),
                 "CooperativeGesturesHandler.WindowsHelpText": say("gestures.windows"),
                 "CooperativeGesturesHandler.MacHelpText": say("gestures.mac"),
                 "CooperativeGesturesHandler.MobileHelpText": say("gestures.mobile"),
@@ -683,16 +695,17 @@ export class PeopleRoutesCard extends LitElement {
         }
     }
 
-    private drawn?: DayView;
-
-    /** Puts on the map what the card shows now. */
+    /** Puts on the map what the card shows now, when that isn't there already. */
     private draw(): void {
         const { map, view } = this;
         if (!map || !view) return;
-        if (view !== this.drawn || !this.mapped) map.setPeople(view.people, view.start !== this.mapped);
-        this.drawn = view;
+        const time = this.at ?? view.until;
+        const changed = view !== this.drawn?.view || !this.mapped;
+        if (!changed && time === this.drawn?.time) return;
+        if (changed) map.setPeople(view.people, view.start !== this.mapped);
+        map.setTime(time);
+        this.drawn = { view, time };
         this.mapped = view.start;
-        map.setTime(this.at ?? view.until);
     }
 
     private home(): LngLat {
@@ -1005,8 +1018,9 @@ export class PeopleRoutesCard extends LitElement {
             .axis {
                 grid-column: 2;
                 position: relative;
-                height: 14px;
-                margin-top: 2px;
+                box-sizing: border-box;
+                height: 18px;
+                padding-top: 4px;
                 font-size: 10.5px;
                 line-height: 14px;
                 white-space: nowrap;

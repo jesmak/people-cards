@@ -50,6 +50,7 @@
         "no_history": "The day's data is not available right now"
     },
     "map": {
+        "title": "Map",
         "loading": "Loading the map…"
     },
     "map_error": {

@@ -25,6 +25,8 @@ const ROWS = 3;
 const TICK_MS = 30_000;
 /** How far back positions are read to tell a stop from being on the way. */
 const POSITIONS_S = 24 * 3600;
+/** How old the address of a photo from Home Assistant's media can get. Home Assistant signs it for 24 hours. */
+const MEDIA_MS = 12 * 3600_000;
 
 export class PersonPhotoCard extends LitElement {
     @property({ attribute: false }) public hass?: HomeAssistant;
@@ -36,6 +38,8 @@ export class PersonPhotoCard extends LitElement {
     @state() private fixes?: Fix[];
     /** The address of a photo picked from Home Assistant's media, once it has told it. */
     @state() private media = "";
+    /** When the address was last asked for. */
+    private mediaAt = 0;
     /** Pictures that couldn't be loaded. */
     @state() private broken: string[] = [];
 
@@ -46,8 +50,8 @@ export class PersonPhotoCard extends LitElement {
     private recorded = false;
     /** Counts the reads, so an answer to an older one is dropped. */
     private reads = 0;
-    /** The battery found for the person, kept until the registry changes, as finding it goes through every entity. */
-    private found?: { entities: HomeAssistant["entities"]; person: string; sensor: string };
+    /** The battery found for the person as they are now, kept as finding it goes through every entity. */
+    private found?: { entities: HomeAssistant["entities"]; person: HomeAssistant["states"][string]; sensor: string };
     private readonly gestures = new GestureDetector(
         () => this.config,
         (gesture) => this.act(gesture),
@@ -68,7 +72,10 @@ export class PersonPhotoCard extends LitElement {
         this.config = config;
         this.options = options;
         if (before && before.entity !== options.entity) this.fixes = undefined;
-        if (before?.image !== options.image) this.media = "";
+        if (before?.image !== options.image) {
+            this.media = "";
+            this.mediaAt = 0;
+        }
         if (before && this.hass) this.load();
     }
 
@@ -83,7 +90,10 @@ export class PersonPhotoCard extends LitElement {
     public connectedCallback(): void {
         super.connectedCallback();
         this.ticker = setInterval(() => {
-            if (this.failed) this.load();
+            if (this.failed) void this.readHistory();
+            void this.readMedia();
+            // After a restart the phone's sensors can come later than the person.
+            if (!this.found?.sensor) this.found = undefined;
             this.requestUpdate();
         }, TICK_MS);
         // Put back on the page. The first time, the card starts when it gets its hass.
@@ -94,7 +104,7 @@ export class PersonPhotoCard extends LitElement {
         super.disconnectedCallback();
         clearInterval(this.ticker);
         this.gestures.dispose();
-        this.hass?.connection.removeEventListener("ready", this.load);
+        this.hass?.connection.removeEventListener("ready", this.reload);
     }
 
     protected shouldUpdate(changed: PropertyValues): boolean {
@@ -117,14 +127,21 @@ export class PersonPhotoCard extends LitElement {
 
     private start(): void {
         // After a break in the connection the states that came meanwhile are missing, so they are read again.
-        this.hass!.connection.addEventListener("ready", this.load);
-        this.load();
+        this.hass!.connection.addEventListener("ready", this.reload);
+        this.reload();
     }
 
-    private readonly load = (): void => {
+    /** A restart of Home Assistant ends the addresses it has signed, and pictures asked for during it couldn't be loaded. */
+    private readonly reload = (): void => {
+        this.mediaAt = 0;
+        if (this.broken.length) this.broken = [];
+        this.load();
+    };
+
+    private load(): void {
         void this.readHistory();
         void this.readMedia();
-    };
+    }
 
     private async readHistory(): Promise<void> {
         const { hass, options } = this;
@@ -148,16 +165,19 @@ export class PersonPhotoCard extends LitElement {
         }
     }
 
-    /** A photo from Home Assistant's media is given by its ID, and its address is asked for. */
+    /** A photo from Home Assistant's media is given by its ID. Its address is asked for, and again before it gets old. */
     private async readMedia(): Promise<void> {
         const id = this.options?.image ?? "";
-        if (!id.startsWith("media-source://") || this.media) return;
+        if (!this.hass || !id.startsWith("media-source://") || Date.now() - this.mediaAt < MEDIA_MS) return;
+        this.mediaAt = Date.now();
         try {
-            const { url } = await this.hass!.connection.sendMessagePromise<{ url: string }>({
+            const { url } = await this.hass.connection.sendMessagePromise<{ url: string }>({
                 type: "media_source/resolve_media",
                 media_content_id: id,
             });
-            if (id === this.options?.image) this.media = url;
+            if (id !== this.options?.image) return;
+            this.media = url;
+            if (this.broken.includes(id)) this.broken = this.broken.filter((address) => address !== id);
         } catch (error) {
             console.warn(`person-photo-card: the photo ${id} couldn't be found`, error);
             this.broken = [...this.broken, id];
@@ -247,7 +267,7 @@ export class PersonPhotoCard extends LitElement {
         const { hass, options } = this;
         const say = sayer(hass);
         const pills = [];
-        const sensor = options!.showBattery ? this.batterySensor() : "";
+        const sensor = this.batterySensor();
         if (sensor) {
             const { level, icon, low } = batteryOf(hass!, sensor);
             pills.push({ name: say("pill.battery"), icon, text: level === null ? "–" : percent(level, hass), low });
@@ -259,12 +279,14 @@ export class PersonPhotoCard extends LitElement {
         return pills;
     }
 
+    /** The battery's sensor, or "" when there is none to show. */
     private batterySensor(): string {
-        const { hass, options } = this;
-        if (options!.battery) return options!.battery;
-        const { entity: person } = options!;
-        if (this.found?.entities !== hass!.entities || this.found?.person !== person || !this.found.sensor) {
-            this.found = { entities: hass!.entities, person, sensor: findBattery(hass!, person) };
+        const { showBattery, battery, entity } = this.options!;
+        if (!showBattery) return "";
+        if (battery) return battery;
+        const { entities, states } = this.hass!;
+        if (!this.found || this.found.entities !== entities || this.found.person !== states[entity]) {
+            this.found = { entities, person: states[entity], sensor: findBattery(this.hass!, entity) };
         }
         return this.found.sensor;
     }

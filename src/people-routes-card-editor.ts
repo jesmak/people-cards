@@ -37,8 +37,12 @@ export class PeopleRoutesCardEditor extends LitElement {
 
     private readonly changed = (event: CustomEvent<{ value: Config }>): void => {
         event.stopPropagation();
-        const { map_style, ...rest } = event.detail.value;
-        this.config = map_style === DEFAULT_MAP_STYLE ? rest : { ...rest, map_style };
+        const { map_style, people, ...rest } = event.detail.value;
+        this.config = {
+            ...rest,
+            ...(Array.isArray(people) && people.length ? { people } : {}),
+            ...(map_style === DEFAULT_MAP_STYLE ? {} : { map_style }),
+        };
         this.dispatchEvent(new CustomEvent("config-changed", { detail: { config: this.config }, bubbles: true, composed: true }));
     };
 }

@@ -36,8 +36,8 @@ const FIT_PADDING = { top: 40, right: 36, bottom: 48, left: 36 };
 const FIT_ZOOM = 13;
 /** How often the lines are handed to MapLibre while a day is played, which costs more than moving the pins. */
 const LINES_MS = 66;
-/** After a refused tile, how long before another refusal may ask for a new token again. */
-const RECOVERY_THROTTLE_MS = 30_000;
+/** How long after a refused tile a new token may be asked for again, and after a style that couldn't be loaded the style. */
+const RETRY_MS = 30_000;
 
 let workerReady = false;
 
@@ -59,7 +59,8 @@ export class RoutesMap {
     /** The viewer has moved the map themselves, so it isn't moved from under them until another day is shown. */
     private moved = false;
     private styleRequest = 0;
-    private styleFailed = false;
+    /** When the style couldn't be loaded, or 0 when it could. */
+    private styleFailedAt = 0;
     private styleReady = false;
     private refused = false;
     private lastRecovery = 0;
@@ -116,8 +117,11 @@ export class RoutesMap {
         // token, 404 a proxy not registered yet after a restart, and no status a network error.
         map.on("error", (event) => {
             const status = (event.error as { status?: number } | undefined)?.status;
-            if (status !== undefined && status !== 403 && status !== 404) return;
-            if (Date.now() - this.lastRecovery < RECOVERY_THROTTLE_MS) return;
+            const recovers = status === undefined || status === 403 || status === 404;
+            if (recovers && Date.now() - this.lastRecovery < RETRY_MS) return;
+            // MapLibre logs its errors itself only while nothing listens for them.
+            console.warn("people-routes-card: the map reported an error", event.error);
+            if (!recovers) return;
             this.lastRecovery = Date.now();
             this.refused = true;
             void refreshToken();
@@ -141,19 +145,19 @@ export class RoutesMap {
     }
 
     async setStyle(style: MapStyle, dark: boolean, theme: Record<string, string> | null, force = false): Promise<void> {
-        const same =
-            !this.styleFailed && style === this.style && dark === this.dark && JSON.stringify(theme) === JSON.stringify(this.theme);
-        if (!this.map || (!force && same)) return;
+        const same = style === this.style && dark === this.dark && JSON.stringify(theme) === JSON.stringify(this.theme);
+        const retry = this.styleFailedAt > 0 && Date.now() - this.styleFailedAt >= RETRY_MS;
+        if (!this.map || (same && !force && !retry)) return;
         delete this.container.dataset.mapReady;
         Object.assign(this, { style, dark, theme });
         const request = ++this.styleRequest;
-        this.styleFailed = false;
+        this.styleFailedAt = 0;
         let loaded: StyleSpecification;
         try {
             loaded = await loadStyle(style, dark, theme);
         } catch (error) {
-            // The map keeps the style it has, and the next update asks for this one again.
-            if (request === this.styleRequest) this.styleFailed = true;
+            // The map keeps the style it has, and an update after a while asks for this one again.
+            if (request === this.styleRequest) this.styleFailedAt = Date.now();
             console.warn(`people-routes-card: the ${style} map style couldn't be loaded`, error);
             return;
         }

@@ -16,7 +16,7 @@ export function placeText(stay: Stay | undefined, say: Say): string {
 }
 
 /** The zone's own icon, or the kind's. A person's state in a zone is the zone's name, so it is found by that. */
-export function placeIcon({ kind, zone }: Stay, hass: HomeAssistant): string {
+export function placeIcon({ kind, zone }: Pick<Stay, "kind" | "zone">, hass: HomeAssistant): string {
     const id =
         kind === "home"
             ? "zone.home"

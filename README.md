@@ -154,8 +154,8 @@ between them. Pointing at a part, or tapping it, tells the place, its times and 
 - **Playing:** the button under the map plays the day from just before the first departure to its end. The time passes
   faster while nobody is on the way.
 - **Any time of the day:** drag along the strips, or move with the arrow keys once they have the focus. The map shows
-  where everyone was and the way they had come, and the places are listed in its corner. The button beside the time goes
-  back to the whole day, or to now.
+  where everyone was and the way they had come, and the places are listed in its corner. With four people or more, those
+  at home are left out of the list. The button beside the time goes back to the whole day, or to now.
 - **Other days:** the arrows go back as far as the recorder does, 30 days at most. A day or a time left as it is for ten
   minutes is let go, so a wall panel doesn't stay on an old one.
 
@@ -225,8 +225,7 @@ unless told otherwise with
 [`purge_keep_days`](https://www.home-assistant.io/integrations/recorder/). A person left out of the
 recorder has no history, and the photo card then shows only their place now.
 
-The map comes from Home Assistant, which fetches it from [VersaTiles](https://versatiles.org/) and
-[OpenStreetMap](https://www.openstreetmap.org/copyright).
+The map comes from Home Assistant, which fetches it from [OpenStreetMap](https://www.openstreetmap.org/copyright).
 
 ## Translating
 

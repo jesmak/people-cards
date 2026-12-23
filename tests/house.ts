@@ -78,7 +78,8 @@ export function house(recorded: Record<string, HistoryState[]>): House {
                 removeEventListener: events.removeEventListener.bind(events),
                 sendMessagePromise: vi.fn(async (message: Record<string, unknown>) => {
                     self.asked.push(message);
-                    if (message.type === "media_source/resolve_media") return { url: "/api/image/serve/abc/original" };
+                    if (message.type === "media_source/resolve_media")
+                        return { url: `/media/local/anna.jpg?authSig=${self.asked.filter(({ type }) => type === message.type).length}` };
                     if (self.down) throw new Error("the recorder is down");
                     const [from, to] = [message.start_time, message.end_time].map((time) => Date.parse(String(time)) / 1000);
                     return Object.fromEntries(

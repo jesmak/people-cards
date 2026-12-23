@@ -65,6 +65,7 @@ var en_default = {
     no_history: "The day's data is not available right now"
   },
   map: {
+    title: "Map",
     loading: "Loading the map\u2026"
   },
   map_error: {
@@ -179,6 +180,7 @@ var fi_default = {
     no_history: "P\xE4iv\xE4n tiedot eiv\xE4t ole juuri nyt saatavilla"
   },
   map: {
+    title: "Kartta",
     loading: "Karttaa ladataan\u2026"
   },
   map_error: {
@@ -979,20 +981,18 @@ function format(language, options) {
   }
   return made;
 }
-function clock(time, hass) {
+function onTwelve(hass) {
   const chosen = hass?.locale?.time_format;
-  const hour12 = chosen === "12" ? true : chosen === "24" ? false : void 0;
-  return format(languageOf(hass), {
-    hour: "numeric",
-    minute: "2-digit",
-    timeZone: zoneOf(hass),
-    ...hour12 === void 0 ? {} : { hour12 }
-  }).format(time * 1e3);
+  if (chosen === "12" || chosen === "24") return chosen === "12";
+  return format(chosen === "system" ? void 0 : languageOf(hass), { hour: "numeric" }).resolvedOptions().hour12 === true;
+}
+function clock(time, hass) {
+  const hourCycle = onTwelve(hass) ? "h12" : "h23";
+  return format(languageOf(hass), { hour: "numeric", minute: "2-digit", timeZone: zoneOf(hass), hourCycle }).format(time * 1e3);
 }
 function hourName(hour, time, hass) {
-  const chosen = hass?.locale?.time_format;
-  const twelve = chosen === "12" || chosen !== "24" && format(languageOf(hass), { hour: "numeric" }).resolvedOptions().hour12 === true;
-  return twelve ? format(languageOf(hass), { hour: "numeric", hour12: true, timeZone: zoneOf(hass) }).format(time * 1e3) : String(hour);
+  if (!onTwelve(hass)) return String(hour);
+  return format(languageOf(hass), { hour: "numeric", timeZone: zoneOf(hass), hourCycle: "h12" }).format(time * 1e3);
 }
 function offsetAt(time, timeZone) {
   if (!timeZone) return -new Date(time * 1e3).getTimezoneOffset() * 60;
@@ -31198,7 +31198,7 @@ var PIN_EDGE_PX = PIN_PX / 2 + 4;
 var FIT_PADDING = { top: 40, right: 36, bottom: 48, left: 36 };
 var FIT_ZOOM = 13;
 var LINES_MS = 66;
-var RECOVERY_THROTTLE_MS = 3e4;
+var RETRY_MS = 3e4;
 var workerReady = false;
 function ensureWorker() {
   if (workerReady) return;
@@ -31222,7 +31222,8 @@ var RoutesMap = class {
     /** The viewer has moved the map themselves, so it isn't moved from under them until another day is shown. */
     this.moved = false;
     this.styleRequest = 0;
-    this.styleFailed = false;
+    /** When the style couldn't be loaded, or 0 when it could. */
+    this.styleFailedAt = 0;
     this.styleReady = false;
     this.refused = false;
     this.lastRecovery = 0;
@@ -31264,8 +31265,10 @@ var RoutesMap = class {
     map.on("move", () => this.placePins());
     map.on("error", (event) => {
       const status = event.error?.status;
-      if (status !== void 0 && status !== 403 && status !== 404) return;
-      if (Date.now() - this.lastRecovery < RECOVERY_THROTTLE_MS) return;
+      const recovers = status === void 0 || status === 403 || status === 404;
+      if (recovers && Date.now() - this.lastRecovery < RETRY_MS) return;
+      console.warn("people-routes-card: the map reported an error", event.error);
+      if (!recovers) return;
       this.lastRecovery = Date.now();
       this.refused = true;
       void refreshToken();
@@ -31286,17 +31289,18 @@ var RoutesMap = class {
     await loaded;
   }
   async setStyle(style, dark, theme, force = false) {
-    const same2 = !this.styleFailed && style === this.style && dark === this.dark && JSON.stringify(theme) === JSON.stringify(this.theme);
-    if (!this.map || !force && same2) return;
+    const same2 = style === this.style && dark === this.dark && JSON.stringify(theme) === JSON.stringify(this.theme);
+    const retry = this.styleFailedAt > 0 && Date.now() - this.styleFailedAt >= RETRY_MS;
+    if (!this.map || same2 && !force && !retry) return;
     delete this.container.dataset.mapReady;
     Object.assign(this, { style, dark, theme });
     const request = ++this.styleRequest;
-    this.styleFailed = false;
+    this.styleFailedAt = 0;
     let loaded;
     try {
       loaded = await loadStyle(style, dark, theme);
     } catch (error) {
-      if (request === this.styleRequest) this.styleFailed = true;
+      if (request === this.styleRequest) this.styleFailedAt = Date.now();
       console.warn(`people-routes-card: the ${style} map style couldn't be loaded`, error);
       return;
     }
@@ -31501,8 +31505,12 @@ var PeopleRoutesCardEditor = class extends i4 {
     this.config = {};
     this.changed = (event) => {
       event.stopPropagation();
-      const { map_style, ...rest } = event.detail.value;
-      this.config = map_style === DEFAULT_MAP_STYLE ? rest : { ...rest, map_style };
+      const { map_style, people, ...rest } = event.detail.value;
+      this.config = {
+        ...rest,
+        ...Array.isArray(people) && people.length ? { people } : {},
+        ...map_style === DEFAULT_MAP_STYLE ? {} : { map_style }
+      };
       this.dispatchEvent(new CustomEvent("config-changed", { detail: { config: this.config }, bubbles: true, composed: true }));
     };
   }
@@ -31535,14 +31543,15 @@ __decorateClass([
 if (!customElements.get("people-routes-card-editor")) customElements.define("people-routes-card-editor", PeopleRoutesCardEditor);
 
 // src/people-routes-card.ts
-var MAP_PX = 194;
+var MAP_PX = 192;
 var MAP_LEAST_PX = 100;
-var UNDER_PX = 118;
+var UNDER_PX = 120;
 var PERSON_PX = 24;
 var PAD_PX = { wide: 16, narrow: 12 };
 var NARROW_PX = 400;
 var BESIDE_STRIPS_PX = 30;
 var ICON_ROOM_PX = 16;
+var MANY_PEOPLE = 4;
 var TICK_MS = 3e4;
 var IDLE_S = 10 * 60;
 var MARGIN_S = 3600;
@@ -31682,7 +31691,11 @@ var PeopleRoutesCard = class extends i4 {
       this.seen = true;
       this.requestUpdate();
     });
-    this.stopWatching = watchView(this, (inView) => this.inView = inView);
+    this.stopWatching = watchView(this, (inView) => {
+      this.inView = inView;
+      cancelAnimationFrame(this.frame);
+      if (this.playing) this.play(performance.now());
+    });
     this.mapError = "";
     if (this.hasUpdated && this.hass) this.start();
   }
@@ -31801,26 +31814,23 @@ var PeopleRoutesCard = class extends i4 {
     const today = day.start === this.today();
     const until = Math.min(end, now);
     const colors = COLORS[this.dark() ? "dark" : "light"];
-    return {
-      start: day.start,
-      end,
-      until,
-      today,
-      people: options.people.flatMap((id2, i11) => {
-        if (!hass.states[id2]) return [];
-        const fixes = day.fixes[id2] ?? [];
-        return [
-          {
-            id: id2,
-            name: entityName(hass, id2),
-            color: colors[i11],
-            picture: pictureOf(hass, id2),
-            stays: clip(staysOf(fixes, Math.min(end + MARGIN_S, now)), day.start, until),
-            track: trackOf(fixes, day.start, until)
-          }
-        ];
-      })
-    };
+    const people = options.people.flatMap((id2, i11) => {
+      if (!hass.states[id2]) return [];
+      const fixes = day.fixes[id2] ?? [];
+      return [
+        {
+          id: id2,
+          name: entityName(hass, id2),
+          color: colors[i11],
+          picture: pictureOf(hass, id2),
+          stays: clip(staysOf(fixes, Math.min(end + MARGIN_S, now)), day.start, until),
+          track: trackOf(fixes, day.start, until)
+        }
+      ];
+    });
+    const zones = new Set(people.flatMap(({ stays }) => stays.flatMap(({ kind, zone }) => kind === "zone" ? [zone] : [])));
+    const icons = new Map([...zones].map((zone) => [zone, placeIcon({ kind: "zone", zone }, hass)]));
+    return { start: day.start, end, until, today, people, icons };
   }
   /* ---------------- the day played and dragged ---------------- */
   step(by2) {
@@ -31847,11 +31857,13 @@ var PeopleRoutesCard = class extends i4 {
     this.touched = this.time();
     this.play(performance.now());
   }
+  /** Out of sight the day stands still, and goes on from there once the card is back. */
   play(last) {
+    if (!this.inView) return;
     this.frame = requestAnimationFrame((time) => {
       const view = this.view;
       if (!this.playing || !view || this.at === null) return;
-      const passed = this.inView ? Math.min((time - last) / 1e3, 0.1) : 0;
+      const passed = Math.min((time - last) / 1e3, 0.1);
       const travels = (at3) => view.people.some(({ stays }) => stayAt(stays, at3)?.kind === "travel");
       this.at += passed * (travels(this.at) || travels(this.at + LEAD_S) ? SPEED.moving : SPEED.still);
       if (this.at >= view.until) this.showWhole();
@@ -31908,10 +31920,10 @@ var PeopleRoutesCard = class extends i4 {
     const { view, at: at3 } = this;
     if (!view || at3 === null) return A;
     const say = sayer(this.hass);
+    const listed = view.people.map(({ stays, color: color2 }) => ({ stay: stayAt(stays, at3), color: color2 })).filter(({ stay }) => view.people.length < MANY_PEOPLE || stay?.kind !== "home");
+    if (!listed.length) return A;
     return b2`<div class="plate where">
-            ${view.people.map(
-      ({ stays, color: color2 }) => b2`<span style="--who: ${color2}"><i></i><b>${placeText(stayAt(stays, at3), say)}</b></span>`
-    )}
+            ${listed.map(({ stay, color: color2 }) => b2`<span style="--who: ${color2}"><i></i><b>${placeText(stay, say)}</b></span>`)}
         </div>`;
   }
   player() {
@@ -32003,7 +32015,7 @@ var PeopleRoutesCard = class extends i4 {
     const strip = this.width - BESIDE_STRIPS_PX - 2 * (this.narrow() ? PAD_PX.narrow : PAD_PX.wide);
     const icon = stay.kind === "zone" && width / 100 * strip >= ICON_ROOM_PX;
     return b2`<i class=${stay.kind} style="left: ${left}%; width: ${width}%"
-            >${icon ? b2`<ha-icon .icon=${placeIcon(stay, this.hass)}></ha-icon>` : A}</i
+            >${icon ? b2`<ha-icon .icon=${this.view.icons.get(stay.zone)}></ha-icon>` : A}</i
         >`;
   }
   tooltip(share) {
@@ -32033,6 +32045,7 @@ var PeopleRoutesCard = class extends i4 {
       this.dark(),
       this.themeColors(),
       {
+        "Map.Title": say("map.title"),
         "CooperativeGesturesHandler.WindowsHelpText": say("gestures.windows"),
         "CooperativeGesturesHandler.MacHelpText": say("gestures.mac"),
         "CooperativeGesturesHandler.MobileHelpText": say("gestures.mobile")
@@ -32056,14 +32069,17 @@ var PeopleRoutesCard = class extends i4 {
       this.mapStarting = false;
     }
   }
-  /** Puts on the map what the card shows now. */
+  /** Puts on the map what the card shows now, when that isn't there already. */
   draw() {
     const { map, view } = this;
     if (!map || !view) return;
-    if (view !== this.drawn || !this.mapped) map.setPeople(view.people, view.start !== this.mapped);
-    this.drawn = view;
+    const time = this.at ?? view.until;
+    const changed = view !== this.drawn?.view || !this.mapped;
+    if (!changed && time === this.drawn?.time) return;
+    if (changed) map.setPeople(view.people, view.start !== this.mapped);
+    map.setTime(time);
+    this.drawn = { view, time };
     this.mapped = view.start;
-    map.setTime(this.at ?? view.until);
   }
   home() {
     const { latitude = 0, longitude = 0 } = this.hass?.config ?? {};
@@ -32373,8 +32389,9 @@ PeopleRoutesCard.styles = [
             .axis {
                 grid-column: 2;
                 position: relative;
-                height: 14px;
-                margin-top: 2px;
+                box-sizing: border-box;
+                height: 18px;
+                padding-top: 4px;
                 font-size: 10.5px;
                 line-height: 14px;
                 white-space: nowrap;
@@ -32658,10 +32675,13 @@ if (!customElements.get("person-photo-card-editor")) customElements.define("pers
 var ROWS = 3;
 var TICK_MS2 = 3e4;
 var POSITIONS_S = 24 * 3600;
+var MEDIA_MS = 12 * 36e5;
 var PersonPhotoCard = class extends i4 {
   constructor() {
     super(...arguments);
     this.media = "";
+    /** When the address was last asked for. */
+    this.mediaAt = 0;
     this.broken = [];
     this.config = {};
     this.failed = false;
@@ -32673,9 +32693,11 @@ var PersonPhotoCard = class extends i4 {
       () => this.config,
       (gesture) => this.act(gesture)
     );
-    this.load = () => {
-      void this.readHistory();
-      void this.readMedia();
+    /** A restart of Home Assistant ends the addresses it has signed, and pictures asked for during it couldn't be loaded. */
+    this.reload = () => {
+      this.mediaAt = 0;
+      if (this.broken.length) this.broken = [];
+      this.load();
     };
   }
   static getConfigElement() {
@@ -32691,7 +32713,10 @@ var PersonPhotoCard = class extends i4 {
     this.config = config;
     this.options = options;
     if (before && before.entity !== options.entity) this.fixes = void 0;
-    if (before?.image !== options.image) this.media = "";
+    if (before?.image !== options.image) {
+      this.media = "";
+      this.mediaAt = 0;
+    }
     if (before && this.hass) this.load();
   }
   getCardSize() {
@@ -32703,7 +32728,9 @@ var PersonPhotoCard = class extends i4 {
   connectedCallback() {
     super.connectedCallback();
     this.ticker = setInterval(() => {
-      if (this.failed) this.load();
+      if (this.failed) void this.readHistory();
+      void this.readMedia();
+      if (!this.found?.sensor) this.found = void 0;
       this.requestUpdate();
     }, TICK_MS2);
     if (this.hasUpdated && this.hass) this.start();
@@ -32712,7 +32739,7 @@ var PersonPhotoCard = class extends i4 {
     super.disconnectedCallback();
     clearInterval(this.ticker);
     this.gestures.dispose();
-    this.hass?.connection.removeEventListener("ready", this.load);
+    this.hass?.connection.removeEventListener("ready", this.reload);
   }
   shouldUpdate(changed) {
     const before = changed.get("hass");
@@ -32726,8 +32753,12 @@ var PersonPhotoCard = class extends i4 {
     else if (this.fixes) this.fixes = withLive(this.fixes, this.hass, this.options.entity);
   }
   start() {
-    this.hass.connection.addEventListener("ready", this.load);
-    this.load();
+    this.hass.connection.addEventListener("ready", this.reload);
+    this.reload();
+  }
+  load() {
+    void this.readHistory();
+    void this.readMedia();
   }
   async readHistory() {
     const { hass, options } = this;
@@ -32750,16 +32781,19 @@ var PersonPhotoCard = class extends i4 {
       console.warn(`person-photo-card: the history of ${options.entity} couldn't be read, trying again soon`, error);
     }
   }
-  /** A photo from Home Assistant's media is given by its ID, and its address is asked for. */
+  /** A photo from Home Assistant's media is given by its ID. Its address is asked for, and again before it gets old. */
   async readMedia() {
     const id2 = this.options?.image ?? "";
-    if (!id2.startsWith("media-source://") || this.media) return;
+    if (!this.hass || !id2.startsWith("media-source://") || Date.now() - this.mediaAt < MEDIA_MS) return;
+    this.mediaAt = Date.now();
     try {
       const { url } = await this.hass.connection.sendMessagePromise({
         type: "media_source/resolve_media",
         media_content_id: id2
       });
-      if (id2 === this.options?.image) this.media = url;
+      if (id2 !== this.options?.image) return;
+      this.media = url;
+      if (this.broken.includes(id2)) this.broken = this.broken.filter((address) => address !== id2);
     } catch (error) {
       console.warn(`person-photo-card: the photo ${id2} couldn't be found`, error);
       this.broken = [...this.broken, id2];
@@ -32836,7 +32870,7 @@ var PersonPhotoCard = class extends i4 {
     const { hass, options } = this;
     const say = sayer(hass);
     const pills = [];
-    const sensor = options.showBattery ? this.batterySensor() : "";
+    const sensor = this.batterySensor();
     if (sensor) {
       const { level, icon, low } = batteryOf(hass, sensor);
       pills.push({ name: say("pill.battery"), icon, text: level === null ? "\u2013" : percent(level, hass), low });
@@ -32847,12 +32881,14 @@ var PersonPhotoCard = class extends i4 {
     }
     return pills;
   }
+  /** The battery's sensor, or "" when there is none to show. */
   batterySensor() {
-    const { hass, options } = this;
-    if (options.battery) return options.battery;
-    const { entity: person } = options;
-    if (this.found?.entities !== hass.entities || this.found?.person !== person || !this.found.sensor) {
-      this.found = { entities: hass.entities, person, sensor: findBattery(hass, person) };
+    const { showBattery, battery, entity: entity2 } = this.options;
+    if (!showBattery) return "";
+    if (battery) return battery;
+    const { entities, states } = this.hass;
+    if (!this.found || this.found.entities !== entities || this.found.person !== states[entity2]) {
+      this.found = { entities, person: states[entity2], sensor: findBattery(this.hass, entity2) };
     }
     return this.found.sensor;
   }
