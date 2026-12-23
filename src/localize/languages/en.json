@@ -1,0 +1,112 @@
+{
+    "photo": {
+        "name": "Person photo card",
+        "description": "A person's photo with where they are, since when, how far from home, and their phone's battery"
+    },
+    "routes": {
+        "name": "People routes card",
+        "description": "A map of where people have been in a day, with a timeline that plays it"
+    },
+    "place": {
+        "home": "Home",
+        "away": "Away",
+        "travel": "On the way",
+        "unknown": "Not known"
+    },
+    "since": {
+        "today": "since {time}",
+        "yesterday": "since yesterday {time}",
+        "week": "since {day} {time}",
+        "date": "since {date}",
+        "before": "since before {date}"
+    },
+    "duration": {
+        "minutes": "{m} min",
+        "hours": "{h} h",
+        "hours_minutes": "{h} h {m} min"
+    },
+    "day": {
+        "today": "Today",
+        "yesterday": "Yesterday"
+    },
+    "pill": {
+        "battery": "Phone's battery",
+        "distance": "Distance to home"
+    },
+    "player": {
+        "play": "Play the day",
+        "pause": "Pause",
+        "now": "Now",
+        "whole_day": "Whole day",
+        "previous_day": "Previous day",
+        "next_day": "Next day",
+        "time": "Time of day"
+    },
+    "problem": {
+        "no_person": "Select a person in the card's settings",
+        "no_people": "Add the people in the card's settings",
+        "person_missing": "Person not found",
+        "people_missing": "People not found",
+        "no_history": "The day's data is not available right now"
+    },
+    "map": {
+        "loading": "Loading the map…"
+    },
+    "map_error": {
+        "webgl": "This browser can't draw the map, as it has no WebGL 2",
+        "tiles": "Home Assistant's map tiles aren't available. The card needs Home Assistant 2026.9.3 or newer.",
+        "style": "The map couldn't be loaded. Check the errors in the browser's console."
+    },
+    "gestures": {
+        "windows": "Use Ctrl + scroll to zoom the map",
+        "mac": "Use ⌘ + scroll to zoom the map",
+        "mobile": "Use two fingers to move the map"
+    },
+    "config": {
+        "invalid_entity": "Invalid entity. It must be a person, such as person.anna.",
+        "invalid_people": "Invalid people. It must be a list of persons, such as person.anna.",
+        "invalid_too_many": "Too many people. The card shows {max} at most.",
+        "invalid_battery": "Invalid battery. It must be a sensor.",
+        "invalid_image": "Invalid image. It must be a picture's address.",
+        "invalid_number": "Invalid {name}. It must be a number from {min} to {max}.",
+        "invalid_pills": "Invalid pills. It must be one of {values}.",
+        "invalid_map_style": "Invalid map style. map_style must be one of {values}.",
+        "invalid_rows": "Invalid rows. It must be a whole number of at least {min}.",
+        "invalid_height": "Invalid height. It must be a number of pixels, at least {min}."
+    },
+    "editor": {
+        "entity": "Person",
+        "image": "Photo",
+        "image_helper": "Left empty, the person's own picture in Home Assistant is shown",
+        "image_zoom": "Photo's zoom",
+        "image_x": "Photo's place sideways",
+        "image_x_helper": "0 shows the photo's left edge and 100 its right edge",
+        "image_y": "Photo's place up and down",
+        "image_y_helper": "0 shows the photo's top edge and 100 its bottom edge",
+        "show_battery": "Phone's battery",
+        "battery": "Battery sensor",
+        "battery_helper": "Left empty, the battery of the phone that follows the person is shown",
+        "show_distance": "Distance to home",
+        "show_distance_helper": "Shown while the person is away",
+        "pills": "Place of the battery and the distance",
+        "pills_top": "In a row at the top",
+        "pills_bottom": "In a row at the bottom",
+        "pills_top_left": "Stacked in the top left corner",
+        "pills_top_right": "Stacked in the top right corner",
+        "pills_bottom_left": "Stacked in the bottom left corner",
+        "pills_bottom_right": "Stacked in the bottom right corner",
+        "interactions": "Interactions",
+        "tap_action": "Tap",
+        "hold_action": "Hold",
+        "double_tap_action": "Double tap",
+        "people": "People",
+        "people_helper": "The card shows {max} people at most. Their order decides their colours.",
+        "map_style": "Map style",
+        "map_style_default": "Home Assistant",
+        "map_style_colorful": "Colourful",
+        "map_style_natural": "Natural",
+        "map_style_muted": "Muted",
+        "map_style_gray": "Grey",
+        "map_style_toner": "High contrast"
+    }
+}

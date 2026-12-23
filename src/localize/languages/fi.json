@@ -1,0 +1,112 @@
+{
+    "photo": {
+        "name": "Henkilökuvakortti",
+        "description": "Henkilön kuva ja tieto siitä, missä hän on, mistä alkaen, kuinka kaukana kotoa ja paljonko puhelimessa on akkua"
+    },
+    "routes": {
+        "name": "Reittikortti",
+        "description": "Kartta siitä, missä henkilöt ovat päivän aikana olleet, ja aikajana, jolla päivän voi toistaa"
+    },
+    "place": {
+        "home": "Kotona",
+        "away": "Muualla",
+        "travel": "Matkalla",
+        "unknown": "Ei tiedossa"
+    },
+    "since": {
+        "today": "klo {time} alkaen",
+        "yesterday": "eilen klo {time} alkaen",
+        "week": "{day} klo {time} alkaen",
+        "date": "{date} alkaen",
+        "before": "jo ennen {date}"
+    },
+    "duration": {
+        "minutes": "{m} min",
+        "hours": "{h} t",
+        "hours_minutes": "{h} t {m} min"
+    },
+    "day": {
+        "today": "Tänään",
+        "yesterday": "Eilen"
+    },
+    "pill": {
+        "battery": "Puhelimen akku",
+        "distance": "Etäisyys kotiin"
+    },
+    "player": {
+        "play": "Toista päivä",
+        "pause": "Pysäytä",
+        "now": "Nyt",
+        "whole_day": "Koko päivä",
+        "previous_day": "Edellinen päivä",
+        "next_day": "Seuraava päivä",
+        "time": "Kellonaika"
+    },
+    "problem": {
+        "no_person": "Valitse henkilö kortin asetuksista",
+        "no_people": "Lisää henkilöt kortin asetuksista",
+        "person_missing": "Henkilöä ei löydy",
+        "people_missing": "Henkilöitä ei löydy",
+        "no_history": "Päivän tiedot eivät ole juuri nyt saatavilla"
+    },
+    "map": {
+        "loading": "Karttaa ladataan…"
+    },
+    "map_error": {
+        "webgl": "Tämä selain ei pysty piirtämään karttaa, koska se ei tue WebGL 2:ta",
+        "tiles": "Home Assistantin karttatiilet eivät ole saatavilla. Kortti tarvitsee Home Assistantin version 2026.9.3 tai uudemman.",
+        "style": "Karttaa ei saatu ladattua. Tarkista virheet selaimen konsolista."
+    },
+    "gestures": {
+        "windows": "Zoomaa karttaa vierittämällä Ctrl-näppäin pohjassa",
+        "mac": "Zoomaa karttaa vierittämällä ⌘-näppäin pohjassa",
+        "mobile": "Siirrä karttaa kahdella sormella"
+    },
+    "config": {
+        "invalid_entity": "Virheellinen entity. Sen on oltava henkilö, esim. person.anna.",
+        "invalid_people": "Virheellinen people. Sen on oltava lista henkilöistä, esim. person.anna.",
+        "invalid_too_many": "Liian monta henkilöä. Kortti näyttää enintään {max}.",
+        "invalid_battery": "Virheellinen battery. Sen on oltava anturi.",
+        "invalid_image": "Virheellinen image. Sen on oltava kuvan osoite.",
+        "invalid_number": "Virheellinen {name}. Sen on oltava luku väliltä {min}–{max}.",
+        "invalid_pills": "Virheellinen pills. Se on jokin näistä {values}.",
+        "invalid_map_style": "Virheellinen kartan tyyli. map_style on jokin näistä {values}.",
+        "invalid_rows": "Virheellinen rows. Sen on oltava kokonaisluku, vähintään {min}.",
+        "invalid_height": "Virheellinen height. Sen on oltava luku pikseleinä, vähintään {min}."
+    },
+    "editor": {
+        "entity": "Henkilö",
+        "image": "Kuva",
+        "image_helper": "Tyhjäksi jätettynä näytetään henkilön oma kuva Home Assistantista",
+        "image_zoom": "Kuvan suurennus",
+        "image_x": "Kuvan kohta sivusuunnassa",
+        "image_x_helper": "0 näyttää kuvan vasemman reunan ja 100 oikean",
+        "image_y": "Kuvan kohta pystysuunnassa",
+        "image_y_helper": "0 näyttää kuvan yläreunan ja 100 alareunan",
+        "show_battery": "Puhelimen akku",
+        "battery": "Akkuanturi",
+        "battery_helper": "Tyhjäksi jätettynä näytetään henkilöä seuraavan puhelimen akku",
+        "show_distance": "Etäisyys kotiin",
+        "show_distance_helper": "Näytetään, kun henkilö on poissa kotoa",
+        "pills": "Akun ja etäisyyden paikka",
+        "pills_top": "Rivissä yläreunassa",
+        "pills_bottom": "Rivissä alareunassa",
+        "pills_top_left": "Päällekkäin vasemmassa yläkulmassa",
+        "pills_top_right": "Päällekkäin oikeassa yläkulmassa",
+        "pills_bottom_left": "Päällekkäin vasemmassa alakulmassa",
+        "pills_bottom_right": "Päällekkäin oikeassa alakulmassa",
+        "interactions": "Toiminnot",
+        "tap_action": "Napautus",
+        "hold_action": "Pitkä painallus",
+        "double_tap_action": "Kaksoisnapautus",
+        "people": "Henkilöt",
+        "people_helper": "Kortti näyttää enintään {max} henkilöä. Järjestys ratkaisee heidän värinsä.",
+        "map_style": "Kartan tyyli",
+        "map_style_default": "Home Assistant",
+        "map_style_colorful": "Värikäs",
+        "map_style_natural": "Luonto",
+        "map_style_muted": "Hillitty",
+        "map_style_gray": "Harmaa",
+        "map_style_toner": "Suuri kontrasti"
+    }
+}

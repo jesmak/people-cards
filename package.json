@@ -1,0 +1,52 @@
+{
+    "name": "people-cards",
+    "version": "1.0.0",
+    "description": "Two Home Assistant dashboard cards for the people of a home: a photo with where they are and since when, and a map that replays their day",
+    "keywords": [
+        "home-assistant",
+        "homeassistant",
+        "hass",
+        "lovelace",
+        "custom-cards",
+        "person",
+        "presence",
+        "map",
+        "timeline",
+        "maplibre"
+    ],
+    "type": "module",
+    "private": true,
+    "license": "MIT",
+    "repository": "git@github.com:jesmak/people-cards.git",
+    "engines": {
+        "node": ">=22.13"
+    },
+    "scripts": {
+        "build": "node scripts/build.mjs",
+        "typecheck": "tsc",
+        "lint": "eslint .",
+        "format": "prettier --write .",
+        "format:check": "prettier --check .",
+        "test": "vitest run",
+        "test:watch": "vitest",
+        "check": "npm run typecheck && npm run lint && npm run format:check && npm test && npm run build"
+    },
+    "dependencies": {
+        "@versatiles/style": "^7.1.0",
+        "lit": "^3.3.3",
+        "maplibre-gl": "^6.20.0"
+    },
+    "devDependencies": {
+        "@eslint/compat": "^2.1.1",
+        "@eslint/js": "^10.0.1",
+        "@types/geojson": "^7946.0.16",
+        "esbuild": "^0.28.2",
+        "eslint": "^10.17.0",
+        "happy-dom": "^21.0.4",
+        "prettier": "^3.10.3",
+        "typescript": "~6.0.3",
+        "typescript-eslint": "^8.76.0",
+        "vite": "^8.4.4",
+        "vitest": "^5.1.2"
+    }
+}

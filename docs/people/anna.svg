@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="930" height="630" viewBox="0 0 930 630">
+    <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#3b5b8c" />
+            <stop offset="0.6" stop-color="#e8a06a" />
+            <stop offset="1" stop-color="#f7d08a" />
+        </linearGradient>
+        <linearGradient id="lake" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#e9b27a" />
+            <stop offset="1" stop-color="#3f6288" />
+        </linearGradient>
+    </defs>
+    <rect width="930" height="630" fill="url(#sky)" />
+    <circle cx="250" cy="330" r="46" fill="#fff0c4" />
+    <path d="M0 350 Q120 290 260 335 T520 320 T930 300 V400 H0Z" fill="#46608a" />
+    <path d="M0 375 Q160 340 330 368 T700 350 T930 345 V400 H0Z" fill="#2d4468" />
+    <rect y="392" width="930" height="238" fill="url(#lake)" />
+    <g fill="#ffe2ad" opacity="0.7">
+        <rect x="205" y="410" width="92" height="5" rx="2.5" />
+        <rect x="190" y="432" width="118" height="5" rx="2.5" />
+        <rect x="215" y="458" width="72" height="5" rx="2.5" />
+        <rect x="180" y="490" width="140" height="5" rx="2.5" />
+    </g>
+    <path d="M385 630 Q395 505 505 478 L635 478 Q745 505 758 630Z" fill="#c8453b" />
+    <path d="M505 478 Q570 545 635 478 L620 455 H520Z" fill="#e9dfd0" />
+    <path d="M455 270 Q440 470 500 490 L640 490 Q702 470 685 270Z" fill="#7a4526" />
+    <rect x="535" y="400" width="70" height="90" rx="30" fill="#dba07c" />
+    <ellipse cx="570" cy="320" rx="88" ry="110" fill="#f0bd98" />
+    <path d="M470 290 Q480 200 570 196 Q660 200 670 290 Q620 262 570 262 Q520 262 470 290Z" fill="#7a4526" />
+    <path d="M464 262 Q462 130 570 126 Q678 130 676 262 Q570 226 464 262Z" fill="#2e8b86" />
+    <path d="M460 272 Q570 222 680 272 L678 238 Q570 190 462 238Z" fill="#f3efe4" />
+    <circle cx="570" cy="120" r="24" fill="#f3efe4" />
+    <g fill="#33231b">
+        <circle cx="537" cy="318" r="9" />
+        <circle cx="605" cy="318" r="9" />
+    </g>
+    <path d="M533 368 Q571 402 609 368" fill="none" stroke="#a24c3b" stroke-width="8" stroke-linecap="round" />
+    <g fill="#e8927a" opacity="0.6">
+        <circle cx="512" cy="350" r="15" />
+        <circle cx="630" cy="350" r="15" />
+    </g>
+</svg>

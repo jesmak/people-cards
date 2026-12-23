@@ -1,0 +1,493 @@
+{
+    "clock": "2036-05-14T20:55:00+03:00",
+    "files": ["docs/people"],
+    "states": {
+        "person.anna": {
+            "state": "home",
+            "last_changed": "2036-05-14T17:02:00+03:00",
+            "attributes": {
+                "friendly_name": "Anna",
+                "latitude": 61.4978,
+                "longitude": 23.761,
+                "gps_accuracy": 12,
+                "source": "device_tracker.anna_phone",
+                "device_trackers": ["device_tracker.anna_phone"],
+                "entity_picture": "/local/people/anna.svg#svgView(viewBox(430,170,280,280))"
+            }
+        },
+        "person.matti": {
+            "state": "not_home",
+            "last_changed": "2036-05-14T20:53:00+03:00",
+            "attributes": {
+                "friendly_name": "Matti",
+                "latitude": 61.531,
+                "longitude": 23.65,
+                "gps_accuracy": 12,
+                "source": "device_tracker.matti_phone",
+                "device_trackers": ["device_tracker.matti_phone"],
+                "entity_picture": "/local/people/matti.svg#svgView(viewBox(306,170,280,280))"
+            }
+        },
+        "zone.office": {
+            "state": "0",
+            "attributes": {
+                "friendly_name": "Office",
+                "icon": "mdi:office-building",
+                "latitude": 61.45,
+                "longitude": 23.85,
+                "radius": 150
+            }
+        },
+        "zone.workshop": {
+            "state": "0",
+            "attributes": {
+                "friendly_name": "Workshop",
+                "icon": "mdi:hammer-wrench",
+                "latitude": 61.477,
+                "longitude": 23.507,
+                "radius": 150
+            }
+        },
+        "sensor.anna_phone_battery_level": {
+            "state": "82",
+            "attributes": {
+                "friendly_name": "Anna's phone battery level",
+                "device_class": "battery",
+                "unit_of_measurement": "%",
+                "icon": "mdi:battery-charging-80"
+            }
+        },
+        "sensor.matti_phone_battery_level": {
+            "state": "37",
+            "attributes": {
+                "friendly_name": "Matti's phone battery level",
+                "device_class": "battery",
+                "unit_of_measurement": "%",
+                "icon": "mdi:battery-30"
+            }
+        }
+    },
+    "entities": {
+        "device_tracker.anna_phone": {
+            "device_id": "anna_phone",
+            "platform": "mobile_app"
+        },
+        "sensor.anna_phone_battery_level": {
+            "device_id": "anna_phone",
+            "platform": "mobile_app"
+        },
+        "device_tracker.matti_phone": {
+            "device_id": "matti_phone",
+            "platform": "mobile_app"
+        },
+        "sensor.matti_phone_battery_level": {
+            "device_id": "matti_phone",
+            "platform": "mobile_app"
+        }
+    },
+    "devices": {
+        "anna_phone": {
+            "name": "Anna's phone"
+        },
+        "matti_phone": {
+            "name": "Matti's phone"
+        }
+    },
+    "commands": {
+        "history/history_during_period": [
+            {
+                "with": {
+                    "minimal_response": true
+                },
+                "result": {
+                    "person.anna": [
+                        {
+                            "s": "home",
+                            "lu": 2093230800,
+                            "a": {}
+                        },
+                        {
+                            "s": "not_home",
+                            "lu": 2094351600,
+                            "a": {}
+                        },
+                        {
+                            "s": "Office",
+                            "lu": 2094352980,
+                            "a": {}
+                        },
+                        {
+                            "s": "not_home",
+                            "lu": 2094383280,
+                            "a": {}
+                        },
+                        {
+                            "s": "home",
+                            "lu": 2094386520,
+                            "a": {}
+                        }
+                    ],
+                    "person.matti": [
+                        {
+                            "s": "home",
+                            "lu": 2093230800,
+                            "a": {}
+                        },
+                        {
+                            "s": "not_home",
+                            "lu": 2094354300,
+                            "a": {}
+                        },
+                        {
+                            "s": "Workshop",
+                            "lu": 2094355620,
+                            "a": {}
+                        },
+                        {
+                            "s": "not_home",
+                            "lu": 2094381600,
+                            "a": {}
+                        },
+                        {
+                            "s": "home",
+                            "lu": 2094382860,
+                            "a": {}
+                        },
+                        {
+                            "s": "not_home",
+                            "lu": 2094390000,
+                            "a": {}
+                        }
+                    ]
+                }
+            },
+            {
+                "with": {
+                    "minimal_response": false
+                },
+                "result": {
+                    "person.anna": [
+                        {
+                            "s": "home",
+                            "lu": 2094238800,
+                            "a": {
+                                "latitude": 61.4978,
+                                "longitude": 23.761
+                            }
+                        },
+                        {
+                            "s": "not_home",
+                            "lu": 2094351600,
+                            "a": {
+                                "latitude": 61.493,
+                                "longitude": 23.775
+                            }
+                        },
+                        {
+                            "s": "not_home",
+                            "lu": 2094351840,
+                            "a": {
+                                "latitude": 61.486,
+                                "longitude": 23.789
+                            }
+                        },
+                        {
+                            "s": "not_home",
+                            "lu": 2094352080,
+                            "a": {
+                                "latitude": 61.473,
+                                "longitude": 23.815
+                            }
+                        },
+                        {
+                            "s": "not_home",
+                            "lu": 2094352320,
+                            "a": {
+                                "latitude": 61.46,
+                                "longitude": 23.84
+                            }
+                        },
+                        {
+                            "s": "Office",
+                            "lu": 2094352980,
+                            "a": {
+                                "latitude": 61.45,
+                                "longitude": 23.85
+                            }
+                        },
+                        {
+                            "s": "not_home",
+                            "lu": 2094383280,
+                            "a": {
+                                "latitude": 61.46,
+                                "longitude": 23.815
+                            }
+                        },
+                        {
+                            "s": "not_home",
+                            "lu": 2094383460,
+                            "a": {
+                                "latitude": 61.475,
+                                "longitude": 23.775
+                            }
+                        },
+                        {
+                            "s": "not_home",
+                            "lu": 2094383640,
+                            "a": {
+                                "latitude": 61.49,
+                                "longitude": 23.74
+                            }
+                        },
+                        {
+                            "s": "not_home",
+                            "lu": 2094383820,
+                            "a": {
+                                "latitude": 61.503,
+                                "longitude": 23.715
+                            }
+                        },
+                        {
+                            "s": "not_home",
+                            "lu": 2094384000,
+                            "a": {
+                                "latitude": 61.512,
+                                "longitude": 23.685
+                            }
+                        },
+                        {
+                            "s": "not_home",
+                            "lu": 2094384300,
+                            "a": {
+                                "latitude": 61.5185,
+                                "longitude": 23.668
+                            }
+                        },
+                        {
+                            "s": "not_home",
+                            "lu": 2094385920,
+                            "a": {
+                                "latitude": 61.51,
+                                "longitude": 23.69
+                            }
+                        },
+                        {
+                            "s": "not_home",
+                            "lu": 2094386160,
+                            "a": {
+                                "latitude": 61.504,
+                                "longitude": 23.722
+                            }
+                        },
+                        {
+                            "s": "home",
+                            "lu": 2094386520,
+                            "a": {
+                                "latitude": 61.4978,
+                                "longitude": 23.761
+                            }
+                        }
+                    ],
+                    "person.matti": [
+                        {
+                            "s": "home",
+                            "lu": 2094238800,
+                            "a": {
+                                "latitude": 61.4978,
+                                "longitude": 23.761
+                            }
+                        },
+                        {
+                            "s": "not_home",
+                            "lu": 2094354300,
+                            "a": {
+                                "latitude": 61.492,
+                                "longitude": 23.735
+                            }
+                        },
+                        {
+                            "s": "not_home",
+                            "lu": 2094354540,
+                            "a": {
+                                "latitude": 61.487,
+                                "longitude": 23.69
+                            }
+                        },
+                        {
+                            "s": "not_home",
+                            "lu": 2094354780,
+                            "a": {
+                                "latitude": 61.482,
+                                "longitude": 23.63
+                            }
+                        },
+                        {
+                            "s": "not_home",
+                            "lu": 2094355020,
+                            "a": {
+                                "latitude": 61.479,
+                                "longitude": 23.57
+                            }
+                        },
+                        {
+                            "s": "Workshop",
+                            "lu": 2094355620,
+                            "a": {
+                                "latitude": 61.477,
+                                "longitude": 23.507
+                            }
+                        },
+                        {
+                            "s": "not_home",
+                            "lu": 2094381600,
+                            "a": {
+                                "latitude": 61.48,
+                                "longitude": 23.572
+                            }
+                        },
+                        {
+                            "s": "not_home",
+                            "lu": 2094381840,
+                            "a": {
+                                "latitude": 61.4835,
+                                "longitude": 23.632
+                            }
+                        },
+                        {
+                            "s": "not_home",
+                            "lu": 2094382080,
+                            "a": {
+                                "latitude": 61.489,
+                                "longitude": 23.692
+                            }
+                        },
+                        {
+                            "s": "not_home",
+                            "lu": 2094382320,
+                            "a": {
+                                "latitude": 61.4945,
+                                "longitude": 23.738
+                            }
+                        },
+                        {
+                            "s": "home",
+                            "lu": 2094382860,
+                            "a": {
+                                "latitude": 61.4978,
+                                "longitude": 23.761
+                            }
+                        },
+                        {
+                            "s": "not_home",
+                            "lu": 2094390000,
+                            "a": {
+                                "latitude": 61.503,
+                                "longitude": 23.722
+                            }
+                        },
+                        {
+                            "s": "not_home",
+                            "lu": 2094390240,
+                            "a": {
+                                "latitude": 61.513,
+                                "longitude": 23.685
+                            }
+                        },
+                        {
+                            "s": "not_home",
+                            "lu": 2094390480,
+                            "a": {
+                                "latitude": 61.53,
+                                "longitude": 23.645
+                            }
+                        },
+                        {
+                            "s": "not_home",
+                            "lu": 2094390720,
+                            "a": {
+                                "latitude": 61.545,
+                                "longitude": 23.61
+                            }
+                        },
+                        {
+                            "s": "not_home",
+                            "lu": 2094391200,
+                            "a": {
+                                "latitude": 61.556,
+                                "longitude": 23.596
+                            }
+                        },
+                        {
+                            "s": "not_home",
+                            "lu": 2094400080,
+                            "a": {
+                                "latitude": 61.546,
+                                "longitude": 23.614
+                            }
+                        },
+                        {
+                            "s": "not_home",
+                            "lu": 2094400380,
+                            "a": {
+                                "latitude": 61.531,
+                                "longitude": 23.65
+                            }
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    "shots": [
+        {
+            "name": "photos",
+            "width": 410,
+            "view": {
+                "type": "sections",
+                "max_columns": 1,
+                "sections": [
+                    {
+                        "type": "grid",
+                        "cards": [
+                            {
+                                "type": "custom:person-photo-card",
+                                "entity": "person.anna",
+                                "image": "/local/people/anna.svg",
+                                "image_x": 70,
+                                "image_zoom": 105
+                            },
+                            {
+                                "type": "custom:person-photo-card",
+                                "entity": "person.matti",
+                                "image": "/local/people/matti.svg",
+                                "image_x": 45
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "name": "routes",
+            "width": 400,
+            "card": {
+                "type": "custom:people-routes-card",
+                "people": ["person.anna", "person.matti"]
+            }
+        },
+        {
+            "name": "playing",
+            "width": 400,
+            "card": {
+                "type": "custom:people-routes-card",
+                "people": ["person.anna", "person.matti"]
+            },
+            "clicks": [
+                {
+                    "selector": ".strips",
+                    "at": [0.341, 0.5]
+                }
+            ]
+        }
+    ]
+}
