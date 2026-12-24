@@ -306,3 +306,27 @@ describe("segments", () => {
         expect(all[0].title).toBe("");
     });
 });
+
+describe("slideSwitch", () => {
+    const shown = (on: boolean | undefined, turn = () => {}) => {
+        const root = document.createElement("div");
+        render(look.slideSwitch(on, "Turn the fan on or off", turn), root);
+        return root.querySelector<HTMLButtonElement>(".look-switch")!;
+    };
+
+    it("says whether it is on, and turns", () => {
+        let turned = 0;
+        const button = shown(true, () => (turned += 1));
+        expect([button.getAttribute("aria-checked"), button.classList.contains("on"), button.disabled]).toEqual(["true", true, false]);
+        button.click();
+        expect(turned).toBe(1);
+        expect([shown(false).getAttribute("aria-checked"), shown(false).classList.contains("on")]).toEqual(["false", false]);
+    });
+
+    it("can't be turned while its state isn't known", () => {
+        let turned = 0;
+        const button = shown(undefined, () => (turned += 1));
+        button.click();
+        expect([button.disabled, turned]).toEqual([true, 0]);
+    });
+});
