@@ -87,11 +87,14 @@ those in [Options set in YAML only](#options-set-in-yaml-only) only by hand.
 
 ### People routes card
 
-| Name        | Type   | Description                                                                                                                                                                                 | Default  |
-| ----------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- |
-| `type`      | string | `custom:people-routes-card`                                                                                                                                                                 | required |
-| `people`    | list   | The persons shown, 6 at most. Their order decides their colours                                                                                                                             | required |
-| `map_style` | string | The map's look. `default` is Home Assistant's own map, and the others are `colorful`, `natural`, `muted`, `gray` and `toner`, which has a high contrast. Each is light or dark by the theme | `muted`  |
+| Name            | Type    | Description                                                                                                                                                                                 | Default  |
+| --------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- |
+| `type`          | string  | `custom:people-routes-card`                                                                                                                                                                 | required |
+| `people`        | list    | The persons shown, 6 at most. Their order decides their colours                                                                                                                             | required |
+| `show_map`      | boolean | Shows the map. It and `show_timeline` can't both be `false`                                                                                                                                 | `true`   |
+| `show_player`   | boolean | Shows the line of the play button, the time and the day's arrows. Without it the day shown is told at the top right                                                                         | `true`   |
+| `show_timeline` | boolean | Shows the strips of the day                                                                                                                                                                 | `true`   |
+| `map_style`     | string  | The map's look. `default` is Home Assistant's own map, and the others are `colorful`, `natural`, `muted`, `gray` and `toner`, which has a high contrast. Each is light or dark by the theme | `muted`  |
 
 ### Options set in YAML only
 
@@ -159,6 +162,10 @@ between them. Pointing at a part, or tapping it, tells the place, its times and 
 - **Other days:** the arrows go back as far as the recorder does, 30 days at most. A day or a time left as it is for ten
   minutes is let go, so a wall panel doesn't stay on an old one.
 
+The map, the line of the playback buttons and the timeline can each be hidden, though not the map and the timeline both.
+Without the line of the playback buttons the day shown is told at the top right and can't be changed. The time dragged to
+is then told under the strips, and dragging to the end goes back to the whole day, or to now.
+
 The card opens on today. While nobody has been out today, it shows the latest day somebody was, and changes to today as
 soon as somebody leaves. A day being played or dragged stays until it is let go.
 
@@ -172,17 +179,21 @@ The map moves with two fingers, or with Ctrl and the mouse wheel, so it doesn't 
 In a sections view the photo card is half a section wide and three rows high, and can be made wider and higher. The
 photo takes the height added.
 
-The routes card is a section wide at the least. Its height follows the number of people, and in a height set for it the
-map takes what the strips leave.
+The routes card is a section wide at the least. Its height follows the number of people and the parts shown, and in a
+height set for it the map takes what the other parts leave. Without the map its rows can't be changed in the layout tab.
 
-| Card                       | Rows by itself | Least rows | Least `height` |
-| -------------------------- | -------------- | ---------- | -------------- |
-| Person photo card          | 3              | 3          | 184            |
-| Routes card, 1 or 2 people | 5              | 4          | 248            |
-| Routes card, 3 people      | 6              | 4          | 248            |
-| Routes card, 4 people      | 6              | 5          | 312            |
-| Routes card, 5 people      | 7              | 5          | 312            |
-| Routes card, 6 people      | 7              | 6          | 376            |
+The table has the rows of the routes card by itself, and in brackets the least it can be held to.
+
+| Hidden                            | 1 or 2 people | 3 people | 4 people | 5 people | 6 people |
+| --------------------------------- | ------------- | -------- | -------- | -------- | -------- |
+| Nothing                           | 5 (4)         | 6 (4)    | 6 (5)    | 7 (5)    | 7 (6)    |
+| `show_player`                     | 5 (3)         | 5 (4)    | 6 (4)    | 6 (5)    | 6 (5)    |
+| `show_timeline`                   | 4 (3)         | 4 (3)    | 4 (3)    | 4 (3)    | 4 (3)    |
+| `show_player` and `show_timeline` | 4 (2)         | 4 (2)    | 4 (2)    | 4 (2)    | 4 (2)    |
+| `show_map`                        | 2 (2)         | 3 (3)    | 3 (3)    | 4 (4)    | 4 (4)    |
+| `show_map` and `show_player`      | 2 (2)         | 3 (3)    | 3 (3)    | 3 (3)    | 4 (4)    |
+
+The least `height` in pixels is 64 for each of the least rows, less 8. For the photo card it is 184, and for four rows 248.
 
 ## Examples
 

@@ -71,6 +71,7 @@
         "invalid_image": "Invalid image. It must be a picture's address.",
         "invalid_number": "Invalid {name}. It must be a number from {min} to {max}.",
         "invalid_pills": "Invalid pills. It must be one of {values}.",
+        "invalid_shown": "Invalid show_map and show_timeline. Only one of them can be false.",
         "invalid_map_style": "Invalid map style. map_style must be one of {values}.",
         "invalid_rows": "Invalid rows. It must be a whole number of at least {min}.",
         "invalid_height": "Invalid height. It must be a number of pixels, at least {min}."
@@ -102,6 +103,10 @@
         "double_tap_action": "Double tap",
         "people": "People",
         "people_helper": "The card shows {max} people at most. Their order decides their colours.",
+        "shown": "Details shown",
+        "show_map": "Map",
+        "show_player": "Playback buttons and choice of day",
+        "show_timeline": "Timeline",
         "map_style": "Map style",
         "map_style_default": "Home Assistant",
         "map_style_colorful": "Colourful",

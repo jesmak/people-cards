@@ -20,6 +20,9 @@ export const MAP_STYLES = ["default", "colorful", "natural", "muted", "gray", "t
 export type MapStyle = (typeof MAP_STYLES)[number];
 export const DEFAULT_MAP_STYLE: MapStyle = "muted";
 
+/** The routes card's parts that can be hidden, in the order the card shows them. */
+export const PARTS = ["show_map", "show_player", "show_timeline"] as const;
+
 /** Where the battery and the distance are on the photo: side by side at an edge, or one over the other in a corner. */
 export const PILLS = ["top", "bottom", "top_left", "top_right", "bottom_left", "bottom_right"] as const;
 type Pills = (typeof PILLS)[number];
@@ -49,6 +52,10 @@ export interface PhotoOptions {
 
 export interface RoutesOptions {
     people: string[];
+    showMap: boolean;
+    /** The line of the play button, the time and the day's arrows. */
+    showPlayer: boolean;
+    showTimeline: boolean;
     mapStyle: MapStyle;
 }
 
@@ -90,8 +97,13 @@ export function parseRoutes(config: Record<string, unknown>): RoutesOptions {
     const people = config.people ?? [];
     if (!Array.isArray(people)) throw invalid("people");
     if (people.length > MAX_PEOPLE) throw invalid("too_many", { max: MAX_PEOPLE });
+    const [showMap, showPlayer, showTimeline] = PARTS.map((part) => config[part] !== false);
+    if (!showMap && !showTimeline) throw invalid("shown");
     return {
         people: [...new Set(people.map((id) => entity(id || "?", "person", "people")))],
+        showMap,
+        showPlayer,
+        showTimeline,
         mapStyle: choice(config.map_style, MAP_STYLES, DEFAULT_MAP_STYLE, "map_style"),
     };
 }

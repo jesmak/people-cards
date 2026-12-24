@@ -61,12 +61,23 @@ describe("the photo card's options", () => {
 });
 
 describe("the routes card's options", () => {
-    it("take each person once, and a muted map unless told otherwise", () => {
+    it("take each person once, and show everything on a muted map unless told otherwise", () => {
+        const defaults = { showMap: true, showPlayer: true, showTimeline: true, mapStyle: "muted" };
         expect(parseRoutes({ people: ["person.matti", "person.liisa", "person.matti"] })).toEqual({
             people: ["person.matti", "person.liisa"],
-            mapStyle: "muted",
+            ...defaults,
         });
-        expect(parseRoutes({})).toEqual({ people: [], mapStyle: "muted" });
+        expect(parseRoutes({})).toEqual({ people: [], ...defaults });
+    });
+
+    it("hide any part, but not the map and the timeline both", () => {
+        expect(parseRoutes({ show_map: false, show_player: false })).toMatchObject({
+            showMap: false,
+            showPlayer: false,
+            showTimeline: true,
+        });
+        expect(parseRoutes({ show_timeline: false, show_player: false })).toMatchObject({ showMap: true, showTimeline: false });
+        expect(() => parseRoutes({ show_map: false, show_timeline: false })).toThrow("show_timeline");
     });
 
     it("say what is wrong", () => {

@@ -86,6 +86,7 @@ var en_default = {
     invalid_image: "Invalid image. It must be a picture's address.",
     invalid_number: "Invalid {name}. It must be a number from {min} to {max}.",
     invalid_pills: "Invalid pills. It must be one of {values}.",
+    invalid_shown: "Invalid show_map and show_timeline. Only one of them can be false.",
     invalid_map_style: "Invalid map style. map_style must be one of {values}.",
     invalid_rows: "Invalid rows. It must be a whole number of at least {min}.",
     invalid_height: "Invalid height. It must be a number of pixels, at least {min}."
@@ -117,6 +118,10 @@ var en_default = {
     double_tap_action: "Double tap",
     people: "People",
     people_helper: "The card shows {max} people at most. Their order decides their colours.",
+    shown: "Details shown",
+    show_map: "Map",
+    show_player: "Playback buttons and choice of day",
+    show_timeline: "Timeline",
     map_style: "Map style",
     map_style_default: "Home Assistant",
     map_style_colorful: "Colourful",
@@ -201,6 +206,7 @@ var fi_default = {
     invalid_image: "Virheellinen image. Sen on oltava kuvan osoite.",
     invalid_number: "Virheellinen {name}. Sen on oltava luku v\xE4lilt\xE4 {min}\u2013{max}.",
     invalid_pills: "Virheellinen pills. Se on jokin n\xE4ist\xE4 {values}.",
+    invalid_shown: "Virheelliset show_map ja show_timeline. Vain toinen niist\xE4 voi olla false.",
     invalid_map_style: "Virheellinen kartan tyyli. map_style on jokin n\xE4ist\xE4 {values}.",
     invalid_rows: "Virheellinen rows. Sen on oltava kokonaisluku, v\xE4hint\xE4\xE4n {min}.",
     invalid_height: "Virheellinen height. Sen on oltava luku pikselein\xE4, v\xE4hint\xE4\xE4n {min}."
@@ -232,6 +238,10 @@ var fi_default = {
     double_tap_action: "Kaksoisnapautus",
     people: "Henkil\xF6t",
     people_helper: "Kortti n\xE4ytt\xE4\xE4 enint\xE4\xE4n {max} henkil\xF6\xE4. J\xE4rjestys ratkaisee heid\xE4n v\xE4rins\xE4.",
+    shown: "N\xE4ytett\xE4v\xE4t tiedot",
+    show_map: "Kartta",
+    show_player: "Toistopainikkeet ja p\xE4iv\xE4n valinta",
+    show_timeline: "Aikajana",
     map_style: "Kartan tyyli",
     map_style_default: "Home Assistant",
     map_style_colorful: "V\xE4rik\xE4s",
@@ -7324,6 +7334,7 @@ var COLORS = {
 var MAX_PEOPLE = COLORS.dark.length;
 var MAP_STYLES = ["default", "colorful", "natural", "muted", "gray", "toner"];
 var DEFAULT_MAP_STYLE = "muted";
+var PARTS = ["show_map", "show_player", "show_timeline"];
 var PILLS = ["top", "bottom", "top_left", "top_right", "bottom_left", "bottom_right"];
 var DEFAULT_PILLS = "top";
 var IMAGE_NUMBERS = {
@@ -7358,8 +7369,13 @@ function parseRoutes(config) {
   const people = config.people ?? [];
   if (!Array.isArray(people)) throw invalid("people");
   if (people.length > MAX_PEOPLE) throw invalid("too_many", { max: MAX_PEOPLE });
+  const [showMap, showPlayer, showTimeline] = PARTS.map((part) => config[part] !== false);
+  if (!showMap && !showTimeline) throw invalid("shown");
   return {
     people: [...new Set(people.map((id2) => entity(id2 || "?", "person", "people")))],
+    showMap,
+    showPlayer,
+    showTimeline,
     mapStyle: choice(config.map_style, MAP_STYLES, DEFAULT_MAP_STYLE, "map_style")
   };
 }
@@ -31497,18 +31513,32 @@ function interactionsSection() {
     ]
   };
 }
+function shownField(offered, label) {
+  return {
+    name: "shown",
+    selector: { select: { multiple: true, mode: "list", options: offered.map((value) => ({ value, label: label(value) })) } }
+  };
+}
 
 // src/people-routes-card-editor.ts
+function partsField(shown, text) {
+  const field = shownField(PARTS, (part) => text(`editor.${part}`));
+  const needed = ["show_map", "show_timeline"].filter((part) => shown.includes(part));
+  for (const option of field.selector.select.options) option.disabled = needed.length === 1 && option.value === needed[0];
+  return field;
+}
 var PeopleRoutesCardEditor = class extends i4 {
   constructor() {
     super(...arguments);
     this.config = {};
     this.changed = (event) => {
       event.stopPropagation();
-      const { map_style, people, ...rest } = event.detail.value;
+      const { map_style, people, shown, ...rest } = event.detail.value;
+      for (const part of PARTS) delete rest[part];
       this.config = {
         ...rest,
         ...Array.isArray(people) && people.length ? { people } : {},
+        ...Object.fromEntries(PARTS.filter((part) => !shown.includes(part)).map((part) => [part, false])),
         ...map_style === DEFAULT_MAP_STYLE ? {} : { map_style }
       };
       this.dispatchEvent(new CustomEvent("config-changed", { detail: { config: this.config }, bubbles: true, composed: true }));
@@ -31520,13 +31550,15 @@ var PeopleRoutesCardEditor = class extends i4 {
   render() {
     if (!this.hass) return A;
     const text = sayer(this.hass);
+    const shown = PARTS.filter((part) => this.config[part] !== false);
     const schema = [
       { name: "people", selector: { entity: { multiple: true, reorder: true, filter: { domain: "person" } } } },
-      dropdown("map_style", MAP_STYLES, text)
+      partsField(shown, text),
+      ...shown.includes("show_map") ? [dropdown("map_style", MAP_STYLES, text)] : []
     ];
     return b2`<ha-form
             .hass=${this.hass}
-            .data=${{ map_style: DEFAULT_MAP_STYLE, ...this.config }}
+            .data=${{ map_style: DEFAULT_MAP_STYLE, ...this.config, shown }}
             .schema=${schema}
             .computeLabel=${({ name }) => text(`editor.${name}`)}
             .computeHelper=${({ name }) => name === "people" ? text("editor.people_helper", { max: MAX_PEOPLE }) : helperOf(text, name)}
@@ -31545,12 +31577,18 @@ if (!customElements.get("people-routes-card-editor")) customElements.define("peo
 // src/people-routes-card.ts
 var MAP_PX = 192;
 var MAP_LEAST_PX = 100;
-var UNDER_PX = 120;
+var BORDER_PX = 2;
+var UNDER_PAD_PX = 18;
+var PLAYER_PX = 32;
+var DAY_PX = 20;
+var LANES_GAP_PX = 6;
 var PERSON_PX = 24;
+var AXIS_PX = 14;
 var PAD_PX = { wide: 16, narrow: 12 };
 var NARROW_PX = 400;
 var BESIDE_STRIPS_PX = 30;
 var ICON_ROOM_PX = 16;
+var HOUR_ROOM_PX = 8;
 var MANY_PEOPLE = 4;
 var TICK_MS = 3e4;
 var IDLE_S = 10 * 60;
@@ -31560,8 +31598,11 @@ var LEAD_S = 5 * 60;
 var KEY_S = 5 * 60;
 var TOUCH_SLACK_PX = 6;
 var AXIS_HOURS = [0, 6, 12, 18, 24];
-function rowsFor(people, map) {
-  return (wholeRows(UNDER_PX + (Math.max(people, 1) - 2) * PERSON_PX + map) + 8) / 64;
+function rowsFor({ people, showMap, showPlayer, showTimeline }, map) {
+  const line2 = showPlayer ? PLAYER_PX : showMap ? 0 : DAY_PX;
+  const lanes = showTimeline ? Math.max(people.length, 1) * PERSON_PX + AXIS_PX : 0;
+  const under = line2 || lanes ? UNDER_PAD_PX + line2 + lanes + (line2 && lanes ? LANES_GAP_PX : 0) : 0;
+  return (wholeRows(BORDER_PX + under + (showMap ? map : 0)) + 8) / 64;
 }
 var PeopleRoutesCard = class extends i4 {
   constructor() {
@@ -31657,7 +31698,7 @@ var PeopleRoutesCard = class extends i4 {
   }
   setConfig(config) {
     const options = parseRoutes(config);
-    checkSize(config, rowsFor(options.people.length, MAP_LEAST_PX));
+    checkSize(config, rowsFor(options, MAP_LEAST_PX));
     const before = this.options;
     this.config = config;
     this.options = options;
@@ -31667,19 +31708,23 @@ var PeopleRoutesCard = class extends i4 {
       this.release();
       if (this.hass) void this.load();
     }
+    if (before && !options.showPlayer) this.release();
   }
-  rows() {
-    return rowsFor(this.options?.people.length ?? 2, MAP_PX);
+  rows(map = MAP_PX) {
+    return rowsFor(this.options ?? parseRoutes({}), map);
   }
   getCardSize() {
     return heightStyle(this.config, "grid") ? cardSize(this.config) : Math.ceil(rowsHeight(this.rows()) / 50);
   }
   getGridOptions() {
+    const rows = gridRows(this.config) ?? this.rows();
     return {
       columns: 12,
       min_columns: 12,
-      rows: gridRows(this.config) ?? this.rows(),
-      min_rows: rowsFor(this.options?.people.length ?? 2, MAP_LEAST_PX)
+      rows,
+      min_rows: this.rows(MAP_LEAST_PX),
+      // Only the map has a use for more.
+      ...this.options?.showMap === false ? { max_rows: rows } : {}
     };
   }
   connectedCallback() {
@@ -31900,17 +31945,43 @@ var PeopleRoutesCard = class extends i4 {
     const blocked = !options.people.length ? problem("setup", say("problem.no_people")) : options.people.every((id2) => !hass.states[id2]) ? problem("missing", say("problem.people_missing"), { ids: options.people }) : this.failed && !this.view ? problem("unavailable", say("problem.no_history")) : null;
     const narrow = this.narrow() ? "narrow" : "";
     if (blocked) return b2`<ha-card class=${narrow} style=${height}>${blocked}</ha-card>`;
+    const { showMap, showPlayer, showTimeline } = options;
+    const missing = options.people.filter((id2) => !hass.states[id2]);
     return b2`
-            <ha-card class=${narrow} style=${height}>
-                <div class="map-wrap">
-                    <div class="map" ?inert=${this.mapError !== ""}></div>
-                    ${this.mapError ? b2`<div class="cover">
-                                  ${problem(this.mapError === "webgl" ? "missing" : "unavailable", say(`map_error.${this.mapError}`))}
-                              </div>` : this.map ? this.where() : b2`<div class="cover loading">${say("map.loading")}</div>`}
-                </div>
-                <div class="under">${this.player()} ${this.lanes()}</div>
+            <ha-card class="${narrow} ${showMap ? "" : "bare"}" style=${height}>
+                ${showMap ? this.mapPart() : A}
+                ${showPlayer || showTimeline || missing.length ? b2`<div class="under">
+                              ${showPlayer ? this.player() : showMap ? A : b2`<div class="day">${this.date()}</div>`}
+                              ${showTimeline ? this.lanes() : A} ${missing.length ? this.gone(missing) : A}
+                          </div>` : A}
             </ha-card>
         `;
+  }
+  mapPart() {
+    const say = sayer(this.hass);
+    return b2`<div class="map-wrap">
+            <div class="map" ?inert=${this.mapError !== ""}></div>
+            ${this.mapError ? b2`<div class="cover">
+                          ${problem(this.mapError === "webgl" ? "missing" : "unavailable", say(`map_error.${this.mapError}`))}
+                      </div>` : this.map ? A : b2`<div class="cover loading">${say("map.loading")}</div>`}
+            <div class="corner">
+                ${this.options.showPlayer ? A : b2`<div class="plate">${this.date()}</div>`}
+                ${this.map && !this.mapError ? this.where() : A}
+            </div>
+        </div>`;
+  }
+  /** The day shown, which may be an earlier one than today also when it can't be chosen. */
+  date() {
+    return dayName(this.view?.start ?? this.shownDay(), this.now, this.hass);
+  }
+  /** The people not found, on a line as high as the strip it is in place of. */
+  gone(missing) {
+    return b2`<div class="look-message gone">
+            <ha-icon icon="mdi:help-circle-outline"></ha-icon>
+            <div class="look-message-text">
+                ${sayer(this.hass)(missing.length === 1 ? "problem.person_missing" : "problem.people_missing")} ${idsInfo(missing)}
+            </div>
+        </div>`;
   }
   narrow() {
     return this.width > 0 && this.width < NARROW_PX;
@@ -31950,7 +32021,7 @@ var PeopleRoutesCard = class extends i4 {
                       </button>`}
             <span class="days">
                 ${button("mdi:chevron-left", say("player.previous_day"), !(begins < asked), () => this.step(-1))}
-                <span class="date">${dayName(start, this.now, hass)}</span>
+                <span class="date">${this.date()}</span>
                 ${button("mdi:chevron-right", say("player.next_day"), daysAgo(asked, this.now, zoneOf(hass)) < 1, () => this.step(1))}
             </span>
         </div>`;
@@ -31959,12 +32030,14 @@ var PeopleRoutesCard = class extends i4 {
     const { hass, view, at: at3 } = this;
     const say = sayer(hass);
     const people = view?.people ?? [];
-    const missing = this.options.people.filter((id2) => !hass.states[id2]);
+    const { people: ids, showPlayer } = this.options;
     const share = (time) => view ? (time - view.start) / (view.end - view.start) * 100 : 0;
     const shown = at3 ?? view?.until ?? 0;
     const cursor = view && (at3 !== null || view.today);
+    const told = at3 === null || showPlayer ? null : share(at3);
+    const covered = (left) => told !== null && Math.abs(left - told) / 100 * this.stripWidth() < clock(shown, hass).length * HOUR_ROOM_PX;
     const spoken = view ? [clock(shown, hass), ...people.map(({ name, stays }) => `${name} ${placeText(stayAt(stays, shown), say)}`)] : [];
-    return b2`<div class="lanes" style="--people: ${this.options.people.length - missing.length}">
+    return b2`<div class="lanes" style="--people: ${ids.filter((id2) => hass.states[id2]).length}">
             <div class="faces">
                 ${people.map(
       ({ name, color: color2, picture }) => b2`<span
@@ -31999,21 +32072,20 @@ var PeopleRoutesCard = class extends i4 {
             <div class="axis">
                 ${view ? AXIS_HOURS.map((hour) => {
       const time = dayStart(view.start + 12 * 3600, 0, zoneOf(hass), hour);
-      return b2`<span style="left: ${share(time)}%">${hourName(hour, time, hass)}</span>`;
+      return b2`<span style="left: ${share(time)}%" ?hidden=${covered(share(time))}
+                                  >${hourName(hour, time, hass)}</span
+                              >`;
     }) : A}
+                ${told === null ? A : b2`<b style="left: ${told}%; transform: translateX(-${told}%)">${clock(shown, hass)}</b>`}
             </div>
-            ${missing.length ? b2`<div class="look-message gone">
-                          <ha-icon icon="mdi:help-circle-outline"></ha-icon>
-                          <div class="look-message-text">
-                              ${say(missing.length === 1 ? "problem.person_missing" : "problem.people_missing")} ${idsInfo(missing)}
-                          </div>
-                      </div>` : A}
         </div>`;
+  }
+  stripWidth() {
+    return this.width - BESIDE_STRIPS_PX - 2 * (this.narrow() ? PAD_PX.narrow : PAD_PX.wide);
   }
   segment(stay, share) {
     const [left, width] = [share(stay.from), share(stay.to) - share(stay.from)];
-    const strip = this.width - BESIDE_STRIPS_PX - 2 * (this.narrow() ? PAD_PX.narrow : PAD_PX.wide);
-    const icon = stay.kind === "zone" && width / 100 * strip >= ICON_ROOM_PX;
+    const icon = stay.kind === "zone" && width / 100 * this.stripWidth() >= ICON_ROOM_PX;
     return b2`<i class=${stay.kind} style="left: ${left}%; width: ${width}%"
             >${icon ? b2`<ha-icon .icon=${this.view.icons.get(stay.zone)}></ha-icon>` : A}</i
         >`;
@@ -32057,6 +32129,7 @@ var PeopleRoutesCard = class extends i4 {
       await map.init();
       if (!place.isConnected) {
         map.destroy();
+        this.requestUpdate();
         return;
       }
       this.map = map;
@@ -32179,8 +32252,22 @@ PeopleRoutesCard.styles = [
             .pin[hidden] {
                 display: none;
             }
-            .plate {
+            /* Over the cover too, as the day is told also while there is no map. */
+            .corner {
                 position: absolute;
+                z-index: 4;
+                top: 10px;
+                right: 10px;
+                max-width: calc(100% - 20px);
+                display: grid;
+                grid-template-columns: minmax(0, auto);
+                justify-items: end;
+                gap: 4px;
+                pointer-events: none;
+            }
+            .plate {
+                box-sizing: border-box;
+                max-width: 100%;
                 padding: 3px 8px;
                 border-radius: 8px;
                 background: var(--plate);
@@ -32188,14 +32275,8 @@ PeopleRoutesCard.styles = [
                 line-height: 18px;
             }
             .where {
-                z-index: 2;
-                top: 10px;
-                right: 10px;
-                max-width: calc(100% - 20px);
-                box-sizing: border-box;
                 display: grid;
                 gap: 1px;
-                pointer-events: none;
             }
             .where span {
                 display: flex;
@@ -32234,12 +32315,39 @@ PeopleRoutesCard.styles = [
                 flex: none;
                 padding: 8px var(--look-pad) 10px;
             }
+            /* With no map the room left over goes between the two parts, 12 px at most, and then around them. */
+            .bare .under {
+                flex: 1;
+                /* Its least height would have the whole gap in it. */
+                min-height: 0;
+                display: grid;
+                grid-template: auto minmax(0, 12px) auto / minmax(0, 1fr);
+                align-content: center;
+            }
+            .bare .lanes {
+                grid-row: 3;
+            }
+            .bare .gone {
+                grid-row: 4;
+            }
+            /* Only the map needs clipping, and a tooltip over the topmost strip may reach past the card. */
+            ha-card.bare {
+                overflow: visible;
+            }
             .player {
                 display: flex;
                 align-items: center;
                 height: 32px;
-                margin-bottom: 6px;
                 white-space: nowrap;
+            }
+            .day {
+                text-align: end;
+                font-size: 13px;
+                line-height: 20px;
+                color: var(--primary-text-color);
+            }
+            :is(.player, .day) + .lanes {
+                margin-top: 6px;
             }
             .round {
                 flex: none;
@@ -32383,6 +32491,10 @@ PeopleRoutesCard.styles = [
                 background: var(--primary-text-color);
                 pointer-events: none;
             }
+            /* Over the map's corner, which it reaches where there is no player between them. */
+            .look-tip {
+                z-index: 5;
+            }
             .look-tip b {
                 font-weight: 600;
             }
@@ -32404,12 +32516,17 @@ PeopleRoutesCard.styles = [
             .axis span:first-child {
                 transform: none;
             }
-            .axis span:last-child {
+            .axis span:last-of-type {
                 transform: translateX(-100%);
             }
-            /* As high as the strip it is in place of. */
+            /* The time dragged to, among the hours, where there is no player to tell it. */
+            .axis b {
+                position: absolute;
+                font-weight: 600;
+                font-variant-numeric: tabular-nums;
+                color: var(--primary-text-color);
+            }
             .gone {
-                grid-column: 1 / -1;
                 height: 20px;
                 margin-top: 4px;
             }

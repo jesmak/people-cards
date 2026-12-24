@@ -4,7 +4,14 @@ import type { PeopleRoutesCard } from "../src/people-routes-card";
 import { at, house, row, workday, type House } from "./house";
 
 // happy-dom has no WebGL, and the tile proxy is Home Assistant's, so the card is tested without its map.
-const drawn = vi.hoisted(() => ({ starts: 0, ends: 0, fails: "", times: [] as number[], fresh: [] as boolean[] }));
+const drawn = vi.hoisted(() => ({
+    starts: 0,
+    ends: 0,
+    fails: "",
+    loading: undefined as Promise<void> | undefined,
+    times: [] as number[],
+    fresh: [] as boolean[],
+}));
 const page = vi.hoisted(() => ({ scrolled: null as ((inView: boolean) => void) | null }));
 vi.mock("../src/map-tiles", () => ({
     ensureToken: async () => {},
@@ -20,6 +27,7 @@ vi.mock("../src/routes-map", async () => {
         RoutesMap: class {
             async init() {
                 drawn.starts += 1;
+                await drawn.loading;
                 if (drawn.fails) throw new MapError(drawn.fails as "webgl", "made up");
             }
             async setStyle() {}
@@ -97,7 +105,7 @@ async function press(card: PeopleRoutesCard, key: string): Promise<void> {
 beforeEach(() => {
     vi.useFakeTimers();
     vi.setSystemTime(at(14, 12) * 1000);
-    Object.assign(drawn, { starts: 0, ends: 0, fails: "", times: [], fresh: [] });
+    Object.assign(drawn, { starts: 0, ends: 0, fails: "", loading: undefined, times: [], fresh: [] });
     home = house({ [ANNA]: [row(at(10, 9), "home"), ...workday(12)], [MATTI]: [row(at(10, 9), "home")] });
     vi.spyOn(console, "warn").mockImplementation(() => {});
     vi.spyOn(console, "error").mockImplementation(() => {});
@@ -405,6 +413,107 @@ describe("what isn't there", () => {
     });
 });
 
+describe("a card with parts hidden", () => {
+    it("tells the day on the map when there is no player, also the one it picks by itself", async () => {
+        const card = await mount({ show_player: false });
+        expect([one(card, ".player"), text(card, ".corner")]).toEqual([null, "Tue 12/05"]);
+        vi.advanceTimersByTime(1000);
+        card.hass = home.move(MATTI, "not_home", 3);
+        vi.advanceTimersByTime(1000);
+        await settle(card);
+        expect(text(card, ".corner")).toBe("Today");
+    });
+
+    it("tells the time dragged to under the strips when there is no player", async () => {
+        const card = await mount({ show_player: false });
+        expect(one(card, ".axis b")).toBeNull();
+        await draw(card, "mouse", 100);
+        expect(text(card, ".axis b")).toBe("10:00");
+        expect(text(card, ".corner")).toBe("Tue 12/05 TyöHome");
+        await press(card, "End");
+        expect(one(card, ".axis b")).toBeNull();
+        const whole = await mount();
+        await draw(whole, "mouse", 100);
+        expect(one(whole, ".axis b")).toBeNull();
+    });
+
+    it("has no map to start, and tells the day over the strips", async () => {
+        const card = await mount({ show_map: false, show_player: false });
+        expect([drawn.starts, one(card, ".map-wrap"), text(card, ".day")]).toEqual([0, null, "Tue 12/05"]);
+        expect(kinds(card)).toEqual(["home travel zone travel home", "home"]);
+    });
+
+    it("plays the day without the strips", async () => {
+        const card = await mount({ show_timeline: false });
+        expect(one(card, ".lanes")).toBeNull();
+        button(card, "Play the day").click();
+        await card.updateComplete;
+        expect(text(card, ".time")).toBe("7:25");
+        expect(text(card, ".where")).toBe("HomeHome");
+    });
+
+    it("is its map alone, and still tells of a person who isn't found", async () => {
+        const hidden = { show_player: false, show_timeline: false };
+        expect(one(await mount(hidden), ".under")).toBeNull();
+        const card = await mount({ ...hidden, people: [ANNA, "person.liisa"] });
+        expect(text(card, ".under")).toContain("Person not found");
+    });
+
+    it("drops its map as it is hidden and starts one as it is shown again", async () => {
+        const card = await mount();
+        const people = [ANNA, MATTI];
+        card.setConfig({ people, show_map: false });
+        await settle(card);
+        expect([drawn.starts, drawn.ends]).toEqual([1, 1]);
+        card.setConfig({ people });
+        await settle(card);
+        expect([drawn.starts, drawn.ends]).toEqual([2, 1]);
+    });
+
+    it("starts its map also when that was hidden and shown again while it was still starting", async () => {
+        let loaded = () => {};
+        drawn.loading = new Promise((resolve) => (loaded = resolve));
+        const card = await mount();
+        const people = [ANNA, MATTI];
+        card.setConfig({ people, show_map: false });
+        await settle(card);
+        card.setConfig({ people });
+        await settle(card);
+        expect(text(card, ".cover")).toBe("Loading the map…");
+        loaded();
+        await settle(card);
+        expect([one(card, ".cover"), drawn.starts, drawn.ends]).toEqual([null, 2, 1]);
+    });
+
+    it("hides the hours too close to the time dragged to", async () => {
+        const card = await mount({ show_player: false });
+        Object.assign(card, { width: 432 });
+        const hidden = () => [...card.renderRoot.querySelectorAll(".axis span[hidden]")].map((hour) => hour.textContent);
+        await settle(card);
+        expect(hidden()).toEqual([]);
+        await draw(card, "mouse", 100);
+        expect(hidden()).toEqual(["12"]);
+    });
+
+    it("lets go of the time dragged to when the timeline is hidden from a card with no player", async () => {
+        const card = await mount({ show_player: false });
+        await draw(card, "mouse", 100);
+        expect(one(card, ".where")).not.toBeNull();
+        card.setConfig({ people: [ANNA, MATTI], show_player: false, show_timeline: false });
+        await settle(card);
+        expect([one(card, ".where"), drawn.times[drawn.times.length - 1]]).toEqual([null, at(13, 0)]);
+    });
+
+    it("lets go of a day chosen when the arrows are hidden", async () => {
+        const card = await mount();
+        button(card, "Previous day").click();
+        await settle(card);
+        card.setConfig({ people: [ANNA, MATTI], show_player: false });
+        await settle(card);
+        expect(text(card, ".corner")).toBe("Tue 12/05");
+    });
+});
+
 describe("the map", () => {
     it("is moved to a day when it is shown, and not again as the day goes on", async () => {
         const card = await mount();
@@ -457,11 +566,15 @@ describe("the map", () => {
 });
 
 describe("the card's height", () => {
+    const options = (count: number, config = {}) => {
+        const card = document.createElement("people-routes-card") as PeopleRoutesCard;
+        card.setConfig({ people: Array.from({ length: count }, (_, i) => `person.p${i}`), ...config });
+        return card.getGridOptions();
+    };
+
     it("grows by whole rows with the people, and the map gives way down to its least", () => {
         const rows = [1, 2, 3, 4, 5, 6].map((count) => {
-            const card = document.createElement("people-routes-card") as PeopleRoutesCard;
-            card.setConfig({ people: Array.from({ length: count }, (_, i) => `person.p${i}`) });
-            const { rows, min_rows } = card.getGridOptions();
+            const { rows, min_rows } = options(count);
             return [rows, min_rows];
         });
         expect(rows).toEqual([
@@ -471,6 +584,23 @@ describe("the card's height", () => {
             [6, 5],
             [7, 5],
             [7, 6],
+        ]);
+    });
+
+    it("follows the parts shown, and is locked when there is no map to take more", () => {
+        const [map, player, timeline] = [{ show_map: false }, { show_player: false }, { show_timeline: false }];
+        const sizes = [player, timeline, { ...player, ...timeline }, map, { ...map, ...player }].map((config) =>
+            [2, 6].map((count) => {
+                const { rows, min_rows, max_rows } = options(count, config);
+                return [min_rows, rows, max_rows ?? "any"].join();
+            }),
+        );
+        expect(sizes).toEqual([
+            ["3,5,any", "5,6,any"],
+            ["3,4,any", "3,4,any"],
+            ["2,4,any", "2,4,any"],
+            ["2,2,2", "4,4,4"],
+            ["2,2,2", "4,4,4"],
         ]);
     });
 });

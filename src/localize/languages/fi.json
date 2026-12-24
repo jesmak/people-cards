@@ -71,6 +71,7 @@
         "invalid_image": "Virheellinen image. Sen on oltava kuvan osoite.",
         "invalid_number": "Virheellinen {name}. Sen on oltava luku väliltä {min}–{max}.",
         "invalid_pills": "Virheellinen pills. Se on jokin näistä {values}.",
+        "invalid_shown": "Virheelliset show_map ja show_timeline. Vain toinen niistä voi olla false.",
         "invalid_map_style": "Virheellinen kartan tyyli. map_style on jokin näistä {values}.",
         "invalid_rows": "Virheellinen rows. Sen on oltava kokonaisluku, vähintään {min}.",
         "invalid_height": "Virheellinen height. Sen on oltava luku pikseleinä, vähintään {min}."
@@ -102,6 +103,10 @@
         "double_tap_action": "Kaksoisnapautus",
         "people": "Henkilöt",
         "people_helper": "Kortti näyttää enintään {max} henkilöä. Järjestys ratkaisee heidän värinsä.",
+        "shown": "Näytettävät tiedot",
+        "show_map": "Kartta",
+        "show_player": "Toistopainikkeet ja päivän valinta",
+        "show_timeline": "Aikajana",
         "map_style": "Kartan tyyli",
         "map_style_default": "Home Assistant",
         "map_style_colorful": "Värikäs",
