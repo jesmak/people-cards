@@ -92,7 +92,7 @@ those in [Options set in YAML only](#options-set-in-yaml-only) only by hand.
 | `type`          | string  | `custom:people-routes-card`                                                                                                                                                                 | required |
 | `people`        | list    | The persons shown, 6 at most. Their order decides their colours                                                                                                                             | required |
 | `show_map`      | boolean | Shows the map. It and `show_timeline` can't both be `false`                                                                                                                                 | `true`   |
-| `show_player`   | boolean | Shows the line of the play button, the time and the day's arrows. Without it the day shown is told at the top right                                                                         | `true`   |
+| `show_player`   | boolean | Shows the line of the play button, the time and the day's arrows. Without it the day shown is told at the top right, if the timeline is shown                                               | `true`   |
 | `show_timeline` | boolean | Shows the strips of the day                                                                                                                                                                 | `true`   |
 | `map_style`     | string  | The map's look. `default` is Home Assistant's own map, and the others are `colorful`, `natural`, `muted`, `gray` and `toner`, which has a high contrast. Each is light or dark by the theme | `muted`  |
 
@@ -164,7 +164,8 @@ between them. Pointing at a part, or tapping it, tells the place, its times and 
 
 The map, the line of the playback buttons and the timeline can each be hidden, though not the map and the timeline both.
 Without the line of the playback buttons the day shown is told at the top right and can't be changed. The time dragged to
-is then told under the strips, and dragging to the end goes back to the whole day, or to now.
+is then told under the strips, and dragging to the end goes back to the whole day, or to now. The map by itself doesn't
+tell the day.
 
 The card opens on today. While nobody has been out today, it shows the latest day somebody was, and changes to today as
 soon as somebody leaves. A day being played or dragged stays until it is let go.

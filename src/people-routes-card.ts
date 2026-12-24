@@ -525,6 +525,7 @@ export class PeopleRoutesCard extends LitElement {
 
     private mapPart(): TemplateResult {
         const say = sayer(this.hass);
+        const { showPlayer, showTimeline } = this.options!;
         return html`<div class="map-wrap">
             <div class="map" ?inert=${this.mapError !== ""}></div>
             ${
@@ -537,7 +538,7 @@ export class PeopleRoutesCard extends LitElement {
                       : html`<div class="cover loading">${say("map.loading")}</div>`
             }
             <div class="corner">
-                ${this.options!.showPlayer ? nothing : html`<div class="plate">${this.date()}</div>`}
+                ${showTimeline && !showPlayer ? html`<div class="plate">${this.date()}</div>` : nothing}
                 ${this.map && !this.mapError ? this.where() : nothing}
             </div>
         </div>`;

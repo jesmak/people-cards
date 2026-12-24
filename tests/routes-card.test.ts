@@ -424,6 +424,11 @@ describe("a card with parts hidden", () => {
         expect(text(card, ".corner")).toBe("Today");
     });
 
+    it("tells no day on a map by itself", async () => {
+        const card = await mount({ show_player: false, show_timeline: false });
+        expect([drawn.starts, text(card, ".corner")]).toEqual([1, ""]);
+    });
+
     it("tells the time dragged to under the strips when there is no player", async () => {
         const card = await mount({ show_player: false });
         expect(one(card, ".axis b")).toBeNull();

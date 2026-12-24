@@ -31959,13 +31959,14 @@ var PeopleRoutesCard = class extends i4 {
   }
   mapPart() {
     const say = sayer(this.hass);
+    const { showPlayer, showTimeline } = this.options;
     return b2`<div class="map-wrap">
             <div class="map" ?inert=${this.mapError !== ""}></div>
             ${this.mapError ? b2`<div class="cover">
                           ${problem(this.mapError === "webgl" ? "missing" : "unavailable", say(`map_error.${this.mapError}`))}
                       </div>` : this.map ? A : b2`<div class="cover loading">${say("map.loading")}</div>`}
             <div class="corner">
-                ${this.options.showPlayer ? A : b2`<div class="plate">${this.date()}</div>`}
+                ${showTimeline && !showPlayer ? b2`<div class="plate">${this.date()}</div>` : A}
                 ${this.map && !this.mapError ? this.where() : A}
             </div>
         </div>`;
