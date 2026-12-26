@@ -1034,3 +1034,23 @@ export function placeDialog(dialog: HTMLElement, line: HTMLElement): void {
     const top = box.top + height <= window.innerHeight - DIALOG_EDGE_PX ? box.top : box.bottom - height;
     dialog.style.top = `${Math.max(top, DIALOG_EDGE_PX)}px`;
 }
+
+/** The dialogs whose last press began on their backdrop. */
+const pressedBeside = new WeakSet<HTMLDialogElement>();
+
+/**
+ * Closes a dialog on a click beside it. It takes both of the dialog's events, `@pointerdown` and `@click`, as the press
+ * has to begin beside it too: one that selects text in the dialog may end on the backdrop, and that is a click on the
+ * dialog as well. So is one on the dialog's own padding, which is why its box is asked.
+ */
+export function closeBeside(event: MouseEvent): void {
+    const dialog = event.currentTarget as HTMLDialogElement;
+    const { clientX: x, clientY: y } = event;
+    const box = dialog.getBoundingClientRect();
+    const beside = event.target === dialog && (x < box.left || x > box.right || y < box.top || y > box.bottom);
+    if (event.type === "pointerdown") {
+        pressedBeside[beside ? "add" : "delete"](dialog);
+    } else if (beside && pressedBeside.has(dialog)) {
+        dialog.close();
+    }
+}
