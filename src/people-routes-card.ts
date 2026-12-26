@@ -25,6 +25,8 @@ import "./people-routes-card-editor";
 /** The map's height in a card as tall as it is by itself, and the least it is held to. */
 const MAP_PX = 192;
 const MAP_LEAST_PX = 100;
+/** The least with six people and the day told on the map, as the list of where they all are goes under the day. */
+const MAP_LEAST_SIX_PX = 160;
 /** The other parts of the card's height, with the room around them. `day` is the date's line on a card with no map and no player. */
 const BORDER_PX = 2;
 const UNDER_PAD_PX = 18;
@@ -82,6 +84,12 @@ function rowsFor({ people, showMap, showPlayer, showTimeline }: RoutesOptions, m
     return (wholeRows(BORDER_PX + under + (showMap ? map : 0)) + 8) / 64;
 }
 
+/** The least rows a card with these options can be held to. */
+function leastRows(options: RoutesOptions): number {
+    const dayOnMap = options.showTimeline && !options.showPlayer;
+    return rowsFor(options, dayOnMap && options.people.length === 6 ? MAP_LEAST_SIX_PX : MAP_LEAST_PX);
+}
+
 export class PeopleRoutesCard extends LitElement {
     @property({ attribute: false }) public hass?: HomeAssistant;
     /** "grid" in a sections view, where the rows set in its layout tab hold the card to a height. */
@@ -136,7 +144,7 @@ export class PeopleRoutesCard extends LitElement {
 
     public setConfig(config: Record<string, unknown>): void {
         const options = parseRoutes(config);
-        checkSize(config, rowsFor(options, MAP_LEAST_PX));
+        checkSize(config, leastRows(options));
         const before = this.options;
         this.config = config;
         this.options = options;
@@ -150,8 +158,8 @@ export class PeopleRoutesCard extends LitElement {
         if (before && !options.showPlayer) this.release();
     }
 
-    private rows(map = MAP_PX): number {
-        return rowsFor(this.options ?? parseRoutes({}), map);
+    private rows(): number {
+        return rowsFor(this.options ?? parseRoutes({}), MAP_PX);
     }
 
     public getCardSize(): number {
@@ -164,7 +172,7 @@ export class PeopleRoutesCard extends LitElement {
             columns: 12,
             min_columns: 12,
             rows,
-            min_rows: this.rows(MAP_LEAST_PX),
+            min_rows: leastRows(this.options ?? parseRoutes({})),
             // Only the map has a use for more.
             ...(this.options?.showMap === false ? { max_rows: rows } : {}),
         };
@@ -923,7 +931,10 @@ export class PeopleRoutesCard extends LitElement {
                 flex: none;
                 padding: 8px var(--look-pad) 10px;
             }
-            /* With no map the room left over goes between the two parts, 12 px at most, and then around them. */
+            /*
+             * With no map the room left over goes between the two parts, 12 px at most, and then around them. The padding
+             * stays less than a card's 16 px at the top and the bottom, as that would make a card of two people a row higher.
+             */
             .bare .under {
                 flex: 1;
                 /* Its least height would have the whole gap in it. */

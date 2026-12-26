@@ -31577,6 +31577,7 @@ if (!customElements.get("people-routes-card-editor")) customElements.define("peo
 // src/people-routes-card.ts
 var MAP_PX = 192;
 var MAP_LEAST_PX = 100;
+var MAP_LEAST_SIX_PX = 160;
 var BORDER_PX = 2;
 var UNDER_PAD_PX = 18;
 var PLAYER_PX = 32;
@@ -31603,6 +31604,10 @@ function rowsFor({ people, showMap, showPlayer, showTimeline }, map) {
   const lanes = showTimeline ? Math.max(people.length, 1) * PERSON_PX + AXIS_PX : 0;
   const under = line2 || lanes ? UNDER_PAD_PX + line2 + lanes + (line2 && lanes ? LANES_GAP_PX : 0) : 0;
   return (wholeRows(BORDER_PX + under + (showMap ? map : 0)) + 8) / 64;
+}
+function leastRows(options) {
+  const dayOnMap = options.showTimeline && !options.showPlayer;
+  return rowsFor(options, dayOnMap && options.people.length === 6 ? MAP_LEAST_SIX_PX : MAP_LEAST_PX);
 }
 var PeopleRoutesCard = class extends i4 {
   constructor() {
@@ -31698,7 +31703,7 @@ var PeopleRoutesCard = class extends i4 {
   }
   setConfig(config) {
     const options = parseRoutes(config);
-    checkSize(config, rowsFor(options, MAP_LEAST_PX));
+    checkSize(config, leastRows(options));
     const before = this.options;
     this.config = config;
     this.options = options;
@@ -31710,8 +31715,8 @@ var PeopleRoutesCard = class extends i4 {
     }
     if (before && !options.showPlayer) this.release();
   }
-  rows(map = MAP_PX) {
-    return rowsFor(this.options ?? parseRoutes({}), map);
+  rows() {
+    return rowsFor(this.options ?? parseRoutes({}), MAP_PX);
   }
   getCardSize() {
     return heightStyle(this.config, "grid") ? cardSize(this.config) : Math.ceil(rowsHeight(this.rows()) / 50);
@@ -31722,7 +31727,7 @@ var PeopleRoutesCard = class extends i4 {
       columns: 12,
       min_columns: 12,
       rows,
-      min_rows: this.rows(MAP_LEAST_PX),
+      min_rows: leastRows(this.options ?? parseRoutes({})),
       // Only the map has a use for more.
       ...this.options?.showMap === false ? { max_rows: rows } : {}
     };
@@ -32316,7 +32321,10 @@ PeopleRoutesCard.styles = [
                 flex: none;
                 padding: 8px var(--look-pad) 10px;
             }
-            /* With no map the room left over goes between the two parts, 12 px at most, and then around them. */
+            /*
+             * With no map the room left over goes between the two parts, 12 px at most, and then around them. The padding
+             * stays less than a card's 16 px at the top and the bottom, as that would make a card of two people a row higher.
+             */
             .bare .under {
                 flex: 1;
                 /* Its least height would have the whole gap in it. */

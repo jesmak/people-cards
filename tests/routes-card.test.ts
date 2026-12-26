@@ -601,7 +601,7 @@ describe("the card's height", () => {
             }),
         );
         expect(sizes).toEqual([
-            ["3,5,any", "5,6,any"],
+            ["3,5,any", "6,6,any"],
             ["3,4,any", "3,4,any"],
             ["2,4,any", "2,4,any"],
             ["2,2,2", "4,4,4"],

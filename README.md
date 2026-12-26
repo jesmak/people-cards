@@ -188,13 +188,14 @@ The table has the rows of the routes card by itself, and in brackets the least i
 | Hidden                            | 1 or 2 people | 3 people | 4 people | 5 people | 6 people |
 | --------------------------------- | ------------- | -------- | -------- | -------- | -------- |
 | Nothing                           | 5 (4)         | 6 (4)    | 6 (5)    | 7 (5)    | 7 (6)    |
-| `show_player`                     | 5 (3)         | 5 (4)    | 6 (4)    | 6 (5)    | 6 (5)    |
+| `show_player`                     | 5 (3)         | 5 (4)    | 6 (4)    | 6 (5)    | 6 (6)    |
 | `show_timeline`                   | 4 (3)         | 4 (3)    | 4 (3)    | 4 (3)    | 4 (3)    |
 | `show_player` and `show_timeline` | 4 (2)         | 4 (2)    | 4 (2)    | 4 (2)    | 4 (2)    |
 | `show_map`                        | 2 (2)         | 3 (3)    | 3 (3)    | 4 (4)    | 4 (4)    |
 | `show_map` and `show_player`      | 2 (2)         | 3 (3)    | 3 (3)    | 3 (3)    | 4 (4)    |
 
-The least `height` in pixels is 64 for each of the least rows, less 8. For the photo card it is 184, and for four rows 248.
+The least `height` in pixels is 64 for each of the least rows, less 8, so 184 for the photo card's three rows and 248 for
+four.
 
 ## Examples
 
