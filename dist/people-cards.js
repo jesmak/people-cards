@@ -1571,56 +1571,7 @@ function problem(kind, text, { ids = [], beside = false } = {}) {
   return message(beside ? "look-middle look-beside" : "look-middle", PROBLEM_ICONS[kind], text, ids);
 }
 
-// node_modules/@versatiles/style/dist/chunks/satellite-7bEBW6KR.js
-var colorOptionsKeys = Object.freeze([
-  "background",
-  "land",
-  "water",
-  "glacier",
-  "natureWood",
-  "natureGrass",
-  "naturePark",
-  "natureAgriculture",
-  "natureSand",
-  "natureRock",
-  "natureWetland",
-  "natureLeisure",
-  "areaResidential",
-  "areaCommercial",
-  "areaIndustrial",
-  "areaWaste",
-  "areaBurial",
-  "siteConstruction",
-  "siteEducation",
-  "siteHospital",
-  "siteDanger",
-  "sitePrison",
-  "siteParking",
-  "siteSports",
-  "building",
-  "buildingBg",
-  "roadStreet",
-  "roadStreetBg",
-  "roadMotorway",
-  "roadMotorwayBg",
-  "roadTrunk",
-  "roadTrunkBg",
-  "roadSecondary",
-  "roadSecondaryBg",
-  "transitRail",
-  "transitSubway",
-  "transitCycle",
-  "transitFoot",
-  "boundary",
-  "boundaryDisputed",
-  "label",
-  "labelHalo",
-  "labelShield",
-  "labelSymbol",
-  "labelPoi",
-  "labelHousenumber",
-  "labelWater"
-]);
+// node_modules/@versatiles/style/dist/chunks/satellite-TkImLFg1.js
 var COLORFUL = Object.freeze({
   // Light mode mirrors the OpenMapTiles "OSM Bright" palette exactly (see style.osm-bright.json).
   background: "#F8F4F0",
@@ -1655,367 +1606,50 @@ var COLORFUL = Object.freeze({
   roadMotorwayBg: "#E9AC77",
   roadTrunk: "#FFEEAA",
   roadTrunkBg: "#E9AC77",
-  roadSecondary: "#FFEEAA",
-  roadSecondaryBg: "#E9AC77",
+  roadPrimary: "",
+  roadPrimaryBg: "",
+  roadSecondary: "",
+  roadSecondaryBg: "",
+  roadTertiary: "",
+  roadTertiaryBg: "",
   transitRail: "#B1BBC4",
   transitSubway: "#A6B8C7",
   transitCycle: "#EFF9FF",
   transitFoot: "#FBEBFF",
+  pathFoot: "",
+  pathCycle: "",
   boundary: "#A6A6C8",
   boundaryDisputed: "#BEBCCF",
+  contour: "#7A4B20",
   label: "#333344",
   labelHalo: "#ffffffcc",
   labelShield: "#FFFFFF",
   labelSymbol: "#66626A",
   labelPoi: "#66666666",
+  labelPoiFood: "",
+  labelPoiShop: "",
+  labelPoiHealth: "",
+  labelPoiCulture: "",
+  labelPoiNature: "",
   labelHousenumber: "#0F0B074D",
   labelWater: "#4E5B68"
 });
-var TABLES = {
-  "colorful-dark": "282725,282725,0C1C2A,464646,2B3B1D,2C3923,383F1F,292D17,2C2B14,2A2922,2A362F,2B2F25,2B2826,2E2829,2B271C,3E3B2B,31332F,5959591A,2B2B0020,C752511A,FF76654D,2C252B1A,302E2D,29272426,312C27,393734,525252,353432,694710,5A3104,695D2B,5A3104,695D2B,5A3104,474E54,45525C,24292D,302732,575770,4A4956,DEDEF0,000000CC,000000,9E9BA2,84848466,C5C0BB4D,7D8893",
-  natural: "F2EDDE,F2EDDE,A6CBED,FAFAFA,B6DA9B,BFDAAB,BBCB87,DEEAB8,EAEAB7,EAEAD9,C1DBCC,DBE4CF,EEE8E3,F2E4E6,F5ECD2,CEC7A4,D3D8CF,8E8E8E1A,FFFC2220,FF35451A,4C00004D,F9E9F71A,E1DDDA,EFEBE426,EBE0D4,D2CDC7,F7F7F7,C8C6C3,F8C581,E3A671,F8E7A3,E3A671,F8E7A3,E3A671,ABB5BE,A0B2C1,E7F1F7,F4E4F7,A0A0C2,B8B6C9,2E2E3F,FFFFFFCC,F7F7F7,625E66,62626266,0D09064D,44515E",
-  "natural-dark": "272725,272725,01172B,4F4F4F,2A4115,2D3E1E,3D4614,292F0D,2E2C09,2A2A20,293B31,2C3124,2C2925,312829,2C2717,464129,333731,6767671A,2C2B0020,FF595C1A,FFA6984D,2E252D1A,33302F,2A282326,342E27,3E3B37,525252,353432,694710,5A3104,695D2B,5A3104,695D2B,5A3104,474E54,45525C,24292D,302732,575770,4A4956,DEDEF0,000000CC,000000,9E9BA2,84848466,C5C0BB4D,79848F",
-  muted: "F4F0EE,F4F0EE,D0DDE9,F8F8F8,D7E4CE,DBE5D4,D6DCC5,EAEEDC,EEEFDD,EFEFE9,DCE6E0,E8EBE4,F0EEEC,F2EDED,F3F0E7,DEDBCF,E3E5E1,BCBCBC1A,F5F6BC20,E295901A,BF5C4F4D,F5F0F51A,EAE8E7,F1F0ED26,EEEAE6,E1DFDD,F9F9F9,D2D1CF,F1D3AB,DEB99B,F5ECC4,DEB99B,F5ECC4,DEB99B,BCC2C7,B5BFC8,EEF4F7,F4EAF6,B1B2C6,C5C4CF,41414C,FFFFFFCC,FAFAFA,6E6C71,71717166,211F1C4D,606870",
-  "muted-dark": "272726,272726,181F27,3D3D3D,2C3426,2D3328,343829,292B20,2A2A1F,292925,2B312E,2A2C28,292827,2B2828,292721,37352D,2E2F2D,4A4A4A1A,2B2A0020,844D4A1A,B5675B4D,2926291A,2D2C2C,28272626,2D2B28,333231,494949,323130,574328,4A321D,595237,4A321D,595237,4A321D,42464A,42494F,25292B,2D272E,4E4E5D,44434A,C6C6D1,000000CC,000000,908E92,7B7B7B66,B5B2AF4D,787F85",
-  gray: "F5F5F5,F5F5F5,D7D7D7,FFFFFF,EBEBEB,EDEDED,EAEAEA,F0F0F0,F1F1F1,F3F3F3,EFEFEF,F2F2F2,F2F2F2,EEEEEE,EDEDED,CCCCCC,DFDFDF,A7A7A71A,BEBEBE20,5959591A,0000004D,FCFCFC1A,E8E8E8,F3F3F326,E9E9E9,DCDCDC,FAFAFA,E0E0E0,D6D6D6,C8C8C8,E3E3E3,C8C8C8,E3E3E3,C8C8C8,D3D3D3,CFCFCF,FEFEFE,E6E6E6,999999,B4B4B4,2C2C2C,FFFFFFCC,FFFFFF,5F5F5F,64646466,0B0B0B4D,5C5C5C",
-  "gray-dark": "272727,272727,000000,464646,303030,2F2F2F,323232,2B2B2B,2B2B2B,282828,2D2D2D,2A2A2A,292929,2B2B2B,2C2C2C,414141,353535,5A5A5A1A,4B4B4B20,8D8D8D1A,CACACA4D,2B2B2B1A,2F2F2F,28282826,2F2F2F,373737,393939,2C2C2C,3A3A3A,333333,414141,333333,414141,333333,383838,3B3B3B,2C2C2C,313131,666666,515151,EDEDED,000000CC,000000,A2A2A2,85858566,C2C2C24D,777777",
-  toner: "FFFFFF,FFFFFF,D8E7F7,F7F7F7,E0F0D5,E4F1DC,DFE7CA,F6FCE6,FCFCE7,FDFDF5,E6F2EB,F5F8EF,FFFCFA,FFFAFB,FFFFFD,E8E5D6,EEF1ED,C0C0C01A,FEFFED20,ED918D1A,C54E414D,FFFEFF1A,F6F5F3,FFFEFC26,FBF6F2,ECEAE7,FFFFFF,B5B3AF,F2B561,C57F3C,FFF1BB,C57F3C,FFF1BB,C57F3C,87929C,788C9D,FFFFFF,FDF3FF,727197,9896AB,000000,FFFFFFCC,FFFFFF,3E3E3E,38383866,0000004D,3B3B3B",
-  "toner-dark": "121211,121211,161F27,323232,1C2615,1D2418,262A19,16190C,17170A,151511,1B221E,181A15,161413,181515,14120C,29281E,1E201D,4E4E4E1A,15150020,9A56531A,CB6C5E4D,1511151A,1C1B1A,14131126,1C1916,252322,6D6D6D,33312F,895D18,623500,968749,623500,968749,623500,5D656D,5C6C79,12181C,221724,7C7C9B,5E5C6C,FFFFFF,000000CC,000000,C4C4C4,A3A3A366,FEFEFE4D,BEBEBE",
-  positrino: "F2F3F0,F2F3F0,C3C9CB,FAFAFA8F,E6E9E5,ECEDE9,E6E9E5,E7E7E7,E8E8E8,EFEFEF,E4E4E4,EAEAEA,EDEEEA,EFEFEF,EFEFEF,DDDDDD,E7E7E7,CCCCCC1A,D7D7D720,A4A4A41A,7171714D,F6F6F61A,ECECEC,F2F2F226,EAEAE5,E6E6E6,F1F1F1F2,DBDBDB,FFFFFF,D5D5D5,FFFFFF,D5D5D5,FFFFFF,D5D5D5,E6E6E6,E5E6E5,EAEAEAE6,EAEAEAE6,B3B2B3,B2B2B2,212121,FFFFFFF5,FCFCFC,5E5E5E,63636366,0A0A0A4D,A8A8A8",
-  "positrino-dark": "0C0C0C,0C0C0C,1A1A1C,242424,232323,202020,272727,191919,171717,111111,1C1C1C,161616,0E0E0E,101010,111111,212121,181818,3D3D3D1A,2F2F2F20,6868681A,7E7E7E4D,1111111A,141414,0D0D0D26,0A0A0A,1B1B1D,0E0E0EF2,3C3C3CCC,000000,3C3C3CCC,2A2A2A,2A2A2A,2A2A2A,2A2A2A,1D1D1D,1D1D1D,1B1B1DE6,1B1B1DE6,383838,3B3B3B,616060,000000C4,000000,8D8D8D,83838366,C7C7C74D,848484",
-  fnord: "45516E,45516E,38425AF8,54607E,3F425A92,4B5775,4F5B79,475370,46526F,46526F,4A5774,485471,46526F,46526F,45516E,4E5A78,4A5674,5A67851A,45526F20,63708F1A,7B89A94D,45516E1A,485472,45516E26,181E4329,4C5876,4A5471F2,5A678C,3B4359,5A678C,3C4357,59678C,3C4357,59678C,434C5C,124152,45607D,45607D,86B9DA40,9BBDE840,86A5B9,1C2751C4,2C3752,C8D6F9,A0AECF66,E8EFFF4D,A5B4D5",
-  protocol: "E2DFDA,E2DFDA,83DEEA,E7E7E7CC,AAD6BC,A5D5B9,9CD3B4,D9DEC9,CBDCCF,DEDED7,CCD7D1,9CD3B4B2,E0DDDB,E1DCDC,D1DDE1,D1CEBF,9CD3B4,B5B5B51A,E4DED7,E4DAD9,D55D4E4D,E4DEE41A,DAD8D7,E0DEDB26,CCCCCC7F,D3D1CE,F2F2F4,E0E0E0,FFFFFF,E0E0E0,FFFFFF,E0E0E0,FFFFFF,E0E0E0,81909349,818F9249,EBEBEB,EBEBEB,ADADAD,ADADAD,7E7C7D,DDE5E6,E9E9E9,315BCF,CB6704,91888B,728DD4",
-  "protocol-dark": "1F1F1F,1F1F1F,30343E,1C1C1CCC,1A2A24,222323,192A24,21231D,222123,21211F,252826,192A24B3,212020,222121,222222,2E2D28,192A24,4141411A,262323,252424,8F615A4D,211F201A,252424,20201F26,1011117F,2B2A29,343434,1F1F1F,474747,1F1F1F,3D3D3D,1F1F1F,3D3D3D,1F1F1F,00000049,01010049,333333,242225,5B6374,5B6374,666666,212223,000000,2B5CEA,F19B6E,525252,717784",
-  protostar: "FFFFFF,FFFFFF,DDDDDD,FCFCFCCC,FDFDFD,FAFAFA,FCFCFC,F8F8F8,FAFAFA,FCFCFC,F6F6F6,FCFCFCB3,FEFEFE,FDFDFD,FCFCFC,F2F2F2,FCFCFC,E7E7E71A,F8F8F8,F9F9F8,ACACAC4D,FDFDFD1A,FBFBFB,FEFEFE26,EFEFEF7F,F7F7F7,F2F2F2,FFFFFF,EBEBEB,FFFFFF,EBEBEB,FFFFFF,EBEBEB,FFFFFF,C5C5C549,C4C4C449,F5F5F5,F5F5F5,ADADAD,ADADAD,848484,FCFBFC,FFFFFF,656565,69696966,ADADAD,ADADAD",
-  "protostar-dark": "141414,141414,323232,191919CC,171717,1C1C1C,181818,1B1B1B,1A1A1A,161616,1C1C1C,181818B3,151515,161616,161616,1F1F1F,1A1A1A,2B2B2B1A,111111,1D1D1D,5656564D,1616161A,181818,15151526,090A0A7F,1B1B1B,262626,141414,292929,141414,292929,141414,292929,141414,3A3B3A49,3B3B3A49,1F1F1F,1F1F1F,707070,707070,767676,171717,000000,919191,81818166,525252,707070",
-  protozoa: "CCCCCC,CCCCCC,A4A4A4,D2D2D2CC,C4C4C4,C2C2C2,C2C2C2,C6C6C6,CDCDCD,CACACA,C4C4C4,C2C2C2B3,CBCBCB,CACACA,C6C6C6,C1C1C1,C2C2C2,B8B8B81A,D0D0D0,D0D0D0,8686864D,CECECE1A,C9C9C9,CBCBCB26,E0E0E07F,C5C5C5,EAEAEA,CCCCCC,EBEBEB,CCCCCC,EBEBEB,CCCCCC,EBEBEB,CCCCCC,F1F1F149,F0F0F049,E0E0E0,E0E0E0,5C5C5C,5C5C5C,6D6D6D,CDCDCD,D5D5D5,464646,4E4E4E66,999999,7A7A7A",
-  classic: "F2EFE9,F2EFE9,AAD3DF,DDECEC,ADD19E,CDEBB0,C8FACC,EEF0D5,F5E9C6,EEE5DC,CEE1D6,DFFCE2,E0DFDF,F2DAD9,EBDBE8,D6D1B8,AACBAF,C7C7B44D,FFFFE5,FFFFE5,FF55551A,8E8E8E24,EEEEEE,DFFCE2,D9D0C9,C4B6AB,FFFFFF,BBBBBB,E892A2,DC2A67,FCD6A4,A06B00,F7FABF,707D05,707070,999999,EAF4FA,DDDDE8,8D618B,A37DA1,222222,FFFFFF99,F9F9F9,0092DA,734A08,0E0A064D,4D80B3",
-  googol: "F5F3F3,F5F3F3,90DAEE,FFFFFF,BEF0D2,D3F8E2,C3F1D5,D3F8E2,F5F0E5,EDEDED,DBEEE3,C3F1D5,F5F3F3,F8F0DE,F9F3E0,E9E4CB,E8ECE5,CECECE1A,FDFD7E20,FCE8E6,FF78674D,FCF1FB1A,F0EDEB,F6F3EE26,E8E9ED,EAE6E2,D8E0E7,D8E0E7,ABBCD6,899CC0,B3C2D4,B3C2D4,D6DEE6,D6DEE6,D0D3D7,D0D3D7,EEF8FE,F8F7F7,9AA0A6,9AA0A6,303034,FFFFFF,FEFEFE,656169,65656566,0F0B074D,088797",
-  freedom: "F8F4F0,F8F4F0,A0BFFE,E0ECECCC,A3DF8830,B0D59A4D,B0D59A5C,E9F2CE,E2E5B8C9,F2F2E6,D3E6DB,E7EDDE,E6E2DD,F8EEEF,FAF4E1,DBD6BD,D8E0BD,A9A9A91A,ECEECC,FFDDEE,FF00004D,FDF2FC1A,EBE8E6,DEE3CD,DCD9D6,DFDBD7,F9F6E9F2,D4C1B0,FFCC88,E9AC77,FFEEAA,E9AC77,FFEEAA,E9AC77,9E9E9E,9E9E9E,FFFFFF,FFFFFF,8D8D8E,68686A,333344,FFFFFFF7,FFFFFF,2E5A80,666666,0F0B074D,74AEE9",
-  macbob: "ECE7E4,ECE7E4,9CDEFF,D3ECF766,9AE199BC,D5F1D099,B8EBAD,D5F1D099,E8ECC5D9,D9D2CC,CEE1D6,B8EBAD,ECE7E4,F7F2E3,E0E2EB,DBD6BD,CDEBC6,BCBCBC1A,F0E6D1,F5E0E1,FF55444D,F0E5EF1A,E3E0DE,D0F3BE,DFD7D3,CFC8C4,FFFFFF,D1D6E0,FFB366,F6F7F9,FFFFFF,D1D6E0,FFFFFF,D1D6E0,B2B4B8,B2B4B8,FFFFFF,FFFFFF,7070CF,6666CC,07090EF2,FFFFFFEA,F2F2F2,5E5B62,5F5F5F66,8E817B,47AADC",
-  mactaylor: "F6F1E4,F6F1E4,85CBFA,FDFBF7,DBEAC7,E5EDD7,D7E9C8,E8F1CD,F1F1CD,F0F0E4,D7EADF,DBEBD0,EEEAD8,F4EDD6,E4DECC,E4DFC6,E4E8E1,C4C4C41A,EAF2EE,F9ECE5,FF5D4C4D,F9EEF81A,ECE9E7,F3F0EB26,E8E4D5,CAC7B9,FFFFFF,CCCAC7,FFCC85,E6A974,FFEEA8,E6A974,FFEEA8,E6A974,B8B4AB,B8B4AB,ECF6FC,F8E8FC,B2B2B2,B2B2B2,333333,FFFFFF,FBFBFB,646068,64646466,0E0A064D,424F5B",
-  bingo: "F9FAF7,F9FAF7,A6D5FF,FFFFFF,B0E5BD,CBEFD4,B0E5BD,DCF3E1,F9F9D5,F8F8EC,DFF2E7,CEE9CE,F9FAF7,FFF5EB,F0F0F0,ECE7CD,CEE9CE,CBCBCB1A,DDEBEF,FFE8E8,90373712,FFF8FE1A,E0E0E0,89A98E54,E4E4DE,C9C9C8,FFFFFF,AFAFAF,FFC7A3,FF8C3A,FFC7A3,FFA05D,FFFFFF,AFAFAF,BFB9BD,BFB9BD,FAFDFF,FCF2FF,704747,704747,1A1A1A,F9FAF7,FFFFFF,056FC0,69696966,5F5F70,1F4980"
+var colorOptionsKeys = Object.freeze(Object.keys(COLORFUL));
+var FOLLOWS = {
+  roadPrimary: "roadTrunk",
+  roadPrimaryBg: "roadTrunkBg",
+  roadSecondary: "roadTrunk",
+  roadSecondaryBg: "roadTrunkBg",
+  roadTertiary: "roadStreet",
+  roadTertiaryBg: "roadStreetBg",
+  pathFoot: "transitFoot",
+  pathCycle: "transitCycle",
+  labelPoiFood: "labelPoi",
+  labelPoiShop: "labelPoi",
+  labelPoiHealth: "labelPoi",
+  labelPoiCulture: "labelPoi",
+  labelPoiNature: "labelPoi"
 };
-var LINE_PRESETS = {
-  positrino: {
-    "roads.paths": { dashed: false, width: 1.6 },
-    "roads.footway": { dashed: false, width: 1.6 },
-    "roads.steps": { dashed: false, width: 1.6 },
-    "boundaries.country": { width: 0.65 },
-    "boundaries.state": { dashed: [2, 2] }
-  },
-  "positrino-dark": {
-    "roads.paths": { dashed: [1.5, 1.5], width: 1.6 },
-    "roads.footway": { dashed: [1.5, 1.5], width: 1.6 },
-    "roads.steps": { dashed: [1.5, 1.5], width: 1.6 },
-    "boundaries.state": { dashed: [2, 2] }
-  },
-  fnord: {
-    "roads.paths": { dashed: [2, 2], width: 0.7 },
-    "roads.footway": { dashed: [2, 2], width: 0.7 },
-    "roads.steps": { dashed: [2, 2], width: 0.7 },
-    "boundaries.state": { dashed: [2, 2] }
-  },
-  protocol: {
-    "roads.paths": { dashed: false, width: 1.5 },
-    "roads.footway": { dashed: false, width: 1.5 },
-    "roads.steps": { dashed: false, width: 1.5 },
-    "boundaries.country": { dashed: [2, 1] },
-    "boundaries.state": { dashed: [2, 1] }
-  },
-  "protocol-dark": {
-    "roads.paths": { dashed: false, width: 1.5 },
-    "roads.footway": { dashed: false, width: 1.5 },
-    "roads.steps": { dashed: false, width: 1.5 },
-    "boundaries.country": { dashed: [2, 1] },
-    "boundaries.state": { dashed: [2, 1] }
-  },
-  protostar: {
-    "roads.paths": { dashed: false, width: 1.5 },
-    "roads.footway": { dashed: false, width: 1.5 },
-    "roads.steps": { dashed: false, width: 1.5 },
-    "boundaries.country": { dashed: [2, 1] },
-    "boundaries.state": { dashed: [2, 1] }
-  },
-  "protostar-dark": {
-    "roads.paths": { dashed: false, width: 1.5 },
-    "roads.footway": { dashed: false, width: 1.5 },
-    "roads.steps": { dashed: false, width: 1.5 },
-    "boundaries.country": { dashed: [2, 1] },
-    "boundaries.state": { dashed: [2, 1] }
-  },
-  protozoa: {
-    "roads.paths": { dashed: false, width: 1.5 },
-    "roads.footway": { dashed: false, width: 1.5 },
-    "roads.steps": { dashed: false, width: 1.5 },
-    "boundaries.country": { dashed: [2, 1] },
-    "boundaries.state": { dashed: [2, 1] }
-  },
-  classic: {
-    "roads.paths": { dashed: [1, 3] },
-    "roads.footway": { dashed: [1, 3] },
-    "roads.steps": { dashed: [2, 1] }
-  },
-  freedom: {
-    "roads.paths": { dashed: [1, 0.7], width: 1.55 },
-    "roads.footway": { dashed: [1, 0.7], width: 1.55 },
-    "roads.steps": { dashed: [1, 0.7], width: 1.55 },
-    "boundaries.country": { width: 0.65 },
-    "boundaries.state": { dashed: [5, 1] }
-  },
-  macbob: {
-    "roads.paths": { dashed: [1, 0.25] },
-    "roads.footway": { dashed: [1, 0.25] },
-    "roads.steps": { dashed: [0.3, 0.3] },
-    "boundaries.country": { width: 0.4 },
-    "boundaries.state": { dashed: [2, 2, 6, 2], width: 0.75 },
-    "boundaries.disputed": { dashed: [2, 1.5], width: 0.4 }
-  },
-  bingo: {
-    "roads.paths": { dashed: [2, 1.5] },
-    "roads.footway": { dashed: [2, 1.5] },
-    "boundaries.country": { width: 0.3 },
-    "boundaries.state": { dashed: [6, 3], width: 0.5 },
-    "boundaries.disputed": { dashed: [5.5, 5.5], width: 0.45 }
-  }
-};
-var PALETTES = Object.freeze([
-  "colorful",
-  "colorful-dark",
-  "natural",
-  "natural-dark",
-  "muted",
-  "muted-dark",
-  "gray",
-  "gray-dark",
-  "toner",
-  "toner-dark",
-  "positrino",
-  "positrino-dark",
-  "fnord",
-  "protocol",
-  "protocol-dark",
-  "protostar",
-  "protostar-dark",
-  "protozoa",
-  "classic",
-  "googol",
-  "freedom",
-  "macbob",
-  "mactaylor",
-  "bingo"
-]);
-function getPaletteColors(palette) {
-  if (palette === "colorful")
-    return { ...COLORFUL };
-  const values = TABLES[palette].split(",");
-  return Object.fromEntries(colorOptionsKeys.map((key, index) => [key, `#${values[index]}`]));
-}
-function isDarkPalette(palette) {
-  return palette.endsWith("-dark") || DARK_ONLY.has(palette);
-}
-var DARK_ONLY = /* @__PURE__ */ new Set(["fnord"]);
-function getLinePreset(palette) {
-  return LINE_PRESETS[palette];
-}
-var NOT_RENAMED = /* @__PURE__ */ new Set([
-  "background",
-  "labelHalo",
-  "labelHousenumber",
-  "labelWater",
-  "siteSports",
-  "roadSecondary",
-  "roadSecondaryBg"
-]);
-var GROUPS = ["nature", "area", "site", "road", "transit", "boundary", "label"];
-var colorKeys;
-var tables;
-function v5ColorKeys() {
-  return colorKeys ?? (colorKeys = Object.fromEntries(colorOptionsKeys.filter((key) => !NOT_RENAMED.has(key)).map((key) => {
-    const group = GROUPS.find((g10) => key.startsWith(g10) && /^[A-Z]/.test(key.slice(g10.length)));
-    return [(group ? key.slice(group.length) : key).toLowerCase(), key];
-  }).filter(([v52, v62]) => v52 !== v62)));
-}
-function buildTables() {
-  const overlay = {
-    ...Object.fromEntries(Object.entries(v5ColorKeys()).map(([v52, v62]) => [`colors.${v52}`, `colors.${v62}`])),
-    "recolor.rotate": "recolor.rotateHue",
-    "recolor.tintColor": "recolor.tint.color",
-    "recolor.blendColor": "recolor.blend.color",
-    fonts: "text.font",
-    language: "text.language",
-    languageStrict: "text.languageStrict",
-    textScale: "text.scale",
-    iconScale: "icon.scale",
-    hideLabels: "layers.labels"
-  };
-  const shared = {
-    baseUrl: "urls.base",
-    glyphs: "urls.glyphsPattern",
-    sprite: "urls.sprite",
-    elevationTilejson: "urls.elevation",
-    terrain: "features.terrain",
-    hillshade: "features.hillshade"
-  };
-  const raster = ["opacity", "hueRotate", "brightnessMin", "brightnessMax", "saturation", "contrast"];
-  return {
-    osm: {
-      ...overlay,
-      ...shared,
-      tiles: "urls.osm",
-      experimental: "features.landcover and features.buildings",
-      bounds: null
-    },
-    satellite: {
-      ...Object.fromEntries(Object.entries(overlay).map(([v52, v62]) => [`osmOverlay.${v52}`, `osmOverlay.${v62}`])),
-      ...Object.fromEntries(raster.map((key) => [`raster${key[0].toUpperCase()}${key.slice(1)}`, `raster.${key}`])),
-      ...shared,
-      rasterTilejson: "urls.satellite",
-      overlayTiles: "urls.osm",
-      overlay: "osmOverlay",
-      language: "osmOverlay.text.language",
-      textScale: "osmOverlay.text.scale",
-      iconScale: "osmOverlay.icon.scale"
-    }
-  };
-}
-function v5Hint(label, path) {
-  tables ?? (tables = buildTables());
-  const table = label === "osm" ? tables.osm : label === "satellite" ? tables.satellite : void 0;
-  return table && Object.hasOwn(table, path) ? table[path] : void 0;
-}
-function preReleaseHint(label, path) {
-  const prefix = label === "satellite" ? "osmOverlay." : "";
-  if (label !== "osm" && label !== "satellite" && label !== "omt" && label !== "protomaps")
-    return void 0;
-  if (!path.startsWith(prefix))
-    return void 0;
-  const at3 = path.slice(prefix.length);
-  if (at3 === "layout") {
-    return `${prefix}text.scale, ${prefix}text.spacing, ${prefix}text.pitchAlignment, ${prefix}icon.scale and ${prefix}icon.spacing`;
-  }
-  if (at3 === "text.fonts")
-    return `${prefix}text.font, on the root or on any group or topic of ${prefix}text`;
-  if (at3.startsWith("text.") && at3.endsWith(".default"))
-    return `${prefix}${at3.slice(0, -"default".length)}font`;
-  return void 0;
-}
-var REMOVED_IN_V7 = {
-  "features.hillshade.anchor": { use: "light.fixedToScreen", note: "'viewport' is `true`" },
-  sun: { use: "light", note: "the same values; `anchor: 'viewport'` is `fixedToScreen: true`" }
-};
-function v6Hint(label, path) {
-  if (label !== "osm" && label !== "satellite" && label !== "omt" && label !== "protomaps")
-    return void 0;
-  return Object.hasOwn(REMOVED_IN_V7, path) ? REMOVED_IN_V7[path] : void 0;
-}
-var RENAMED_AFTER_V7_0 = {
-  "light.rotateWithMap": {
-    use: "light.fixedToScreen",
-    note: "the opposite: `rotateWithMap: false` is `fixedToScreen: true`"
-  }
-};
-function v7Hint(label, path) {
-  if (label !== "osm" && label !== "satellite" && label !== "omt" && label !== "protomaps")
-    return void 0;
-  return Object.hasOwn(RENAMED_AFTER_V7_0, path) ? RENAMED_AFTER_V7_0[path] : void 0;
-}
-var sink;
-function reportIssues(issues, errorMessage) {
-  if (sink) {
-    sink.push(...issues);
-    return;
-  }
-  throw new Error(errorMessage);
-}
-function reportIssue(issue, errorMessage = `${issue.path}: ${issue.message}`) {
-  reportIssues([issue], errorMessage);
-}
-function describeValue(value) {
-  if (typeof value === "number")
-    return String(value);
-  if (typeof value === "bigint")
-    return `${value}n`;
-  if (typeof value === "undefined")
-    return "undefined";
-  try {
-    return JSON.stringify(value) ?? String(value);
-  } catch {
-    return String(value);
-  }
-}
-function collectIssues(resolve) {
-  const outer = sink;
-  const issues = [];
-  sink = issues;
-  try {
-    return { value: resolve(), issues };
-  } catch (error) {
-    if (issues.length === 0)
-      throw error;
-    return { issues };
-  } finally {
-    sink = outer;
-  }
-}
-function checkKeys(value, known, path) {
-  if (typeof value !== "object" || value === null || Array.isArray(value))
-    return;
-  const unknown = Object.entries(value).filter(([key, entry]) => entry !== void 0 && !Object.hasOwn(known, key)).map(([key]) => key);
-  if (unknown.length === 0)
-    return;
-  const [label, ...parents] = path.split(".");
-  let sawV5 = false;
-  const issues = unknown.map((key) => {
-    const at3 = [...parents, key].join(".");
-    const hint = v5Hint(label, at3);
-    if (hint !== void 0)
-      sawV5 = true;
-    if (hint === null)
-      return { path: at3, message: `"${at3}" was removed in v6` };
-    if (hint !== void 0)
-      return { path: at3, message: `"${at3}" \u2014 in v6 this is "${hint}"`, suggestion: hint };
-    const removed = v6Hint(label, at3);
-    if (removed !== void 0) {
-      return {
-        path: at3,
-        message: `"${at3}" was removed in v7 \u2014 use "${removed.use}" (${removed.note})`,
-        suggestion: removed.use
-      };
-    }
-    const replaced = v7Hint(label, at3);
-    if (replaced !== void 0) {
-      return {
-        path: at3,
-        message: `"${at3}" \u2014 this is now "${replaced.use}" (${replaced.note})`,
-        suggestion: replaced.use
-      };
-    }
-    const renamed = preReleaseHint(label, at3);
-    if (renamed !== void 0)
-      return { path: at3, message: `"${at3}" \u2014 this is now "${renamed}"`, suggestion: renamed };
-    return { path: at3, message: `"${at3}" \u2014 known keys here: ${Object.keys(known).join(", ")}` };
-  });
-  const lines = issues.map((issue) => issue.message);
-  const guide = sawV5 ? '\nSee "Migration from v5" in API_DESIGN.md.' : "";
-  reportIssues(issues, lines.length === 1 ? `${label}: unknown option ${lines[0]}${guide}` : `${label}: ${lines.length} unknown options
-${lines.map((line2) => `  ${line2}`).join("\n")}${guide}`);
-}
-function checkFinite(value, path) {
-  if (typeof value === "number" && !Number.isFinite(value)) {
-    reportIssue({ path, message: `expected a finite number, got ${value}` });
-  }
-  if (value && typeof value === "object" && !Array.isArray(value)) {
-    for (const [key, child] of Object.entries(value))
-      checkFinite(child, `${path}.${key}`);
-  }
-}
-function checkRange(value, min, max, path) {
-  if (typeof value !== "number" || !Number.isFinite(value) || value >= min && value <= max)
-    return;
-  const range = max === Infinity ? `${min} or more` : `from ${min} to ${max}`;
-  reportIssue({ path, message: `expected a number ${range}, got ${value}` });
-}
 function srgbToLinear(value) {
   return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
 }
@@ -2924,6 +2558,369 @@ function applyRecolor(style, opt) {
     }
   }
 }
+var TABLES = {
+  "colorful-dark": "282725,282725,0C1C2A,464646,2B3B1D,2C3923,383F1F,292D17,2C2B14,2A2922,2A362F,2B2F25,2B2826,2E2829,2B271C,3E3B2B,31332F,5959591A,2B2B0020,C752511A,FF76654D,2C252B1A,302E2D,29272426,312C27,393734,525252,353432,694710,5A3104,695D2B,5A3104,,,,,,,474E54,45525C,24292D,302732,,,575770,4A4956,D0A583,DEDEF0,000000CC,000000,9E9BA2,84848466,,,,,,C5C0BB4D,7D8893",
+  natural: "F2EDDE,F2EDDE,A6CBED,FAFAFA,B6DA9B,BFDAAB,BBCB87,DEEAB8,EAEAB7,EAEAD9,C1DBCC,DBE4CF,EEE8E3,F2E4E6,F5ECD2,CEC7A4,D3D8CF,8E8E8E1A,FFFC2220,FF35451A,4C00004D,F9E9F71A,E1DDDA,EFEBE426,EBE0D4,D2CDC7,F7F7F7,C8C6C3,F8C581,E3A671,F8E7A3,E3A671,,,,,,,ABB5BE,A0B2C1,E7F1F7,F4E4F7,,,A0A0C2,B8B6C9,75471B,2E2E3F,FFFFFFCC,F7F7F7,625E66,62626266,,,,,,0D09064D,44515E",
+  "natural-dark": "272725,272725,01172B,4F4F4F,2A4115,2D3E1E,3D4614,292F0D,2E2C09,2A2A20,293B31,2C3124,2C2925,312829,2C2717,464129,333731,6767671A,2C2B0020,FF595C1A,FFA6984D,2E252D1A,33302F,2A282326,342E27,3E3B37,525252,353432,694710,5A3104,695D2B,5A3104,,,,,,,474E54,45525C,24292D,302732,,,575770,4A4956,D0A583,DEDEF0,000000CC,000000,9E9BA2,84848466,,,,,,C5C0BB4D,79848F",
+  muted: "F4F0EE,F4F0EE,D0DDE9,F8F8F8,D7E4CE,DBE5D4,D6DCC5,EAEEDC,EEEFDD,EFEFE9,DCE6E0,E8EBE4,F0EEEC,F2EDED,F3F0E7,DEDBCF,E3E5E1,BCBCBC1A,F5F6BC20,E295901A,BF5C4F4D,F5F0F51A,EAE8E7,F1F0ED26,EEEAE6,E1DFDD,F9F9F9,D2D1CF,F1D3AB,DEB99B,F5ECC4,DEB99B,,,,,,,BCC2C7,B5BFC8,EEF4F7,F4EAF6,,,B1B2C6,C5C4CF,84674F,41414C,FFFFFFCC,FAFAFA,6E6C71,71717166,,,,,,211F1C4D,606870",
+  "muted-dark": "272726,272726,181F27,3D3D3D,2C3426,2D3328,343829,292B20,2A2A1F,292925,2B312E,2A2C28,292827,2B2828,292721,37352D,2E2F2D,4A4A4A1A,2B2A0020,844D4A1A,B5675B4D,2926291A,2D2C2C,28272626,2D2B28,333231,494949,323130,574328,4A321D,595237,4A321D,,,,,,,42464A,42494F,25292B,2D272E,,,4E4E5D,44434A,A28A76,C6C6D1,000000CC,000000,908E92,7B7B7B66,,,,,,B5B2AF4D,787F85",
+  gray: "F5F5F5,F5F5F5,D7D7D7,FFFFFF,EBEBEB,EDEDED,EAEAEA,F0F0F0,F1F1F1,F3F3F3,EFEFEF,F2F2F2,F2F2F2,EEEEEE,EDEDED,CCCCCC,DFDFDF,A7A7A71A,BEBEBE20,5959591A,0000004D,FCFCFC1A,E8E8E8,F3F3F326,E9E9E9,DCDCDC,FAFAFA,E0E0E0,D6D6D6,C8C8C8,E3E3E3,C8C8C8,,,,,,,D3D3D3,CFCFCF,FEFEFE,E6E6E6,,,999999,B4B4B4,424242,2C2C2C,FFFFFFCC,FFFFFF,5F5F5F,64646466,,,,,,0B0B0B4D,5C5C5C",
+  "gray-dark": "272727,272727,000000,464646,303030,2F2F2F,323232,2B2B2B,2B2B2B,282828,2D2D2D,2A2A2A,292929,2B2B2B,2C2C2C,414141,353535,5A5A5A1A,4B4B4B20,8D8D8D1A,CACACA4D,2B2B2B1A,2F2F2F,28282826,2F2F2F,373737,393939,2C2C2C,3A3A3A,333333,414141,333333,,,,,,,383838,3B3B3B,2C2C2C,313131,,,666666,515151,CBCBCB,EDEDED,000000CC,000000,A2A2A2,85858566,,,,,,C2C2C24D,777777",
+  toner: "FFFFFF,FFFFFF,D8E7F7,F7F7F7,E0F0D5,E4F1DC,DFE7CA,F6FCE6,FCFCE7,FDFDF5,E6F2EB,F5F8EF,FFFCFA,FFFAFB,FFFFFD,E8E5D6,EEF1ED,C0C0C01A,FEFFED20,ED918D1A,C54E414D,FFFEFF1A,F6F5F3,FFFEFC26,FBF6F2,ECEAE7,FFFFFF,B5B3AF,F2B561,C57F3C,FFF1BB,C57F3C,,,,,,,87929C,788C9D,FFFFFF,FDF3FF,,,727197,9896AB,5B3000,000000,FFFFFFCC,FFFFFF,3E3E3E,38383866,,,,,,0000004D,3B3B3B",
+  "toner-dark": "121211,121211,161F27,323232,1C2615,1D2418,262A19,16190C,17170A,151511,1B221E,181A15,161413,181515,14120C,29281E,1E201D,4E4E4E1A,15150020,9A56531A,CB6C5E4D,1511151A,1C1B1A,14131126,1C1916,252322,6D6D6D,33312F,895D18,623500,968749,623500,,,,,,,5D656D,5C6C79,12181C,221724,,,7C7C9B,5E5C6C,F3BF94,FFFFFF,000000CC,000000,C4C4C4,A3A3A366,,,,,,FEFEFE4D,BEBEBE",
+  positrino: "F2F3F0,F2F3F0,C3C9CB,FAFAFA8F,E6E9E5,ECEDE9,E6E9E5,E7E7E7,E8E8E8,EFEFEF,E4E4E4,EAEAEA,EDEEEA,EFEFEF,EFEFEF,DDDDDD,E7E7E7,CCCCCC1A,D7D7D720,A4A4A41A,7171714D,F6F6F61A,ECECEC,F2F2F226,EAEAE5,E6E6E6,F1F1F1F2,DBDBDB,FFFFFF,D5D5D5,FFFFFF,D5D5D5,,,,,FFFFFF,D5D5D5,E6E6E6,E5E6E5,EAEAEAE6,EAEAEAE6,,,B3B2B3,B2B2B2,414141,212121,FFFFFFF5,FCFCFC,5E5E5E,63636366,,,,,,0A0A0A4D,A8A8A8",
+  "positrino-dark": "0C0C0C,0C0C0C,1A1A1C,242424,232323,202020,272727,191919,171717,111111,1C1C1C,161616,0E0E0E,101010,111111,212121,181818,3D3D3D1A,2F2F2F20,6868681A,7E7E7E4D,1111111A,141414,0D0D0D26,0A0A0A,1B1B1D,0E0E0EF2,3C3C3CCC,000000,3C3C3CCC,2A2A2A,2A2A2A,,,,,2A2A2A,2A2A2A,1D1D1D,1D1D1D,1B1B1DE6,1B1B1DE6,,,383838,3B3B3B,7A7A7A,616060,000000C4,000000,8D8D8D,83838366,,,,,,C7C7C74D,848484",
+  fnord: "45516E,45516E,38425AF8,54607E,3F425A92,4B5775,4F5B79,475370,46526F,46526F,4A5774,485471,46526F,46526F,45516E,4E5A78,4A5674,5A67851A,45526F20,63708F1A,7B89A94D,45516E1A,485472,45516E26,181E4329,4C5876,4A5471F2,5A678C,3B4359,5A678C,3C4357,59678C,,,,,3C4357,59678C,434C5C,124152,45607D,45607D,,,86B9DA40,9BBDE840,A9BAD6,86A5B9,1C2751C4,2C3752,C8D6F9,A0AECF66,,,,,,E8EFFF4D,A5B4D5",
+  protocol: "E2DFDA,E2DFDA,83DEEA,E7E7E7CC,AAD6BC,A5D5B9,9CD3B4,D9DEC9,CBDCCF,DEDED7,CCD7D1,9CD3B4B2,E0DDDB,E1DCDC,D1DDE1,D1CEBF,9CD3B4,B5B5B51A,E4DED7,E4DAD9,D55D4E4D,E4DEE41A,DAD8D7,E0DEDB26,CCCCCC7F,D3D1CE,F2F2F4,E0E0E0,FFFFFF,E0E0E0,FFFFFF,E0E0E0,,,,,,,81909349,818F9249,EBEBEB,EBEBEB,,,ADADAD,ADADAD,7D6046,7E7C7D,DDE5E6,E9E9E9,315BCF,CB6704,,,,,,91888B,728DD4",
+  "protocol-dark": "1F1F1F,1F1F1F,30343E,1C1C1CCC,1A2A24,222323,192A24,21231D,222123,21211F,252826,192A24B3,212020,222121,222222,2E2D28,192A24,4141411A,262323,252424,8F615A4D,211F201A,252424,20201F26,1011117F,2B2A29,343434,1F1F1F,474747,1F1F1F,3D3D3D,1F1F1F,,,,,,,00000049,01010049,333333,242225,,,5B6374,5B6374,8C7F75,666666,212223,000000,2B5CEA,F19B6E,,,,,,525252,717784",
+  protostar: "FFFFFF,FFFFFF,DDDDDD,FCFCFCCC,FDFDFD,FAFAFA,FCFCFC,F8F8F8,FAFAFA,FCFCFC,F6F6F6,FCFCFCB3,FEFEFE,FDFDFD,FCFCFC,F2F2F2,FCFCFC,E7E7E71A,F8F8F8,F9F9F8,ACACAC4D,FDFDFD1A,FBFBFB,FEFEFE26,EFEFEF7F,F7F7F7,F2F2F2,FFFFFF,EBEBEB,FFFFFF,EBEBEB,FFFFFF,,,,,,,C5C5C549,C4C4C449,F5F5F5,F5F5F5,,,ADADAD,ADADAD,7C7C7C,848484,FCFBFC,FFFFFF,656565,69696966,,,,,,ADADAD,ADADAD",
+  "protostar-dark": "141414,141414,323232,191919CC,171717,1C1C1C,181818,1B1B1B,1A1A1A,161616,1C1C1C,181818B3,151515,161616,161616,1F1F1F,1A1A1A,2B2B2B1A,111111,1D1D1D,5656564D,1616161A,181818,15151526,090A0A7F,1B1B1B,262626,141414,292929,141414,292929,141414,,,,,,,3A3B3A49,3B3B3A49,1F1F1F,1F1F1F,,,707070,707070,808080,767676,171717,000000,919191,81818166,,,,,,525252,707070",
+  protozoa: "CCCCCC,CCCCCC,A4A4A4,D2D2D2CC,C4C4C4,C2C2C2,C2C2C2,C6C6C6,CDCDCD,CACACA,C4C4C4,C2C2C2B3,CBCBCB,CACACA,C6C6C6,C1C1C1,C2C2C2,B8B8B81A,D0D0D0,D0D0D0,8686864D,CECECE1A,C9C9C9,CBCBCB26,E0E0E07F,C5C5C5,EAEAEA,CCCCCC,EBEBEB,CCCCCC,EBEBEB,CCCCCC,,,,,,,F1F1F149,F0F0F049,E0E0E0,E0E0E0,,,5C5C5C,5C5C5C,555555,6D6D6D,CDCDCD,D5D5D5,464646,4E4E4E66,,,,,,999999,7A7A7A",
+  classic: "F2EFE9,F2EFE9,AAD3DF,DDECEC,ADD19E,CDEBB0,C8FACC,EEF0D5,F5E9C6,EEE5DC,CEE1D6,DFFCE2,E0DFDF,F2DAD9,EBDBE8,D6D1B8,AACBAF,C7C7B44D,FFFFE5,FFFFE5,FF55551A,8E8E8E24,EEEEEE,DFFCE2,D9D0C9,C4B6AB,FFFFFF,BBBBBB,E892A2,DC2A67,F9B29C,C84E2F,FCD6A4,A06B00,F7FABF,707D05,,8F8F8F,707070,999999,EAF4FA,DDDDE8,FA8072,0000FF,8D618B,A37DA1,77481D,222222,FFFFFF99,F9F9F9,0092DA,734A08,C77400,AC39AC,BF0000,,0C8416,0E0A064D,4D80B3",
+  classic2: "F2EFE9,F2EFE9,B5D0D0,DDECEC,BEDAB3,DCF1BF,CEF7CA,F4EBDF,FCEEB9,EBE9E3,EAEDE5,CCFFF1,E1E1E1,ECE0DF,EBDBE8,D6D6C2B3,AACBAF,9D9D6C80,F0F0D8,F0F0D8,FF55551A,F8EDF71A,F7EFB7,33CC99,D7CCC9,AEA1A0,FFFFFF,BBBBBB,89A4CB,7788A1,DD9F9F,800000,,C57B7E,F9D6AA,CCA16A,F8F8BA,C6C68A,999999,999999,EAF4FA,EDEDED,FA8072,0080FF,800080,800080,77481D,222222,FFFFFF,F9F9F9,0066FF,734A08,,993399,DA0092,,188B65,444444,6699CC",
+  googol: "F5F3F3,F5F3F3,90DAEE,FFFFFF,BEF0D2,D3F8E2,C3F1D5,D3F8E2,F5F0E5,EDEDED,DBEEE3,C3F1D5,F5F3F3,F8F0DE,F9F3E0,E9E4CB,E8ECE5,CECECE1A,FDFD7E20,FCE8E6,FF78674D,FCF1FB1A,F0EDEB,F6F3EE26,E8E9ED,EAE6E2,D8E0E7,D8E0E7,ABBCD6,899CC0,ABBCD6,899CC0,,,D6DEE6,D6DEE6,,,D0D3D7,D0D3D7,EEF8FE,F8F7F7,90D7BA,90D7BA,9AA0A6,9AA0A6,794A1F,303034,FFFFFF,FEFEFE,656169,788F9B,FF8024,0497FF,F74854,B368FF,18A774,0F0B074D,088797",
+  freedom: "F8F4F0,F8F4F0,A0BFFE,E0ECECCC,A3DF8830,B0D59A4D,B0D59A5C,E9F2CE,E2E5B8C9,F2F2E6,D3E6DB,E7EDDE,E6E2DD,F8EEEF,FAF4E1,DBD6BD,D8E0BD,A9A9A91A,ECEECC,FFDDEE,FF00004D,FDF2FC1A,EBE8E6,DEE3CD,DCD9D6,DFDBD7,F9F6E9F2,D4C1B0,FFCC88,E9AC77,FFEEAA,E9AC77,,,,,FFEEAA,E9AC77,9E9E9E,9E9E9E,FFFFFF,FFFFFF,FFFFFF,FFFFFF,8D8D8E,68686A,7A4B20,333344,FFFFFFF7,FFFFFF,2E5A80,666666,,,,,,0F0B074D,74AEE9",
+  macbob: "ECE7E4,ECE7E4,9CDEFF,D3ECF766,9AE199BC,D5F1D099,B8EBAD,D5F1D099,E8ECC5D9,D9D2CC,CEE1D6,B8EBAD,ECE7E4,F7F2E3,E0E2EB,DBD6BD,CDEBC6,BCBCBC1A,F0E6D1,F5E0E1,FF55444D,F0E5EF1A,E3E0DE,D0F3BE,DFD7D3,CFC8C4,FFFFFF,D1D6E0,FFB366,F6F7F9,F7E06E,D1D6E0,FFFFFF,,FFFFFF,,,,B2B4B8,B2B4B8,FFFFFF,FFFFFF,,,7070CF,6666CC,724418,07090EF2,FFFFFFEA,F2F2F2,5E5B62,5F5F5F66,,,,,,8E817B,47AADC",
+  mactaylor: "F6F1E4,F6F1E4,85CBFA,FDFBF7,DBEAC7,E5EDD7,D7E9C8,E8F1CD,F1F1CD,F0F0E4,D7EADF,DBEBD0,EEEAD8,F4EDD6,E4DECC,E4DFC6,E4E8E1,C4C4C41A,EAF2EE,F9ECE5,FF5D4C4D,F9EEF81A,ECE9E7,F3F0EB26,E8E4D5,CAC7B9,FFFFFF,CCCAC7,FFCC85,E6A974,FFEEA8,E6A974,,,,,,,B8B4AB,B8B4AB,ECF6FC,F8E8FC,,,B2B2B2,B2B2B2,78491E,333333,FFFFFF,FBFBFB,646068,64646466,,,,,,0E0A064D,424F5B",
+  bingo: "F9FAF7,F9FAF7,A6D5FF,FFFFFF,B0E5BD,CBEFD4,B0E5BD,DCF3E1,F9F9D5,F8F8EC,DFF2E7,CEE9CE,F9FAF7,FFF5EB,F0F0F0,ECE7CD,CEE9CE,CBCBCB1A,DDEBEF,FFE8E8,90373712,FFF8FE1A,E0E0E0,89A98E54,E4E4DE,C9C9C8,FFFFFF,AFAFAF,FFC7A3,FF8C3A,FFC7A3,FFA05D,,,FFFFFF,AFAFAF,,,BFB9BD,BFB9BD,FAFDFF,FCF2FF,98B38F,98B38F,704747,704747,7D4E23,1A1A1A,F9FAF7,FFFFFF,056FC0,69696966,,,,,,5F5F70,1F4980"
+};
+var LINE_PRESETS = {
+  positrino: {
+    "roads.paths": { dashed: false, width: 1.6 },
+    "roads.footway": { dashed: false, width: 1.6 },
+    "roads.steps": { dashed: false, width: 1.6 },
+    "boundaries.country": { width: 0.65 },
+    "boundaries.state": { dashed: [2, 2] }
+  },
+  "positrino-dark": {
+    "roads.paths": { dashed: [1.5, 1.5], width: 1.6 },
+    "roads.footway": { dashed: [1.5, 1.5], width: 1.6 },
+    "roads.steps": { dashed: [1.5, 1.5], width: 1.6 },
+    "boundaries.state": { dashed: [2, 2] }
+  },
+  fnord: {
+    "roads.paths": { dashed: [2, 2], width: 0.7 },
+    "roads.footway": { dashed: [2, 2], width: 0.7 },
+    "roads.steps": { dashed: [2, 2], width: 0.7 },
+    "boundaries.state": { dashed: [2, 2] }
+  },
+  protocol: {
+    "roads.paths": { dashed: false, width: 1.5 },
+    "roads.footway": { dashed: false, width: 1.5 },
+    "roads.steps": { dashed: false, width: 1.5 },
+    "boundaries.country": { dashed: [2, 1] },
+    "boundaries.state": { dashed: [2, 1] }
+  },
+  "protocol-dark": {
+    "roads.paths": { dashed: false, width: 1.5 },
+    "roads.footway": { dashed: false, width: 1.5 },
+    "roads.steps": { dashed: false, width: 1.5 },
+    "boundaries.country": { dashed: [2, 1] },
+    "boundaries.state": { dashed: [2, 1] }
+  },
+  protostar: {
+    "roads.paths": { dashed: false, width: 1.5 },
+    "roads.footway": { dashed: false, width: 1.5 },
+    "roads.steps": { dashed: false, width: 1.5 },
+    "boundaries.country": { dashed: [2, 1] },
+    "boundaries.state": { dashed: [2, 1] }
+  },
+  "protostar-dark": {
+    "roads.paths": { dashed: false, width: 1.5 },
+    "roads.footway": { dashed: false, width: 1.5 },
+    "roads.steps": { dashed: false, width: 1.5 },
+    "boundaries.country": { dashed: [2, 1] },
+    "boundaries.state": { dashed: [2, 1] }
+  },
+  protozoa: {
+    "roads.paths": { dashed: false, width: 1.5 },
+    "roads.footway": { dashed: false, width: 1.5 },
+    "roads.steps": { dashed: false, width: 1.5 },
+    "boundaries.country": { dashed: [2, 1] },
+    "boundaries.state": { dashed: [2, 1] }
+  },
+  classic: {
+    "roads.paths": { dashed: [1, 3] },
+    "roads.footway": { dashed: [1, 3] },
+    "roads.steps": { dashed: [2, 1] }
+  },
+  freedom: {
+    "roads.paths": { dashed: [1, 0.7], width: 1.55 },
+    "roads.footway": { dashed: [1, 0.7], width: 1.55 },
+    "roads.steps": { dashed: [1, 0.7], width: 1.55 },
+    "boundaries.country": { width: 0.65 },
+    "boundaries.state": { dashed: [5, 1] }
+  },
+  macbob: {
+    "roads.paths": { dashed: [1, 0.25] },
+    "roads.footway": { dashed: [1, 0.25] },
+    "roads.steps": { dashed: [0.3, 0.3] },
+    "boundaries.country": { width: 0.4 },
+    "boundaries.state": { dashed: [2, 2, 6, 2], width: 0.75 },
+    "boundaries.disputed": { dashed: [2, 1.5], width: 0.4 }
+  },
+  bingo: {
+    "roads.paths": { dashed: [2, 1.5] },
+    "roads.footway": { dashed: [2, 1.5] },
+    "boundaries.country": { width: 0.3 },
+    "boundaries.state": { dashed: [6, 3], width: 0.5 },
+    "boundaries.disputed": { dashed: [5.5, 5.5], width: 0.45 }
+  },
+  classic2: {
+    "roads.paths": { dashed: [4, 2] },
+    "roads.footway": { dashed: [2, 1.5] },
+    "roads.steps": { dashed: [0.5, 1] },
+    "boundaries.country": { width: 0.25 },
+    "boundaries.state": { dashed: false, width: 0.25 },
+    "boundaries.disputed": { dashed: false, width: 0.25 }
+  }
+};
+var PALETTES = Object.freeze([
+  "colorful",
+  "colorful-dark",
+  "natural",
+  "natural-dark",
+  "muted",
+  "muted-dark",
+  "gray",
+  "gray-dark",
+  "toner",
+  "toner-dark",
+  "positrino",
+  "positrino-dark",
+  "fnord",
+  "protocol",
+  "protocol-dark",
+  "protostar",
+  "protostar-dark",
+  "protozoa",
+  "classic",
+  "classic2",
+  "googol",
+  "freedom",
+  "macbob",
+  "mactaylor",
+  "bingo"
+]);
+function getPaletteColors(palette) {
+  const values = palette === "colorful" ? void 0 : TABLES[palette].split(",");
+  const colors = {};
+  colorOptionsKeys.forEach((key, index) => {
+    const own = values ? values[index] && `#${values[index]}` : COLORFUL[key];
+    colors[key] = own || followedColor(key, colors, palette);
+  });
+  return colors;
+}
+function followedColor(key, colors, palette) {
+  const color2 = colors[FOLLOWS[key]];
+  if (!key.startsWith("path"))
+    return color2;
+  return Color.parse(color2).blend(0.15, Color.parse(isDarkPalette(palette) ? "#fff" : "#000")).asHex();
+}
+function isDarkPalette(palette) {
+  return palette.endsWith("-dark") || DARK_ONLY.has(palette);
+}
+var DARK_ONLY = /* @__PURE__ */ new Set(["fnord"]);
+function getLinePreset(palette) {
+  return LINE_PRESETS[palette];
+}
+var NOT_RENAMED = /* @__PURE__ */ new Set([
+  "background",
+  "labelHalo",
+  "labelHousenumber",
+  "labelWater",
+  "siteSports",
+  ...Object.keys(FOLLOWS)
+]);
+var GROUPS = ["nature", "area", "site", "road", "transit", "boundary", "label"];
+var colorKeys;
+var tables;
+function v5ColorKeys() {
+  return colorKeys ?? (colorKeys = Object.fromEntries(colorOptionsKeys.filter((key) => !NOT_RENAMED.has(key)).map((key) => {
+    const group = GROUPS.find((g10) => key.startsWith(g10) && /^[A-Z]/.test(key.slice(g10.length)));
+    return [(group ? key.slice(group.length) : key).toLowerCase(), key];
+  }).filter(([v52, v62]) => v52 !== v62)));
+}
+function buildTables() {
+  const overlay = {
+    ...Object.fromEntries(Object.entries(v5ColorKeys()).map(([v52, v62]) => [`colors.${v52}`, `colors.${v62}`])),
+    "recolor.rotate": "recolor.rotateHue",
+    "recolor.tintColor": "recolor.tint.color",
+    "recolor.blendColor": "recolor.blend.color",
+    fonts: "text.font",
+    language: "text.language",
+    languageStrict: "text.languageStrict",
+    textScale: "text.scale",
+    iconScale: "icon.scale",
+    hideLabels: "layers.labels"
+  };
+  const shared = {
+    baseUrl: "urls.base",
+    glyphs: "urls.glyphsPattern",
+    sprite: "urls.sprite",
+    elevationTilejson: "urls.elevation",
+    terrain: "features.terrain",
+    hillshade: "features.hillshade"
+  };
+  const raster = ["opacity", "hueRotate", "brightnessMin", "brightnessMax", "saturation", "contrast"];
+  return {
+    osm: {
+      ...overlay,
+      ...shared,
+      tiles: "urls.osm",
+      experimental: "features.landcover and features.buildings",
+      bounds: null
+    },
+    satellite: {
+      ...Object.fromEntries(Object.entries(overlay).map(([v52, v62]) => [`osmOverlay.${v52}`, `osmOverlay.${v62}`])),
+      ...Object.fromEntries(raster.map((key) => [`raster${key[0].toUpperCase()}${key.slice(1)}`, `raster.${key}`])),
+      ...shared,
+      rasterTilejson: "urls.satellite",
+      overlayTiles: "urls.osm",
+      overlay: "osmOverlay",
+      language: "osmOverlay.text.language",
+      textScale: "osmOverlay.text.scale",
+      iconScale: "osmOverlay.icon.scale"
+    }
+  };
+}
+function v5Hint(label, path) {
+  tables ?? (tables = buildTables());
+  const table = label === "osm" ? tables.osm : label === "satellite" ? tables.satellite : void 0;
+  return table && Object.hasOwn(table, path) ? table[path] : void 0;
+}
+function preReleaseHint(label, path) {
+  const prefix = label === "satellite" ? "osmOverlay." : "";
+  if (label !== "osm" && label !== "satellite" && label !== "omt" && label !== "protomaps")
+    return void 0;
+  if (!path.startsWith(prefix))
+    return void 0;
+  const at3 = path.slice(prefix.length);
+  if (at3 === "layout") {
+    return `${prefix}text.scale, ${prefix}text.spacing, ${prefix}text.pitchAlignment, ${prefix}icon.scale and ${prefix}icon.spacing`;
+  }
+  if (at3 === "text.fonts")
+    return `${prefix}text.font, on the root or on any group or topic of ${prefix}text`;
+  if (at3.startsWith("text.") && at3.endsWith(".default"))
+    return `${prefix}${at3.slice(0, -"default".length)}font`;
+  return void 0;
+}
+var REMOVED_IN_V7 = {
+  "features.hillshade.anchor": { use: "light.fixedToScreen", note: "'viewport' is `true`" },
+  sun: { use: "light", note: "the same values; `anchor: 'viewport'` is `fixedToScreen: true`" }
+};
+function v6Hint(label, path) {
+  if (label !== "osm" && label !== "satellite" && label !== "omt" && label !== "protomaps")
+    return void 0;
+  return Object.hasOwn(REMOVED_IN_V7, path) ? REMOVED_IN_V7[path] : void 0;
+}
+var RENAMED_AFTER_V7_0 = {
+  "light.rotateWithMap": {
+    use: "light.fixedToScreen",
+    note: "the opposite: `rotateWithMap: false` is `fixedToScreen: true`"
+  }
+};
+function v7Hint(label, path) {
+  if (label !== "osm" && label !== "satellite" && label !== "omt" && label !== "protomaps")
+    return void 0;
+  return Object.hasOwn(RENAMED_AFTER_V7_0, path) ? RENAMED_AFTER_V7_0[path] : void 0;
+}
+var sink;
+function reportIssues(issues, errorMessage) {
+  if (sink) {
+    sink.push(...issues);
+    return;
+  }
+  throw new Error(errorMessage);
+}
+function reportIssue(issue, errorMessage = `${issue.path}: ${issue.message}`) {
+  reportIssues([issue], errorMessage);
+}
+function describeValue(value) {
+  if (typeof value === "number")
+    return String(value);
+  if (typeof value === "bigint")
+    return `${value}n`;
+  if (typeof value === "undefined")
+    return "undefined";
+  try {
+    return JSON.stringify(value) ?? String(value);
+  } catch {
+    return String(value);
+  }
+}
+function collectIssues(resolve) {
+  const outer = sink;
+  const issues = [];
+  sink = issues;
+  try {
+    return { value: resolve(), issues };
+  } catch (error) {
+    if (issues.length === 0)
+      throw error;
+    return { issues };
+  } finally {
+    sink = outer;
+  }
+}
+function checkKeys(value, known, path) {
+  if (typeof value !== "object" || value === null || Array.isArray(value))
+    return;
+  const unknown = Object.entries(value).filter(([key, entry]) => entry !== void 0 && !Object.hasOwn(known, key)).map(([key]) => key);
+  if (unknown.length === 0)
+    return;
+  const [label, ...parents] = path.split(".");
+  let sawV5 = false;
+  const issues = unknown.map((key) => {
+    const at3 = [...parents, key].join(".");
+    const hint = v5Hint(label, at3);
+    if (hint !== void 0)
+      sawV5 = true;
+    if (hint === null)
+      return { path: at3, message: `"${at3}" was removed in v6` };
+    if (hint !== void 0)
+      return { path: at3, message: `"${at3}" \u2014 in v6 this is "${hint}"`, suggestion: hint };
+    const removed = v6Hint(label, at3);
+    if (removed !== void 0) {
+      return {
+        path: at3,
+        message: `"${at3}" was removed in v7 \u2014 use "${removed.use}" (${removed.note})`,
+        suggestion: removed.use
+      };
+    }
+    const replaced = v7Hint(label, at3);
+    if (replaced !== void 0) {
+      return {
+        path: at3,
+        message: `"${at3}" \u2014 this is now "${replaced.use}" (${replaced.note})`,
+        suggestion: replaced.use
+      };
+    }
+    const renamed = preReleaseHint(label, at3);
+    if (renamed !== void 0)
+      return { path: at3, message: `"${at3}" \u2014 this is now "${renamed}"`, suggestion: renamed };
+    return { path: at3, message: `"${at3}" \u2014 known keys here: ${Object.keys(known).join(", ")}` };
+  });
+  const lines = issues.map((issue) => issue.message);
+  const guide = sawV5 ? '\nSee "Migration from v5" in API_DESIGN.md.' : "";
+  reportIssues(issues, lines.length === 1 ? `${label}: unknown option ${lines[0]}${guide}` : `${label}: ${lines.length} unknown options
+${lines.map((line2) => `  ${line2}`).join("\n")}${guide}`);
+}
+function checkFinite(value, path) {
+  if (typeof value === "number" && !Number.isFinite(value)) {
+    reportIssue({ path, message: `expected a finite number, got ${value}` });
+  }
+  if (value && typeof value === "object" && !Array.isArray(value)) {
+    for (const [key, child] of Object.entries(value))
+      checkFinite(child, `${path}.${key}`);
+  }
+}
+function checkRange(value, min, max, path) {
+  if (typeof value !== "number" || !Number.isFinite(value) || value >= min && value <= max)
+    return;
+  const range = max === Infinity ? `${min} or more` : `from ${min} to ${max}`;
+  reportIssue({ path, message: `expected a number ${range}, got ${value}` });
+}
 function checkColor(value, path) {
   if (typeof value !== "string")
     return true;
@@ -2945,20 +2942,60 @@ function checkColors(value, keys, path) {
   }
 }
 var COLOR_KEYS = Object.fromEntries(colorOptionsKeys.map((key) => [key, true]));
-function resolveColors(theme, overrides, path = "colors") {
+function resolveColors(theme, overrides, path = "colors", base = getPaletteColors(theme)) {
   checkKeys(overrides, COLOR_KEYS, path);
-  const base = getPaletteColors(theme);
   if (!overrides)
     return { ...base };
   const result = { ...base };
   for (const key of colorOptionsKeys) {
     const val = overrides[key];
-    if (val == null)
+    if (val == null) {
+      const followed = FOLLOWS[key];
+      if (followed && Color.parse(result[followed]).asHex() !== base[followed])
+        result[key] = followedColor(key, result, theme);
       continue;
+    }
     if (checkColor(val, `${path}.${key}`))
       result[key] = val;
   }
   return result;
+}
+var FEATURES = {
+  landcover: ["kind"],
+  contours: ["ele", "level"],
+  bathymetry: ["min_depth"],
+  hillshade: ["shade"],
+  mountain_peaks: ["kind"]
+};
+function vectorLayersOf(tileJSON) {
+  const layers = tileJSON.vector_layers;
+  return Array.isArray(layers) ? layers : [];
+}
+function layerMaxzoomOf(tileJSON, name) {
+  return vectorLayersOf(tileJSON).find(({ id: id2 }) => id2 === name)?.maxzoom;
+}
+function providesFeature(tileJSON, name) {
+  const layers = vectorLayersOf(tileJSON);
+  const fields = layers.find(({ id: id2 }) => id2 === name)?.fields;
+  if (!fields || typeof fields !== "object" || !FEATURES[name].every((field) => field in fields))
+    return false;
+  const schema = tileJSON.tile_schema ?? "other";
+  if (schema !== "other")
+    return new RegExp(`^(shortbread|versatiles/${name}(@1(\\.|$)|$))`).test(schema);
+  return layers.some(({ id: id2 }) => id2 === "land") || layers.every(({ id: id2 }) => Object.keys(FEATURES).includes(id2));
+}
+function resolveContours(contours, path = "contours") {
+  checkKeys(contours, { color: true, opacity: true, labels: true }, path);
+  if (!contours)
+    return false;
+  const { color: color2, opacity, labels } = typeof contours === "object" ? contours : {};
+  checkFinite({ opacity }, path);
+  checkRange(opacity, 0, 1, `${path}.opacity`);
+  checkColors({ color: color2 }, ["color"], path);
+  if (labels !== void 0 && typeof labels !== "boolean") {
+    reportIssue({ path: `${path}.labels`, message: `expected a boolean, got ${describeValue(labels)}` });
+  }
+  return { ...color2 != null && { color: color2 }, opacity: opacity ?? 1, labels: labels ?? true };
 }
 function resolveHillshade(hillshade, path = "hillshade") {
   checkKeys(hillshade, { exaggeration: true, shadowColor: true, highlightColor: true, accentColor: true }, path);
@@ -2986,19 +3023,22 @@ function resolveTerrain(terrain, path = "terrain") {
   return { exaggeration: (typeof terrain === "object" ? terrain.exaggeration : void 0) ?? 1 };
 }
 function resolveOsmFeatures(features, path = "features") {
-  checkKeys(features, { terrain: true, hillshade: true, landcover: true, buildings: true }, path);
+  checkKeys(features, { terrain: true, hillshade: true, contours: true, bathymetry: true, landcover: true, buildings: true }, path);
   return {
     terrain: resolveTerrain(features?.terrain, `${path}.terrain`),
     hillshade: resolveHillshade(features?.hillshade, `${path}.hillshade`),
+    contours: resolveContours(features?.contours, `${path}.contours`),
+    bathymetry: features?.bathymetry ?? false,
     landcover: features?.landcover ?? false,
     buildings: features?.buildings ?? "flat"
   };
 }
 function resolveSatelliteFeatures(features, path = "features") {
-  checkKeys(features, { terrain: true, hillshade: true }, path);
+  checkKeys(features, { terrain: true, hillshade: true, contours: true }, path);
   return {
     terrain: resolveTerrain(features?.terrain, `${path}.terrain`),
-    hillshade: resolveHillshade(features?.hillshade, `${path}.hillshade`)
+    hillshade: resolveHillshade(features?.hillshade, `${path}.hillshade`),
+    contours: resolveContours(features?.contours, `${path}.contours`)
   };
 }
 function resolveIcon(icon, path = "icon") {
@@ -3023,6 +3063,7 @@ var LINE_STYLE_DEFAULTS = Object.freeze({
 function lineDefaults(preset) {
   return Object.fromEntries(Object.entries(LINE_STYLE_DEFAULTS).map(([group, dashed]) => [group, { dashed, width: 1, ...preset?.[group] }]));
 }
+var POI_MIN_ZOOM = 16;
 var scalarOf = (v10) => typeof v10 === "boolean" || typeof v10 === "number" ? v10 : void 0;
 var normalize = (v10) => {
   if (typeof v10 === "number") {
@@ -3068,6 +3109,18 @@ function lineLeaf(opt, inherited, path, byDefault) {
     });
   }
   return { opacity: leaf(style.opacity, inherited, true, `${path}.opacity`), dashed, width };
+}
+function poiLeaf(opt, inherited, path) {
+  if (opt === null || typeof opt !== "object" || Array.isArray(opt))
+    return leaf(opt, inherited, true, path);
+  const { opacity: visible, minZoom } = opt;
+  checkKeys(opt, { opacity: true, minZoom: true }, path);
+  if (minZoom != null && typeof minZoom !== "number") {
+    reportIssue({ path: `${path}.minZoom`, message: `expected a number, got ${describeValue(minZoom)}` });
+  }
+  checkRange(minZoom, 0, 22, `${path}.minZoom`);
+  const opacity = leaf(visible, inherited, true, `${path}.opacity`);
+  return typeof minZoom !== "number" || minZoom === POI_MIN_ZOOM ? opacity : { opacity, minZoom };
 }
 function resolveFlat(opt, known, path, parentInherited) {
   checkKeys(opt, known, path);
@@ -3163,7 +3216,7 @@ function resolveLayerGroups(opts, path = "layers", preset) {
     buildings: leaf(o10.buildings, void 0, true, `${path}.buildings`),
     sites: leaf(o10.sites, void 0, true, `${path}.sites`),
     airport: leaf(o10.airport, void 0, true, `${path}.airport`),
-    pois: leaf(o10.pois, icons, true, `${path}.pois`),
+    pois: poiLeaf(o10.pois, icons, `${path}.pois`),
     boundaries: {
       country: boundary("country"),
       state: boundary("state"),
@@ -3475,19 +3528,11 @@ function resolveTheme(theme, defaultPalette = "colorful", path = "theme") {
   }
   return checkPalette(String(theme), path, defaultPalette);
 }
-function vectorLayersOf(tileJSON) {
-  const layers = tileJSON.vector_layers;
-  return Array.isArray(layers) ? layers : [];
+function resolveFeatureSource(base, value, osm3, name, fallback) {
+  const merged = value === void 0 && typeof osm3 === "object" && providesFeature(osm3, name);
+  return merged ? osm3 : resolveTileSource(base, value, fallback);
 }
-function landcoverLayerOf(tileJSON) {
-  return vectorLayersOf(tileJSON).find(({ id: id2, fields }) => id2 === "landcover" && fields !== null && typeof fields === "object" && "kind" in fields);
-}
-function isLandcoverTileset(tileJSON) {
-  return landcoverLayerOf(tileJSON) !== void 0 && vectorLayersOf(tileJSON).length === 1;
-}
-function isMergedLandcover(tileJSON) {
-  return landcoverLayerOf(tileJSON) !== void 0 && vectorLayersOf(tileJSON).some(({ id: id2 }) => id2 === "land");
-}
+var resolveContoursSource = (base, value, osm3) => resolveFeatureSource(base, value, osm3, "contours", "/tiles/contour-vector/tiles.json");
 var VERSATILES_HOST = "https://tiles.versatiles.org";
 function resolveDefaultBase() {
   const origin2 = globalThis?.document?.location?.origin;
@@ -3512,24 +3557,36 @@ function resolveTileSource(base, value, fallback) {
   return hasCustomScheme(url) ? url : resolveUrl(base, url);
 }
 function resolveOsmUrls(urls, path = "urls") {
-  checkKeys(urls, { base: true, osm: true, landcover: true, elevation: true, glyphsPattern: true, sprite: true }, path);
+  checkKeys(urls, {
+    base: true,
+    osm: true,
+    landcover: true,
+    contours: true,
+    bathymetry: true,
+    elevation: true,
+    glyphsPattern: true,
+    sprite: true
+  }, path);
   const base = urls?.base ?? DEFAULT_BASE;
   const osm3 = resolveTileSource(base, urls?.osm, "/tiles/osm-vector/tiles.json");
-  const merged = urls?.landcover === void 0 && typeof osm3 === "object" && isMergedLandcover(osm3);
   return {
     osm: osm3,
-    landcover: merged ? osm3 : resolveTileSource(base, urls?.landcover, "/tiles/landcover-vector/tiles.json"),
+    landcover: resolveFeatureSource(base, urls?.landcover, osm3, "landcover", "/tiles/landcover-vector/tiles.json"),
+    contours: resolveContoursSource(base, urls?.contours, osm3),
+    bathymetry: resolveFeatureSource(base, urls?.bathymetry, osm3, "bathymetry", "/tiles/bathymetry-vector/tiles.json"),
     elevation: resolveTileSource(base, urls?.elevation, "/tiles/elevation-raster/tiles.json"),
     glyphsPattern: resolveUrl(base, urls?.glyphsPattern ?? "/assets/glyphs/{fontstack}/{range}.pbf"),
     sprite: resolveSprite(base, urls?.sprite ?? [{ id: "base", url: "/assets/sprites/base" }])
   };
 }
 function resolveSatelliteUrls(urls, path = "urls") {
-  checkKeys(urls, { base: true, satellite: true, osm: true, elevation: true, glyphsPattern: true, sprite: true }, path);
+  checkKeys(urls, { base: true, satellite: true, osm: true, contours: true, elevation: true, glyphsPattern: true, sprite: true }, path);
   const base = urls?.base ?? DEFAULT_BASE;
+  const osm3 = resolveTileSource(base, urls?.osm, "/tiles/osm-vector/tiles.json");
   return {
     satellite: resolveTileSource(base, urls?.satellite, "/tiles/satellite-raster/tiles.json"),
-    osm: resolveTileSource(base, urls?.osm, "/tiles/osm-vector/tiles.json"),
+    osm: osm3,
+    contours: resolveContoursSource(base, urls?.contours, osm3),
     elevation: resolveTileSource(base, urls?.elevation, "/tiles/elevation-raster/tiles.json"),
     glyphsPattern: resolveUrl(base, urls?.glyphsPattern ?? "/assets/glyphs/{fontstack}/{range}.pbf"),
     sprite: resolveSprite(base, urls?.sprite ?? [{ id: "base", url: "/assets/sprites/base" }])
@@ -3573,10 +3630,9 @@ function resolveOsmOverlay(content, defaultPalette, path = "osmOverlay", labelDe
     layers: resolveLayerGroups(content.layers, `${path}.layers`, getLinePreset(theme)),
     text: resolveText(content.text, `${path}.text`, labelDefaults),
     icon: resolveIcon(content.icon, `${path}.icon`),
-    // The derived colours go *under* the caller's, so an explicit `colors.label` still wins — and an
-    // explicit `undefined` still falls through to the theme's own value, as it did when these were
-    // constants merged in by `satellite()`.
-    colors: resolveColors(theme, { ...overlayLabelColors(theme), ...content.colors }, `${path}.colors`),
+    // The derived colours are the defaults here, so an explicit `colors.label` still wins, and an explicit
+    // `colors.labelPoi` takes the POI categories along.
+    colors: resolveColors(theme, content.colors, `${path}.colors`, overlayColors(theme)),
     recolor: resolveRecolor(content.recolor, `${path}.recolor`)
   };
 }
@@ -3590,16 +3646,20 @@ function atLightness(color2, lightness, clamp2) {
   const target = clamp2 === "floor" ? Math.max(l10, lightness) : Math.min(l10, lightness);
   return Color.from("oklch", [target, c10, Number.isFinite(h10) ? h10 : 0], 1).to("srgb").toGamut().asHex();
 }
-function overlayLabelColors(theme) {
+function overlayColors(theme) {
   const palette = getPaletteColors(theme);
   const label = (color2) => atLightness(color2, LABEL_LIGHTNESS, "floor");
+  for (const key of colorOptionsKeys)
+    if (key.startsWith("labelPoi"))
+      palette[key] = label(palette[key]);
   return {
+    ...palette,
     label: label(palette.label),
     labelHalo: atLightness(palette.labelHalo, HALO_LIGHTNESS, "ceiling"),
-    labelPoi: label(palette.labelPoi),
     labelSymbol: label(palette.labelSymbol),
     labelHousenumber: label(palette.labelHousenumber),
-    labelWater: atLightness(palette.water, WATER_LIGHTNESS, "floor")
+    labelWater: atLightness(palette.water, WATER_LIGHTNESS, "floor"),
+    contour: label(palette.contour)
   };
 }
 var OVERLAY_LABEL_STYLES = mapTopics((topic) => {
@@ -3654,7 +3714,7 @@ function sameValue(a10, b10) {
   return JSON.stringify(a10) === JSON.stringify(b10);
 }
 var ENABLED = /* @__PURE__ */ (() => ({
-  features: { terrain: resolveTerrain(true), hillshade: resolveHillshade(true) }
+  features: { terrain: resolveTerrain(true), hillshade: resolveHillshade(true), contours: resolveContours(true) }
 }))();
 function withoutDefaults(value, defaults, enabled) {
   if (value === void 0)
@@ -3685,6 +3745,11 @@ function minimizeThemed(options, defaultsFor, defaultPalette, parts = {}) {
   const theme = resolveTheme(raw, defaultPalette);
   const defaults = defaultsFor(theme);
   const input = rest;
+  if (defaults.colors && input.colors) {
+    for (const [key, followed] of Object.entries(FOLLOWS)) {
+      defaults.colors[key] = resolveColors(theme, { [followed]: input.colors[followed] }, "colors", defaults.colors)[key];
+    }
+  }
   const text = defaults.text && minimizeText(input.text, defaults.text);
   const recolor = input.recolor;
   const tint = minimizeMix(recolor, "tint");
@@ -3794,6 +3859,7 @@ function minimizeLayers(layers, theme, drawn) {
   return styled.length === 0 ? minimal : withLineStyles(minimal, groups, styled, drawn);
 }
 var isLineStyle = (node) => typeof node === "object" && node !== null && "dashed" in node && "opacity" in node;
+var isPoiStyle = (node) => typeof node === "object" && node !== null && "minZoom" in node;
 var sameDash = (a10, b10) => Array.isArray(a10) && Array.isArray(b10) ? a10.length === b10.length && a10.every((v10, i11) => v10 === b10[i11]) : a10 === b10;
 function splitLineStyles(node, defaults, drawn, path = []) {
   const groups = {};
@@ -3814,6 +3880,10 @@ function splitLineStyles(node, defaults, drawn, path = []) {
         diff.width = child.width;
       if (Object.keys(diff).length > 0)
         styled.push({ path: here, diff });
+    } else if (isPoiStyle(child)) {
+      groups[key] = child.opacity;
+      if (child.opacity !== false)
+        styled.push({ path: here, diff: { minZoom: child.minZoom } });
     } else if (typeof child === "object") {
       const below = splitLineStyles(child, defaults, Array.isArray(drawnHere) ? void 0 : drawnHere, here);
       groups[key] = below.groups;
@@ -3831,6 +3901,10 @@ function withLineStyles(minimal, groups, styled, drawn) {
       continue;
     const below = Array.isArray(drawnHere) ? void 0 : drawnHere;
     const own = styled.filter((line2) => line2.path[0] === key);
+    if (own.length > 0 && typeof group !== "object") {
+      out[key] = group === true ? own[0].diff : { opacity: group, ...own[0].diff };
+      continue;
+    }
     if (own.length === 0 || typeof group !== "object") {
       const kept = typeof minimal === "object" ? minimal[key] : minimal === true ? void 0 : minimal;
       if (kept !== void 0)
@@ -3985,13 +4059,18 @@ function inlinedFields(tj) {
     ...tj.tiles && { tiles: tj.tiles },
     ...tj.minzoom !== void 0 && { minzoom: tj.minzoom },
     ...tj.maxzoom !== void 0 && { maxzoom: tj.maxzoom },
-    ...tj.bounds && { bounds: tj.bounds },
+    ...boundsField(tj),
+    // MapLibre assumes `xyz`, and would ask a `tms` tileset for vertically flipped rows.
+    ...tj.scheme && { scheme: tj.scheme },
     ...tj.attribution && { attribution: normalizeAttribution(tj.attribution) },
     // Only declare tileSize when the document states one (see the tile_size fix).
     ...tj.tile_size !== void 0 && { tileSize: tj.tile_size },
     ...encodingField(tj),
     ..."vector_layers" in tj && Array.isArray(tj.vector_layers) && tj.vector_layers.length > 0 && { vector_layers: tj.vector_layers }
   };
+}
+function boundsField(tj) {
+  return tj.bounds && tj.bounds[0] <= tj.bounds[2] ? { bounds: tj.bounds } : {};
 }
 function vectorEncoding(tj) {
   if (tj.encoding === "mvt" || tj.encoding === "mlt")
@@ -4028,8 +4107,8 @@ function scaleOpacity$1(value, factor) {
   if (Array.isArray(value) && value[0] === "interpolate") {
     const scaled2 = value.slice();
     for (let i11 = 4; i11 < scaled2.length; i11 += 2) {
-      if (typeof scaled2[i11] === "number")
-        scaled2[i11] = scaled2[i11] * factor;
+      const output = scaled2[i11];
+      scaled2[i11] = typeof output === "number" ? output * factor : ["*", output, factor];
     }
     return scaled2;
   }
@@ -4160,61 +4239,61 @@ function deepFreeze$1(value, seen = /* @__PURE__ */ new WeakSet()) {
 }
 var PROPERTY_DEFS = [
   // layer
-  { parent: "layer", types: "background,fill,fill-extrusion,line,symbol", key: "minzoom", valueType: "plain" },
-  { parent: "layer", types: "background,fill,fill-extrusion,line,symbol", key: "maxzoom", valueType: "plain" },
+  { parent: "layer", types: "background,fill,fill-extrusion,line,symbol", key: "minzoom" },
+  { parent: "layer", types: "background,fill,fill-extrusion,line,symbol", key: "maxzoom" },
   // layout — line
-  { parent: "layout", types: "line", key: "line-cap", valueType: "plain" },
-  { parent: "layout", types: "line", key: "line-join", valueType: "plain" },
+  { parent: "layout", types: "line", key: "line-cap" },
+  { parent: "layout", types: "line", key: "line-join" },
   // layout — symbol
-  { parent: "layout", types: "symbol", key: "icon-anchor", valueType: "plain" },
-  { parent: "layout", types: "symbol", key: "icon-image", short: "image", valueType: "plain" },
-  { parent: "layout", types: "symbol", key: "icon-keep-upright", valueType: "plain" },
-  { parent: "layout", types: "symbol", key: "icon-optional", valueType: "plain" },
-  { parent: "layout", types: "symbol", key: "icon-size", valueType: "plain" },
-  { parent: "layout", types: "symbol", key: "symbol-placement", valueType: "plain" },
-  { parent: "layout", types: "symbol", key: "text-anchor", valueType: "plain" },
-  { parent: "layout", types: "symbol", key: "text-field", short: "text", valueType: "plain" },
-  { parent: "layout", types: "symbol", key: "text-offset", valueType: "plain" },
-  { parent: "layout", types: "symbol", key: "text-optional", valueType: "plain" },
-  { parent: "layout", types: "symbol", key: "text-padding", valueType: "plain" },
-  { parent: "layout", types: "symbol", key: "text-size", short: "size", valueType: "plain" },
+  { parent: "layout", types: "symbol", key: "icon-anchor" },
+  { parent: "layout", types: "symbol", key: "icon-image", short: "image" },
+  { parent: "layout", types: "symbol", key: "icon-keep-upright" },
+  { parent: "layout", types: "symbol", key: "icon-optional" },
+  { parent: "layout", types: "symbol", key: "icon-size" },
+  { parent: "layout", types: "symbol", key: "symbol-placement" },
+  { parent: "layout", types: "symbol", key: "text-anchor" },
+  { parent: "layout", types: "symbol", key: "text-field", short: "text" },
+  { parent: "layout", types: "symbol", key: "text-offset" },
+  { parent: "layout", types: "symbol", key: "text-optional" },
+  { parent: "layout", types: "symbol", key: "text-padding" },
+  { parent: "layout", types: "symbol", key: "text-size", short: "size" },
   // paint — background
-  { parent: "paint", types: "background", key: "background-color", short: "color", valueType: "color" },
-  { parent: "paint", types: "background", key: "background-opacity", short: "opacity", valueType: "plain" },
-  { parent: "paint", types: "background", key: "background-pattern", short: "image", valueType: "plain" },
+  { parent: "paint", types: "background", key: "background-color", short: "color" },
+  { parent: "paint", types: "background", key: "background-opacity", short: "opacity" },
+  { parent: "paint", types: "background", key: "background-pattern", short: "image" },
   // paint — fill
-  { parent: "paint", types: "fill", key: "fill-antialias", valueType: "plain" },
-  { parent: "paint", types: "fill", key: "fill-color", short: "color", valueType: "color" },
-  { parent: "paint", types: "fill", key: "fill-opacity", short: "opacity", valueType: "plain" },
-  { parent: "paint", types: "fill", key: "fill-outline-color", valueType: "color" },
-  { parent: "paint", types: "fill", key: "fill-pattern", short: "image", valueType: "plain" },
-  { parent: "paint", types: "fill", key: "fill-translate", valueType: "plain" },
+  { parent: "paint", types: "fill", key: "fill-antialias" },
+  { parent: "paint", types: "fill", key: "fill-color", short: "color" },
+  { parent: "paint", types: "fill", key: "fill-opacity", short: "opacity" },
+  { parent: "paint", types: "fill", key: "fill-outline-color" },
+  { parent: "paint", types: "fill", key: "fill-pattern", short: "image" },
+  { parent: "paint", types: "fill", key: "fill-translate" },
   // paint — fill-extrusion
-  { parent: "paint", types: "fill-extrusion", key: "fill-extrusion-base", valueType: "plain" },
-  { parent: "paint", types: "fill-extrusion", key: "fill-extrusion-color", short: "color", valueType: "color" },
-  { parent: "paint", types: "fill-extrusion", key: "fill-extrusion-height", valueType: "plain" },
-  { parent: "paint", types: "fill-extrusion", key: "fill-extrusion-opacity", short: "opacity", valueType: "plain" },
+  { parent: "paint", types: "fill-extrusion", key: "fill-extrusion-base" },
+  { parent: "paint", types: "fill-extrusion", key: "fill-extrusion-color", short: "color" },
+  { parent: "paint", types: "fill-extrusion", key: "fill-extrusion-height" },
+  { parent: "paint", types: "fill-extrusion", key: "fill-extrusion-opacity", short: "opacity" },
   // paint — line
-  { parent: "paint", types: "line", key: "line-blur", valueType: "plain" },
-  { parent: "paint", types: "line", key: "line-color", short: "color", valueType: "color" },
-  { parent: "paint", types: "line", key: "line-dasharray", valueType: "plain" },
-  { parent: "paint", types: "line", key: "line-gap-width", valueType: "plain" },
-  { parent: "paint", types: "line", key: "line-opacity", short: "opacity", valueType: "plain" },
-  { parent: "paint", types: "line", key: "line-pattern", short: "image", valueType: "plain" },
-  { parent: "paint", types: "line", key: "line-width", short: "size", valueType: "plain" },
+  { parent: "paint", types: "line", key: "line-blur" },
+  { parent: "paint", types: "line", key: "line-color", short: "color" },
+  { parent: "paint", types: "line", key: "line-dasharray" },
+  { parent: "paint", types: "line", key: "line-gap-width" },
+  { parent: "paint", types: "line", key: "line-opacity", short: "opacity" },
+  { parent: "paint", types: "line", key: "line-pattern", short: "image" },
+  { parent: "paint", types: "line", key: "line-width", short: "size" },
   // paint — symbol
-  { parent: "paint", types: "symbol", key: "icon-color", short: "color", valueType: "color" },
-  { parent: "paint", types: "symbol", key: "icon-opacity", short: "opacity", valueType: "plain" },
-  { parent: "paint", types: "symbol", key: "text-color", short: "color", valueType: "color" },
-  { parent: "paint", types: "symbol", key: "text-halo-color", valueType: "color" },
-  { parent: "paint", types: "symbol", key: "text-opacity", short: "opacity", valueType: "plain" }
+  { parent: "paint", types: "symbol", key: "icon-color", short: "color" },
+  { parent: "paint", types: "symbol", key: "icon-opacity", short: "opacity" },
+  { parent: "paint", types: "symbol", key: "text-color", short: "color" },
+  { parent: "paint", types: "symbol", key: "text-halo-color" },
+  { parent: "paint", types: "symbol", key: "text-opacity", short: "opacity" }
 ];
 var PROPERTY_LOOKUP = /* @__PURE__ */ new Map();
 for (const def of PROPERTY_DEFS) {
   for (const type of def.types.split(",")) {
     for (const name of def.short ? [def.key, def.short] : [def.key]) {
       const lookupKey = type + "/" + name;
-      const target = { key: def.key, parent: def.parent, valueType: def.valueType };
+      const target = { key: def.key, parent: def.parent };
       const list = PROPERTY_LOOKUP.get(lookupKey);
       if (list)
         list.push(target);
@@ -4224,6 +4303,8 @@ for (const def of PROPERTY_DEFS) {
   }
 }
 function processColor(value) {
+  if (Array.isArray(value))
+    return value;
   if (typeof value === "string")
     value = Color.parse(value);
   if (value instanceof Color)
@@ -4276,17 +4357,9 @@ function applyProps(layer, props) {
     const defs = PROPERTY_LOOKUP.get(layer.type + "/" + ruleKey);
     if (!defs)
       continue;
-    for (const def of defs) {
-      let value;
-      switch (def.valueType) {
-        case "color":
-          value = processExpression(raw, processColor);
-          break;
-        default:
-          value = processExpression(raw, def.key.endsWith("-opacity") ? roundOpacity : void 0);
-          break;
-      }
-      assign(layer, def.parent, def.key, value);
+    for (const { key, parent } of defs) {
+      const convert2 = key.endsWith("-color") ? processColor : key.endsWith("-opacity") ? roundOpacity : void 0;
+      assign(layer, parent, key, processExpression(raw, convert2));
     }
   }
 }
@@ -4552,7 +4625,7 @@ function buildGroupMaps(builds2) {
   return { layers: deepFreeze(layers), text: deepFreeze(text) };
 }
 var deepFreeze = (map) => deepFreeze$1(map);
-var SOURCE_NAME$2 = "versatiles-shortbread";
+var SOURCE_NAME$4 = "versatiles-shortbread";
 function buildNameField(language, languageStrict) {
   if (!language || language === "local")
     return ["get", "name"];
@@ -4561,7 +4634,7 @@ function buildNameField(language, languageStrict) {
   return ["coalesce", ["get", "name_" + language], ["get", "name"]];
 }
 function buildContext(resolved) {
-  return buildLayerContext(resolved, { source: SOURCE_NAME$2, nameField: buildNameField });
+  return buildLayerContext(resolved, { source: SOURCE_NAME$4, nameField: buildNameField });
 }
 function* background(ctx) {
   yield background$1("background", { color: ctx.c.background });
@@ -4778,7 +4851,7 @@ function* water(ctx) {
     group: "water.piers"
   });
 }
-var APPEAR = 14;
+var APPEAR$1 = 14;
 var SITES = [
   {
     kinds: ["danger_area"],
@@ -4812,7 +4885,7 @@ function* sites(ctx) {
       sourceLayer: "sites",
       filter: kinds.length === 1 ? ["==", ["get", "kind"], kinds[0]] : ["in", ["get", "kind"], ["literal", kinds]],
       ...style(ctx.c),
-      appear: APPEAR,
+      appear: APPEAR$1,
       group: "sites"
     });
   }
@@ -4896,7 +4969,8 @@ function filters(vocab) {
       ["==", ["get", "disputed"], yes],
       ...notMaritime
     ],
-    STATE: ["all", ["==", ["get", level], 4], ["!=", ["get", "disputed"], yes], ...notMaritime],
+    // Disputed or not: there is no state counterpart to the DISPUTED line, so excluding them left gaps.
+    STATE: ["all", ["==", ["get", level], 4], ...notMaritime],
     MARITIME: [
       "all",
       ["==", ["get", level], 2],
@@ -5076,10 +5150,14 @@ function classWidth(base, isOutline, vocab) {
 function classColors(c10, fg2, base, vocab) {
   if (base === "motorway")
     return { main: c10.roadMotorway, casing: c10.roadMotorwayBg };
+  if (base === "trunk")
+    return { main: c10.roadTrunk, casing: c10.roadTrunkBg };
   if (base === "secondary")
     return { main: c10.roadSecondary, casing: c10.roadSecondaryBg };
   if (YELLOW.has(base))
-    return { main: c10.roadTrunk, casing: c10.roadTrunkBg };
+    return { main: c10.roadPrimary, casing: c10.roadPrimaryBg };
+  if (base === "tertiary")
+    return { main: c10.roadTertiary, casing: c10.roadTertiaryBg };
   if (base === "pedestrian")
     return { main: c10.transitFoot, casing: c10.roadStreetBg };
   if (isServiceLike(base, vocab))
@@ -5096,7 +5174,7 @@ function streetLineStyle(ctx, prefix, t11, isOutline, vocab) {
   if (isOutline) {
     r10.color = casing;
     if (prefix === "bridge-" && !isYellow && !isServiceLike(base, vocab))
-      r10.color = c10.roadStreet.blend(0.15, fg2);
+      r10.color = (base === "tertiary" ? main : c10.roadStreet).blend(0.15, fg2);
   } else {
     r10.color = main;
     if (prefix === "bridge-" && base === "pedestrian")
@@ -5125,18 +5203,16 @@ function bicycleStyle(ctx, base, vocab) {
     opacity: fadeIn(streetAppear(base, false, vocab))
   };
 }
-var WAY_CONTRAST = 0.15;
 var WAY_DASHES = { footway: [1.5, 0.75], paths: [1.5, 0.75], steps: [0.5, 0.25] };
 function wayStyle(ctx, t11, isOutline) {
   if (isOutline)
     return null;
-  const { c: c10, fg: fg2 } = ctx;
-  const fill2 = t11 === "cycleway" ? c10.transitCycle : c10.transitFoot;
+  const { c: c10 } = ctx;
   const group = t11 === "footway" || t11 === "steps" ? t11 : "paths";
   const { dashed } = ctx.layers.roads[group];
   const line2 = dashed === false ? { lineCap } : { lineCap: "butt", lineDasharray: [...dashed === true ? WAY_DASHES[group] : dashed] };
   return {
-    color: fill2.blend(WAY_CONTRAST, fg2),
+    color: t11 === "cycleway" ? c10.pathCycle : c10.pathFoot,
     lineJoin,
     ...line2,
     size: { 13: 0, 14: 1, 15: 1, 18: 4, 20: 6 }
@@ -5548,6 +5624,23 @@ function* transitStops$1(ctx, stops) {
     });
   }
 }
+function poiPaint(ctx, property, categories, rest = "") {
+  const byCategory = (read2) => {
+    const of2 = (category) => read2(ctx.c[`labelPoi${category}`]);
+    const other = of2(rest);
+    const cases = Object.entries(categories).flatMap(([category, values]) => of2(category) === other ? [] : [values.replace(/:\S+/g, "").split(" "), of2(category)]);
+    return cases.length ? ["match", ["get", property], ...cases, other] : other;
+  };
+  const opacity = byCategory(({ alpha }) => Math.round(alpha * 1e3) / 1e3);
+  const { pois: pois2 } = ctx.layers;
+  const from = typeof pois2 === "object" ? pois2.minZoom : POI_MIN_ZOOM;
+  const nameFrom = Math.max(18, from + 2);
+  return {
+    color: byCategory((color2) => color2.opaque().asString()),
+    iconOpacity: { [from]: 0, [from + 1]: opacity },
+    textOpacity: { [nameFrom]: 0, [nameFrom + 0.5]: opacity }
+  };
+}
 var VOCAB$2 = { sourceLayer: "buildings", height: "height", minHeight: "min_height", part: "part" };
 function* buildings(ctx) {
   yield* buildings$1(ctx, VOCAB$2);
@@ -5714,7 +5807,19 @@ function buildStructures() {
             ["get", "kind"],
             [
               "literal",
-              ["cable_car", "gondola", "goods", "chair_lift", "drag_lift", "t-bar", "j-bar", "platter", "rope-tow"]
+              [
+                "cable_car",
+                "gondola",
+                "mixed_lift",
+                // proposed for Shortbread 1.2; matches nothing in older tiles
+                "goods",
+                "chair_lift",
+                "drag_lift",
+                "t-bar",
+                "j-bar",
+                "platter",
+                "rope-tow"
+              ]
             ]
           ]
         });
@@ -5764,320 +5869,96 @@ var VOCAB$1 = {
 function* roads(ctx) {
   yield* emitRoads(ctx, buildStructures(), VOCAB$1);
 }
-var IMAGES = {
-  amenity: [
-    "match",
-    ["get", "amenity"],
-    "arts_centre",
-    "base:icon-art_gallery",
-    "clinic",
-    "base:icon-doctor",
-    "courthouse",
-    "base:icon-justice",
-    "food_court",
-    "base:icon-restaurant",
-    "public_building",
-    "base:icon-town_hall",
-    "university",
-    "base:icon-college",
-    "atm",
-    "base:icon-atm",
-    "bank",
-    "base:icon-bank",
-    "bar",
-    "base:icon-bar",
-    "bench",
-    "base:icon-bench",
-    "bicycle_rental",
-    "base:icon-bicycle_share",
-    "biergarten",
-    "base:icon-beer_mug",
-    "cafe",
-    "base:icon-cafe",
-    "car_rental",
-    "base:icon-car_rental",
-    "car_sharing",
-    "base:icon-car_rental",
-    "car_wash",
-    "base:icon-car_wash",
-    "cinema",
-    "base:icon-cinema",
-    "college",
-    "base:icon-college",
-    "community_centre",
-    "base:icon-community",
-    "dentist",
-    "base:icon-dentist",
-    "doctors",
-    "base:icon-doctor",
-    "drinking_water",
-    "base:icon-drinking_water",
-    "embassy",
-    "base:icon-embassy",
-    "fast_food",
-    "base:icon-fast_food",
-    "fire_station",
-    "base:icon-fire_station",
-    "fountain",
-    "base:icon-fountain",
-    "fuel",
-    "base:icon-fuel_pump",
-    "grave_yard",
-    "base:icon-cemetery",
-    "hospital",
-    "base:icon-hospital",
-    "hunting_stand",
-    "base:icon-hunting_stand",
-    "library",
-    "base:icon-library",
-    "marketplace",
-    "base:icon-marketplace",
-    "nightclub",
-    "base:icon-nightclub",
-    "nursing_home",
-    "base:icon-nursing_home",
-    "pharmacy",
-    "base:icon-pill",
-    "place_of_worship",
-    [
-      "match",
-      ["get", "religion"],
-      "christian",
-      "base:icon-latin_cross",
-      "muslim",
-      "base:icon-star_and_crescent",
-      "jewish",
-      "base:icon-star_of_david",
-      "buddhist",
-      "base:icon-dharma_wheel",
-      "hindu",
-      "base:icon-om",
-      "sikh",
-      "base:icon-khanda",
-      "taoist",
-      "base:icon-yin_yang",
-      "base:icon-person_kneeling_and_praying"
-      // fallback: religion missing or unrecognized
-    ],
-    "police",
-    "base:icon-police_officer",
-    "post_box",
-    "base:icon-postbox",
-    "post_office",
-    "base:icon-post",
-    "prison",
-    "base:icon-prison",
-    "pub",
-    "base:icon-pint_glass",
-    "recycling",
-    "base:icon-recycling",
-    "restaurant",
-    "base:icon-restaurant",
-    "school",
-    "base:icon-school",
-    "shelter",
-    "base:icon-shelter",
-    "telephone",
-    "base:icon-telephone",
-    "theatre",
-    "base:icon-theater",
-    "toilets",
-    "base:icon-restrooms",
-    "townhall",
-    "base:icon-town_hall",
-    "vending_machine",
-    "base:icon-vending_machine",
-    "veterinary",
-    "base:icon-veterinary",
-    "waste_basket",
-    "base:icon-waste_basket",
-    "base:transport-information"
-    // generic "point of interest" fallback
-  ],
-  leisure: [
-    "match",
-    ["get", "leisure"],
-    "dog_park",
-    "base:icon-dog",
-    "golf_course",
-    "base:icon-golf",
-    "ice_rink",
-    "base:icon-ice_rink",
-    "pitch",
-    "base:icon-pitch",
-    "playground",
-    "base:icon-seesaw",
-    "stadium",
-    "base:icon-stadium",
-    "swimming_pool",
-    "base:icon-swimming",
-    "water_park",
-    "base:icon-water_park",
-    "base:icon-sports"
-  ],
-  tourism: [
-    "match",
-    ["get", "tourism"],
-    "artwork",
-    "base:icon-artwork",
-    "alpine_hut",
-    "base:icon-chalet",
-    "bed_and_breakfast",
-    "base:icon-lodging",
-    "camp_site",
-    "base:icon-campsite",
-    "caravan_site",
-    "base:icon-caravan",
-    "guest_house",
-    "base:icon-lodging",
-    "hostel",
-    "base:icon-lodging",
-    "hotel",
-    "base:icon-lodging",
-    "motel",
-    "base:icon-lodging",
-    "theme_park",
-    "base:icon-amusement_park",
-    "chalet",
-    "base:icon-chalet",
-    "information",
-    "base:transport-information",
-    "picnic_site",
-    "base:icon-picnic_site",
-    "viewpoint",
-    "base:icon-viewpoint",
-    "zoo",
-    "base:icon-zoo",
-    "base:transport-information"
-    // generic "point of interest" fallback
-  ],
-  shop: [
-    "match",
-    ["get", "shop"],
-    "alcohol",
-    "base:icon-alcohol_shop",
-    "bakery",
-    "base:icon-bakery",
-    "beauty",
-    "base:icon-beauty",
-    "beverages",
-    "base:icon-beverages",
-    "books",
-    "base:icon-books",
-    "butcher",
-    "base:icon-butcher",
-    "chemist",
-    "base:icon-tube_and_toothbrush",
-    "clothes",
-    "base:icon-clothes",
-    "doityourself",
-    "base:icon-do_it_yourself",
-    "dry_cleaning",
-    "base:icon-dry_cleaning",
-    "florist",
-    "base:icon-florist",
-    "furniture",
-    "base:icon-furniture",
-    "garden_centre",
-    "base:icon-garden_center",
-    "general",
-    "base:icon-shop",
-    "gift",
-    "base:icon-gift",
-    "greengrocer",
-    "base:icon-greengrocer",
-    "hairdresser",
-    "base:icon-scissors_and_comb",
-    "hardware",
-    "base:icon-hardware",
-    "jewelry",
-    "base:icon-ring",
-    "kiosk",
-    "base:icon-newspaper",
-    "laundry",
-    "base:icon-laundry",
-    "newsagent",
-    "base:icon-newsagent",
-    "optician",
-    "base:icon-optician",
-    "outdoor",
-    "base:icon-outdoor",
-    "shoes",
-    "base:icon-shoes",
-    "sports",
-    "base:icon-sports",
-    "stationery",
-    "base:icon-stationery",
-    "toys",
-    "base:icon-rocking_horse",
-    "travel_agency",
-    "base:icon-travel_agent",
-    "video",
-    "base:icon-video",
-    "base:icon-shop"
-  ],
-  man_made: [
-    "match",
-    ["get", "man_made"],
-    "lighthouse",
-    "base:icon-lighthouse",
-    "wastewater_plant",
-    "base:icon-wastewater",
-    "water_well",
-    "base:icon-drinking_water",
-    "water_works",
-    "base:icon-waterworks",
-    "surveillance",
-    "base:icon-surveillance",
-    "tower",
-    "base:icon-observation_tower",
-    "watermill",
-    "base:icon-watermill",
-    "windmill",
-    "base:icon-windmill",
-    "base:transport-information"
-    // generic "point of interest" fallback
-  ],
-  historic: [
-    "match",
-    ["get", "historic"],
-    "castle",
-    "base:icon-castle",
-    "monument",
-    "base:icon-monument",
-    "wayside_shrine",
-    "base:icon-shrine",
-    "base:icon-historic"
-  ],
-  emergency: [
-    "match",
-    ["get", "emergency"],
-    "defibrillator",
-    "base:icon-defibrillator",
-    "fire_hydrant",
-    "base:icon-hydrant",
-    "phone",
-    "base:icon-emergency_phone",
-    ""
-  ],
-  highway: ["match", ["get", "highway"], "emergency_access_point", "base:icon-emergency_access", ""],
-  office: ["match", ["get", "office"], "diplomatic", "base:icon-embassy", ""]
+var iconMatch = (key, list, other = "base:transport-information") => [
+  "match",
+  ["get", key],
+  ...list.split(" ").flatMap((entry) => {
+    const [value, icon = value] = entry.split(":");
+    return [value, icon === "?" ? WORSHIP : `base:${icon.includes("-") ? "" : "icon-"}${icon}`];
+  }),
+  other
+];
+var WORSHIP = iconMatch(
+  "religion",
+  "christian:latin_cross muslim:star_and_crescent jewish:star_of_david buddhist:dharma_wheel hindu:om sikh:khanda taoist:yin_yang",
+  "base:icon-person_kneeling_and_praying"
+  // religion missing or unrecognized
+);
+var POIS = {
+  amenity: {
+    icons: {
+      "": "atm bank bench bicycle_rental:bicycle_share car_rental car_sharing:car_rental car_wash college community_centre:community courthouse:justice drinking_water embassy fire_station fountain fuel:fuel_pump grave_yard:cemetery hunting_stand place_of_worship:? police:police_officer post_box:postbox post_office:post prison public_building:town_hall recycling school shelter telephone toilets:restrooms townhall:town_hall university:college vending_machine waste_basket",
+      Food: "bar biergarten:beer_mug cafe fast_food food_court:restaurant pub:pint_glass restaurant",
+      Shop: "marketplace",
+      Health: "clinic:doctor dentist doctors:doctor hospital nursing_home pharmacy:pill veterinary",
+      Culture: "arts_centre:art_gallery cinema library nightclub theatre:theater"
+    }
+  },
+  leisure: {
+    icons: {
+      Nature: "dog_park:dog golf_course:golf ice_rink pitch playground:seesaw stadium swimming_pool:swimming water_park"
+    },
+    otherIcon: "base:icon-sports",
+    other: "Nature"
+  },
+  tourism: {
+    icons: {
+      "": "alpine_hut:chalet bed_and_breakfast:lodging chalet guest_house:lodging hostel:lodging hotel:lodging information:transport-information motel:lodging",
+      Culture: "artwork theme_park:amusement_park viewpoint zoo",
+      Nature: "camp_site:campsite caravan_site:caravan picnic_site"
+    },
+    other: "Culture"
+  },
+  shop: {
+    icons: {
+      Shop: "alcohol:alcohol_shop bakery beauty beverages books butcher chemist:tube_and_toothbrush clothes doityourself:do_it_yourself dry_cleaning florist furniture garden_centre:garden_center general:shop gift greengrocer hairdresser:scissors_and_comb hardware jewelry:ring kiosk:newspaper laundry newsagent optician outdoor shoes sports stationery toys:rocking_horse travel_agency:travel_agent video"
+    },
+    otherIcon: "base:icon-shop",
+    other: "Shop"
+  },
+  man_made: {
+    icons: {
+      "": "lighthouse surveillance tower:observation_tower wastewater_plant:wastewater water_well:drinking_water water_works:waterworks watermill windmill"
+    }
+  },
+  historic: {
+    icons: {
+      Culture: "castle monument wayside_shrine:shrine"
+    },
+    otherIcon: "base:icon-historic",
+    other: "Culture"
+  },
+  emergency: {
+    icons: {
+      "": "fire_hydrant:hydrant phone:emergency_phone",
+      Health: "defibrillator"
+    },
+    otherIcon: ""
+  },
+  highway: {
+    icons: {
+      "": "emergency_access_point:emergency_access"
+    },
+    otherIcon: ""
+  },
+  office: {
+    icons: {
+      "": "diplomatic:embassy"
+    },
+    otherIcon: ""
+  }
 };
-deepFreeze$1(IMAGES);
-var POI_KEYS = ["amenity", "leisure", "tourism", "shop", "man_made", "historic", "emergency", "highway", "office"];
+var LAYERS = Object.entries(POIS).map(([key, { icons, other, otherIcon }]) => [key, icons, other, deepFreeze$1(iconMatch(key, Object.values(icons).join(" "), otherIcon))]);
 function* pois(ctx) {
-  const iconColor = ctx.c.labelPoi.opaque();
-  const iconOpacity = ctx.c.labelPoi.alpha;
-  for (const key of POI_KEYS) {
+  for (const [key, icons, other, image] of LAYERS) {
     yield symbol("poi-" + key, {
       sourceLayer: "pois",
       filter: ["to-boolean", ["get", key]],
       minzoom: 14,
       // Shortbread `pois` appear at z14 (matches OSM Bright poi layers)
       iconSize: { base: 2, stops: { 16: 0.4, 20: 1.2 } },
-      iconOpacity: { 16: 0, 17: iconOpacity },
-      textOpacity: { 18: 0, 18.5: iconOpacity },
-      // Name label under the icon, fading in over z18–18.5. `text-size` is 0 at z17 and below, so
+      ...poiPaint(ctx, key, icons, other),
+      // Name label under the icon, which fades in at z18 or later (`poiPaint`). `text-size` is 0 at z17 and below, so
       // the label adds no collision box at mid zoom (only icons compete there), and an empty name
       // renders nothing. `textOptional` keeps the icon visible even when the label can't be placed.
       text: ctx.nameField,
@@ -6087,10 +5968,9 @@ function* pois(ctx) {
       textOptional: true,
       symbolPlacement: "point",
       iconOptional: true,
-      color: iconColor,
       textHaloColor: ctx.bg,
       // OSM Bright POI halos are opaque (≈ white in light mode)
-      image: IMAGES[key],
+      image,
       group: "pois"
     });
   }
@@ -6443,7 +6323,8 @@ function buildElevationSource(elevation) {
     encoding,
     ...elevation.minzoom !== void 0 && { minzoom: elevation.minzoom },
     ...elevation.maxzoom !== void 0 && { maxzoom: elevation.maxzoom },
-    ...elevation.bounds && { bounds: elevation.bounds },
+    ...boundsField(elevation),
+    ...elevation.scheme && { scheme: elevation.scheme },
     ...elevation.attribution && { attribution: normalizeAttribution(elevation.attribution) }
   };
 }
@@ -6454,7 +6335,7 @@ function addTerrain(style, options, elevation) {
   style.sources[source] = buildElevationSource(elevation);
   style.terrain = { source, exaggeration: options.exaggeration };
 }
-function hillshadeInsertIndex(layers) {
+function groundEndIndex(layers) {
   let index = 0;
   for (let i11 = 0; i11 < layers.length; i11++) {
     const t11 = layers[i11].type;
@@ -6489,12 +6370,30 @@ function addHillshade(style, options, light, elevation) {
       } : { "hillshade-accent-color": Color.parse(options.accentColor).asString() }
     }
   };
-  const insertAt = hillshadeInsertIndex(style.layers);
+  const insertAt = groundEndIndex(style.layers);
   style.layers.splice(insertAt, 0, layer);
 }
-var SOURCE_NAME$1 = "versatiles-landcover";
-var SOURCE_LAYER = "landcover";
-var DEFAULT_MAXZOOM = 10;
+function sameSource(a10, b10) {
+  return a10 === b10 || typeof a10 === "object" && typeof b10 === "object" && JSON.stringify(a10) === JSON.stringify(b10);
+}
+function ownLayerOf(source, osm3, layer, id2, defaultMaxzoom) {
+  const tileJSON = typeof source === "object" ? source : void 0;
+  const layerMaxzoom = tileJSON && layerMaxzoomOf(tileJSON, layer);
+  if (osm3 && sameSource(source, osm3.source)) {
+    const overzooms = layerMaxzoom !== void 0 && layerMaxzoom >= (tileJSON?.maxzoom ?? Infinity);
+    return { id: osm3.id, ...!overzooms && { endsAt: layerMaxzoom ?? defaultMaxzoom } };
+  }
+  const stated = typeof source === "string" && !source.includes("{z}");
+  return { id: id2, extra: stated ? {} : { maxzoom: layerMaxzoom ?? tileJSON?.maxzoom ?? defaultMaxzoom } };
+}
+function addOwnSource(style, { id: id2, extra }, source) {
+  if (!extra)
+    return;
+  style.sources[id2] = buildSourceDescriptor("vector", source, extra);
+}
+var SOURCE_NAME$3 = "versatiles-landcover";
+var SOURCE_LAYER$2 = "landcover";
+var DEFAULT_MAXZOOM$2 = 10;
 var overzoomedOpacity = () => ["interpolate", ["linear"], ["zoom"], 12, 1, 14, 0.25];
 var endingOpacity = (maxzoom) => ["interpolate", ["linear"], ["zoom"], maxzoom, 1, maxzoom + 1, 0];
 function fadedInOpacity(value) {
@@ -6510,28 +6409,22 @@ function fadedInOpacity(value) {
   }
   return 1;
 }
-function sameSource(a10, b10) {
-  return a10 === b10 || typeof a10 === "object" && typeof b10 === "object" && JSON.stringify(a10) === JSON.stringify(b10);
-}
 function addLandcover(style, placement) {
   const { kinds, beforeId, source, osm: osm3 } = placement;
-  const merged = sameSource(source, osm3.source);
-  const tileJSON = typeof source === "object" ? source : void 0;
-  const layerMaxzoom = tileJSON && landcoverLayerOf(tileJSON)?.maxzoom;
-  const overzooms = !merged || layerMaxzoom !== void 0 && layerMaxzoom >= (tileJSON?.maxzoom ?? Infinity);
-  const maxzoom = layerMaxzoom ?? DEFAULT_MAXZOOM;
+  const own = ownLayerOf(source, osm3, SOURCE_LAYER$2, SOURCE_NAME$3, DEFAULT_MAXZOOM$2);
+  const { id: id2, endsAt } = own;
   const fills = style.layers.flatMap((layer) => {
     const layerKinds = kinds.get(layer.id);
     if (layerKinds === void 0 || layer.type !== "fill")
       return [];
     const { minzoom: _10, ...rest } = layer;
-    const ramp = overzooms ? overzoomedOpacity() : endingOpacity(maxzoom);
+    const ramp = endsAt === void 0 ? overzoomedOpacity() : endingOpacity(endsAt);
     return [
       {
         ...rest,
         id: `landcover-${layer.id}`,
-        source: merged ? osm3.id : SOURCE_NAME$1,
-        "source-layer": SOURCE_LAYER,
+        source: id2,
+        "source-layer": SOURCE_LAYER$2,
         filter: ["in", ["get", "kind"], ["literal", [...layerKinds]]],
         paint: { ...layer.paint, "fill-opacity": scaleValue(ramp, fadedInOpacity(layer.paint?.["fill-opacity"])) }
       }
@@ -6539,12 +6432,100 @@ function addLandcover(style, placement) {
   });
   if (fills.length === 0)
     return;
-  if (!merged) {
-    const stated = typeof source === "string" && !source.includes("{z}");
-    const extra = stated ? {} : { maxzoom: layerMaxzoom ?? tileJSON?.maxzoom ?? DEFAULT_MAXZOOM };
-    style.sources[SOURCE_NAME$1] = buildSourceDescriptor("vector", source, extra);
-  }
+  addOwnSource(style, own, source);
   style.layers.splice(style.layers.findIndex((layer) => layer.id === beforeId), 0, ...fills);
+}
+var SOURCE_NAME$2 = "versatiles-bathymetry";
+var SOURCE_LAYER$1 = "bathymetry";
+var DEFAULT_MAXZOOM$1 = 10;
+function deepest(water2, land) {
+  const { l: l10, c: c10, h: h10 } = water2.oklch;
+  const deep = l10 > land.oklch.l || l10 < 0.1 ? Math.max(l10 + 0.1, 0.18) : l10 * 0.75;
+  return Color.oklch(deep, c10, h10 || 0).toGamut().asString();
+}
+function addBathymetry(style, placement) {
+  const { oceanId, land, source, osm: osm3 } = placement;
+  const at3 = style.layers.findIndex((layer) => layer.id === oceanId);
+  const ocean = style.layers[at3];
+  if (ocean?.type !== "fill")
+    return;
+  const own = ownLayerOf(source, osm3, SOURCE_LAYER$1, SOURCE_NAME$2, DEFAULT_MAXZOOM$1);
+  const { id: id2, endsAt } = own;
+  addOwnSource(style, own, source);
+  const [from, to2] = endsAt === void 0 ? [12, 14] : [endsAt, endsAt + 1];
+  const color2 = ocean.paint?.["fill-color"];
+  const opacity = ocean.paint?.["fill-opacity"] ?? 1;
+  style.layers.splice(at3 + 1, 0, {
+    ...ocean,
+    id: "water-bathymetry",
+    source: id2,
+    "source-layer": SOURCE_LAYER$1,
+    maxzoom: to2,
+    paint: {
+      ...ocean.paint,
+      // The square root gives the shelves, where most of the detail is, a large part of the range.
+      "fill-color": [
+        ...["interpolate", ["linear"], ["sqrt", ["get", "min_depth"]]],
+        ...[0, color2, 95, deepest(Color.parse(color2), Color.parse(land))]
+      ],
+      "fill-opacity": ["interpolate", ["linear"], ["zoom"], from, opacity, to2, 0]
+    }
+  });
+}
+var SOURCE_NAME$1 = "versatiles-contours";
+var SOURCE_LAYER = "contours";
+var DEFAULT_MAXZOOM = 13;
+var APPEAR = 8;
+var MAJOR = [">=", ["get", "level"], 1];
+function addContours(style, placement) {
+  const { options, color: color2, halo, text, source, osm: osm3, labelSlot, strength = 1 } = placement;
+  const own = ownLayerOf(source, osm3, SOURCE_LAYER, SOURCE_NAME$1, DEFAULT_MAXZOOM);
+  const { id: id2, endsAt } = own;
+  if (endsAt !== void 0 && endsAt <= APPEAR)
+    return;
+  addOwnSource(style, own, source);
+  const alpha = (value) => Math.min(1, value * options.opacity * strength);
+  const opacity = (value) => [
+    ...["interpolate", ["linear"], ["zoom"], APPEAR, 0, APPEAR + 1, value],
+    ...endsAt !== void 0 ? [...endsAt > APPEAR + 1 ? [endsAt, value] : [], endsAt + 1, 0] : []
+  ];
+  const base = { source: id2, "source-layer": SOURCE_LAYER, minzoom: APPEAR };
+  const css = Color.parse(color2).asString();
+  const line2 = {
+    id: "contour",
+    type: "line",
+    ...base,
+    paint: {
+      "line-color": css,
+      "line-width": ["case", MAJOR, 1.1, 0.6],
+      "line-opacity": opacity(["case", MAJOR, alpha(0.6), alpha(0.35)])
+    }
+  };
+  const hillshade = style.layers.findIndex((layer) => layer.type === "hillshade");
+  const at3 = hillshade < 0 ? groundEndIndex(style.layers) : hillshade + 1;
+  style.layers.splice(at3, 0, line2);
+  if (!options.labels)
+    return;
+  const label = {
+    id: "contour-label",
+    type: "symbol",
+    ...base,
+    filter: MAJOR,
+    layout: {
+      "text-field": ["concat", ["to-string", ["get", "ele"]], " m"],
+      "text-size": 10,
+      "symbol-placement": "line"
+    },
+    paint: {
+      "text-color": css,
+      "text-halo-color": Color.parse(halo).asString(),
+      "text-opacity": opacity(alpha(0.9))
+    }
+  };
+  applyText(label, "labels.water.rivers", text);
+  label.layout["text-pitch-alignment"] = "viewport";
+  const slot2 = style.layers.findIndex((layer) => layer.id === labelSlot);
+  style.layers.splice(Math.max(slot2, at3) + 1, 0, label);
 }
 function applyIcon(style, icon) {
   if (icon.scale === 1 && icon.spacing === 1)
@@ -6709,6 +6690,36 @@ function toOverlayLayers(layers, haloColor, layerOpacity = false) {
 function applyProjection(style, projection) {
   style.projection = { type: projection };
 }
+function buildVectorStyle(resolved, source, layers, addFeatures) {
+  const { urls, features, light, sky, projection } = resolved;
+  const style = {
+    version: 8,
+    name: styleName(resolved.theme),
+    // Copied, not shared: `metadata` is the one part of a built style a caller is likely to annotate
+    // (a name, an author), and the constant is module-level — writing through it rewrote the metadata
+    // of every style the process built afterwards, in every schema.
+    metadata: { ...STYLE_METADATA },
+    glyphs: urls.glyphsPattern,
+    sprite: urls.sprite,
+    sources: {
+      [source.id]: buildSourceDescriptor("vector", source.tiles)
+    },
+    layers
+  };
+  applyIcon(style, resolved.icon);
+  if (features.hillshade !== false)
+    addHillshade(style, features.hillshade, light, urls.elevation);
+  if (features.terrain !== false)
+    addTerrain(style, features.terrain, urls.elevation);
+  addFeatures?.(style);
+  configure3DLighting(style, light, projection, sky);
+  if (sky)
+    applySky(style, { skyColor: resolved.colors.water, ...sky });
+  applyProjection(style, projection);
+  if (resolved.recolor)
+    applyRecolor(style, resolved.recolor);
+  return style;
+}
 var cached;
 var cachedOverlay;
 function builds() {
@@ -6727,56 +6738,35 @@ function getTextGroupMap() {
   return maps().text;
 }
 var SOURCE_NAME = "versatiles-shortbread";
-function buildBase(resolved) {
-  const source = buildSourceDescriptor("vector", resolved.urls.osm);
-  const style = {
-    version: 8,
-    name: styleName(resolved.theme),
-    // Copied, not shared: `metadata` is the one part of a built style a caller is likely to annotate
-    // (a name, an author), and the constant is module-level — writing through it rewrote the metadata
-    // of every style the process built afterwards, in every schema.
-    metadata: { ...STYLE_METADATA },
-    glyphs: resolved.urls.glyphsPattern,
-    sprite: resolved.urls.sprite,
-    sources: {
-      [SOURCE_NAME]: source
-    },
-    layers: []
-  };
-  return style;
-}
-function supportsLandcover(tileJSON) {
-  return isLandcoverTileset(tileJSON) || isMergedLandcover(tileJSON);
-}
 function osmFn(options) {
   const resolved = resolveOsm(options);
-  const style = buildBase(resolved);
-  const ctx = buildContext(resolved);
-  style.layers = buildStyleLayers(ctx);
-  applyIcon(style, resolved.icon);
-  if (resolved.features.hillshade !== false) {
-    addHillshade(style, resolved.features.hillshade, resolved.light, resolved.urls.elevation);
-  }
-  if (resolved.features.terrain !== false) {
-    addTerrain(style, resolved.features.terrain, resolved.urls.elevation);
-  }
-  if (resolved.features.landcover) {
-    addLandcover(style, {
-      kinds: LANDCOVER_KINDS,
-      beforeId: SLOT_IDS.belowFills,
-      source: resolved.urls.landcover,
-      osm: { id: SOURCE_NAME, source: resolved.urls.osm }
-    });
-  }
-  configure3DLighting(style, resolved.light, resolved.projection, resolved.sky);
-  if (resolved.sky) {
-    applySky(style, { skyColor: resolved.colors.water, ...resolved.sky });
-  }
-  applyProjection(style, resolved.projection);
-  if (resolved.recolor) {
-    applyRecolor(style, resolved.recolor);
-  }
-  return style;
+  const source = { id: SOURCE_NAME, tiles: resolved.urls.osm };
+  return buildVectorStyle(resolved, source, buildStyleLayers(buildContext(resolved)), (style) => {
+    const { features, urls, colors, text } = resolved;
+    const osm3 = { id: SOURCE_NAME, source: urls.osm };
+    if (features.bathymetry) {
+      addBathymetry(style, { oceanId: "water-ocean", land: colors.land, source: urls.bathymetry, osm: osm3 });
+    }
+    if (features.landcover) {
+      addLandcover(style, {
+        kinds: LANDCOVER_KINDS,
+        beforeId: SLOT_IDS.belowFills,
+        source: urls.landcover,
+        osm: osm3
+      });
+    }
+    if (features.contours) {
+      addContours(style, {
+        options: features.contours,
+        color: features.contours.color ?? colors.contour,
+        halo: colors.labelHalo,
+        text,
+        source: urls.contours,
+        osm: osm3,
+        labelSlot: SLOT_IDS.belowSymbols
+      });
+    }
+  });
 }
 var osm = Object.assign(osmFn, {
   /** All available palette names: five light themes, each followed by its `-dark` theme. */
@@ -6803,10 +6793,20 @@ var osm = Object.assign(osmFn, {
   /** Return the language codes available in a given TileJSON. */
   languages: getLanguages,
   /**
-   * Whether a tileset can back `features.landcover`: it is the land cover on its own, for
-   * `urls.landcover`, or Shortbread with the land cover merged in, for `urls.osm`.
+   * Whether a tileset can back `features.landcover`: it has the land cover on its own or with other
+   * features, for `urls.landcover`, or merged into Shortbread, for `urls.osm`.
    */
-  supportsLandcover,
+  supportsLandcover: (tileJSON) => providesFeature(tileJSON, "landcover"),
+  /**
+   * Whether a tileset can back `features.contours`: it has the contour lines on their own or with other
+   * features, for `urls.contours`, or merged into Shortbread, for `urls.osm`.
+   */
+  supportsContours: (tileJSON) => providesFeature(tileJSON, "contours"),
+  /**
+   * Whether a tileset can back `features.bathymetry`: it has the water depths on their own or with
+   * other features, for `urls.bathymetry`, or merged into Shortbread, for `urls.osm`.
+   */
+  supportsBathymetry: (tileJSON) => providesFeature(tileJSON, "bathymetry"),
   /** Stable layer IDs for use as MapLibre `beforeId`. */
   slots: SLOT_IDS,
   /** How `guessStyle` recognises a Shortbread tileset and builds a style for it. */
@@ -6817,11 +6817,12 @@ var osm = Object.assign(osmFn, {
     // circular, which TypeScript resolves by widening the whole statics object to `any`.
     // A tileset with the land cover merged in gets it drawn. Inlined, because the land cover's last zoom
     // is in the document, which a style that only references it can't read.
-    build: (source, urls, tileJSON) => tileJSON && isMergedLandcover(tileJSON) ? osmFn({ features: { landcover: true }, urls: { ...urls, osm: tileJSON } }) : osmFn({ urls: { ...urls, osm: source } })
+    build: (source, urls, tileJSON) => tileJSON && providesFeature(tileJSON, "landcover") ? osmFn({ features: { landcover: true }, urls: { ...urls, osm: tileJSON } }) : osmFn({ urls: { ...urls, osm: source } })
   },
   /** Resolve raw OsmOptions to a fully validated ResolvedOsm. */
   resolveOptions: resolveOsm
 });
+var OSM_SOURCE_NAME = "versatiles-shortbread";
 var SAT_SLOT_BELOW_RASTER = "slot-below-raster";
 var SAT_SLOT_IDS = Object.freeze({
   belowRaster: SAT_SLOT_BELOW_RASTER,
@@ -6892,7 +6893,7 @@ function satelliteFn(options) {
   if (resolved.osmOverlay !== false) {
     const overlayLayers = buildOsmOverlayLayers(resolved.osmOverlay);
     layers.push(...overlayLayers);
-    style.sources["versatiles-shortbread"] = buildOsmVectorSource(resolved.urls.osm);
+    style.sources[OSM_SOURCE_NAME] = buildOsmVectorSource(resolved.urls.osm);
   } else {
     layers.push(slotLayer(SLOT_BELOW_SYMBOLS));
     layers.push(slotLayer(SLOT_BELOW_LABELS));
@@ -6900,6 +6901,22 @@ function satelliteFn(options) {
   style.layers = layers;
   if (resolved.features.hillshade !== false) {
     addHillshade(style, resolved.features.hillshade, resolved.light, resolved.urls.elevation);
+  }
+  if (resolved.features.contours) {
+    const { contours } = resolved.features;
+    const overlay = resolved.osmOverlay || void 0;
+    const recolored = (color2) => recolorColor(color2, overlay.recolor);
+    addContours(style, {
+      options: contours,
+      color: contours.color ?? (overlay ? recolored(overlay.colors.contour) : "#fff"),
+      halo: overlay ? recolored(overlay.colors.labelHalo) : "#000",
+      text: overlay?.text ?? resolveText(void 0, "text", OVERLAY_LABEL_STYLES),
+      source: resolved.urls.contours,
+      osm: overlay && { id: OSM_SOURCE_NAME, source: resolved.urls.osm },
+      labelSlot: SLOT_BELOW_SYMBOLS,
+      // at the basemap's opacity the minor lines are lost in a photo
+      strength: 1.2
+    });
   }
   if (resolved.features.terrain !== false) {
     addTerrain(style, resolved.features.terrain, resolved.urls.elevation);
@@ -6919,7 +6936,7 @@ function satelliteFn(options) {
   return style;
 }
 function buildOsmVectorSource(source) {
-  return buildSourceDescriptor("vector", source, { scheme: "xyz" });
+  return buildSourceDescriptor("vector", source);
 }
 var satellite = Object.assign(satelliteFn, {
   /** Color key names accepted by osmOverlay.colors. */
@@ -6951,7 +6968,7 @@ var satellite = Object.assign(satelliteFn, {
   resolveOptions: resolveSatellite
 });
 
-// node_modules/@versatiles/style/dist/chunks/code-BljjXzxo.js
+// node_modules/@versatiles/style/dist/chunks/code-CA4fCeBy.js
 function validateOptions(resolve, options, root) {
   const { value, issues } = collectIssues(() => resolve(options));
   if (issues.length === 0)
