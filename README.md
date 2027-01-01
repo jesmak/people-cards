@@ -48,8 +48,8 @@ the battery.
 
 ### With the Marketplace
 
-1. Open Settings › Marketplace, choose Add from link and paste `https://github.com/jesmak/people-cards`
-2. Open People cards in the Marketplace and choose Install
+1. Open Settings › Marketplace and search for People cards
+2. Open it and choose Install
 3. Refresh your browser
 
 ### Manual
@@ -319,6 +319,6 @@ MIT, see [LICENSE](LICENSE).
 [release-date-shield]: https://img.shields.io/github/release-date/jesmak/people-cards?style=for-the-badge
 [releases]: https://github.com/jesmak/people-cards/releases
 [downloads-shield]: https://img.shields.io/github/downloads/jesmak/people-cards/total.svg?style=for-the-badge
-[marketplace-shield]: https://img.shields.io/badge/Marketplace-Custom-orange.svg?style=for-the-badge
+[marketplace-shield]: https://img.shields.io/badge/Marketplace-Default-green.svg?style=for-the-badge
 [marketplace]: https://my.home-assistant.io/redirect/marketplace_repository/?owner=jesmak&repository=people-cards&category=plugin
 [license-shield]: https://img.shields.io/github/license/jesmak/people-cards.svg?style=for-the-badge
